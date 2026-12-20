@@ -1,24 +1,35 @@
 (function () {
   var root = document.documentElement;
 
-  function preferred() {
+  function savedTheme() {
     try {
       var saved = localStorage.getItem("aip-theme");
       if (saved === "dark" || saved === "light") return saved;
     } catch (e) {}
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   }
 
   function paint(theme) {
     root.setAttribute("data-theme", theme);
     var buttons = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].textContent = theme === "dark" ? "Light" : "Dark";
+      var goingDark = theme !== "dark";
+      buttons[i].textContent = goingDark ? "Dark mode" : "Light mode";
       buttons[i].setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
   }
 
-  paint(preferred());
+  paint(savedTheme());
+
+  function ready() {
+    paint(root.getAttribute("data-theme") || "light");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready);
+  } else {
+    ready();
+  }
 
   document.addEventListener("click", function (event) {
     var button = event.target.closest ? event.target.closest("[data-theme-toggle]") : null;
