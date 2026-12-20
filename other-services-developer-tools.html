@@ -7,15 +7,10 @@
    Other Services - Developer Tools – AWS GenAI Developer Pro (AIP-C01)
   </title>
   <link href="style.css" rel="stylesheet"/>
- <script>
-(function () {
-  var saved = localStorage.getItem("aip-theme");
-  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", theme);
-})();
-</script>
+   <script src="theme.js"></script>
  </head>
  <body>
+  <button class="theme-toggle" type="button" data-theme-toggle>Dark</button>
   <div class="mobile-header">
    <button class="menu-toggle" onclick="toggleSidebar()">
     ☰
@@ -23,7 +18,6 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
-   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      
   </div>
   <div class="app-container">
@@ -32,7 +26,6 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
-     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
@@ -459,20 +452,7 @@
    </div>
   </div>
   <script>
-   
-   function toggleTheme() {
-     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-     document.documentElement.setAttribute("data-theme", next);
-     localStorage.setItem("aip-theme", next);
-     document.querySelectorAll(".theme-toggle").forEach(function (button) {
-       button.textContent = next === "dark" ? "Light" : "Dark";
-     });
-   }
-   document.querySelectorAll(".theme-toggle").forEach(function (button) {
-     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
-   });
-
-   function toggleSidebar() {
+function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }
   </script>

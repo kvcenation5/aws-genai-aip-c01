@@ -23,20 +23,21 @@
 }
 
 html[data-theme="dark"] {
-  --canvas: #1c1915;
-  --shell: #16130f;
-  --card: #26211b;
-  --text: #f3eee6;
-  --text-header: #faf7f2;
-  --text-muted: #b7ab9c;
-  --muted: #b7ab9c;
-  --border: #3a332b;
-  --line: #3a332b;
-  --primary: #f08a3c;
-  --accent: #f08a3c;
-  --sidebar-bg: #16130f;
-  --nav-hover: #2c261f;
-  --code-bg: #0f0d0b;
+  color-scheme: dark;
+  --canvas: #12110f;
+  --shell: #0c0b0a;
+  --card: #1e1b17;
+  --text: #f6f1e8;
+  --text-header: #fffaf3;
+  --text-muted: #c9bba8;
+  --muted: #c9bba8;
+  --border: #3d342b;
+  --line: #3d342b;
+  --primary: #ffb067;
+  --accent: #ffb067;
+  --sidebar-bg: #0c0b0a;
+  --nav-hover: #2a241e;
+  --code-bg: #090807;
   --code-fg: #f6f1e8;
 }
 
@@ -98,14 +99,20 @@ a { color: inherit; }
 .close-btn { display: none; }
 
 .theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 3000;
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--text);
   border-radius: 999px;
-  padding: 4px 10px;
-  font: inherit;
-  font-size: 12px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 8px 24px rgba(22, 19, 15, 0.12);
 }
 
 .nav-list { list-style: none; padding: 4px 10px 0; }
