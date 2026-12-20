@@ -3,7 +3,8 @@
 
   function savedTheme() {
     try {
-      var saved = localStorage.getItem("aip-theme");
+      localStorage.removeItem("aip-theme");
+      var saved = localStorage.getItem("aip-theme-v2");
       if (saved === "dark" || saved === "light") return saved;
     } catch (e) {}
     return "light";
@@ -36,7 +37,7 @@
     if (!button) return;
     event.preventDefault();
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    try { localStorage.setItem("aip-theme", next); } catch (e) {}
+    try { localStorage.setItem("aip-theme-v2", next); } catch (e) {}
     paint(next);
   });
 })();
