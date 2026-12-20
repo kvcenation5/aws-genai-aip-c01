@@ -7,6 +7,13 @@
    Sitemap – AWS GenAI Pro AIP-C01
   </title>
   <link href="style.css" rel="stylesheet"/>
+ <script>
+(function () {
+  var saved = localStorage.getItem("aip-theme");
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
  </head>
  <body>
   <div class="mobile-header">
@@ -16,6 +23,8 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
+   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
+     
   </div>
   <div class="app-container">
    <nav class="sidebar" id="sidebar">
@@ -23,99 +32,32 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
+     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
     </div>
     <ul class="nav-list">
-     <li>
-      <a href="index.html">
-       🏠 Home
-      </a>
-     </li>
-     <li class="active">
-      <a href="sitemap.html">
-       🗺️ Sitemap
-      </a>
-     </li>
-     <li class="divider">
-      Course Sections
-     </li>
-     <li>
-      <a href="generative-ai-fundamentals-and-bedrock.html">
-       Generative AI Fundamentals and Bedrock
-      </a>
-     </li>
-     <li>
-      <a href="managing-data-for-generative-ai.html">
-       Managing Data for Generative AI
-      </a>
-     </li>
-     <li>
-      <a href="agentic-ai.html">
-       Agentic AI
-      </a>
-     </li>
-     <li>
-      <a href="operations-efficiency-and-optimization.html">
-       Operations Efficiency and Optimization
-      </a>
-     </li>
-     <li>
-      <a href="managing-models-with-sagemaker-ai.html">
-       Managing Models with SageMaker AI
-      </a>
-     </li>
-     <li>
-      <a href="more-tools-for-building-ai-applications.html">
-       More Tools for Building AI Applications
-      </a>
-     </li>
-     <li>
-      <a href="governance-and-qa.html">
-       Governance and QA
-      </a>
-     </li>
-     <li>
-      <a href="security-identity-and-compliance.html">
-       Security, Identity, and Compliance
-      </a>
-     </li>
-     <li>
-      <a href="other-services-analytics.html">
-       Other Services - Analytics
-      </a>
-     </li>
-     <li>
-      <a href="other-services-compute-containers.html">
-       Other Services - Compute &amp; Containers
-      </a>
-     </li>
-     <li>
-      <a href="other-services-database.html">
-       Other Services - Database
-      </a>
-     </li>
-     <li>
-      <a href="other-services-developer-tools.html">
-       Other Services - Developer Tools
-      </a>
-     </li>
-     <li>
-      <a href="other-services-machine-learning.html">
-       Other Services - Machine Learning
-      </a>
-     </li>
-     <li>
-      <a href="other-services-storage-networking.html">
-       Other Services - Storage &amp; Networking
-      </a>
-     </li>
-     <li>
-      <a href="exam-preparation.html">
-       Exam Preparation
-      </a>
-     </li>
+     <li><a href="index.html">Home</a></li>
+     <li class="divider">Foundations</li>
+     <li><a href="generative-ai-fundamentals-and-bedrock.html">Fundamentals and Bedrock</a></li>
+     <li><a href="managing-data-for-generative-ai.html">Managing data</a></li>
+     <li><a href="agentic-ai.html">Agentic AI</a></li>
+     <li><a href="more-tools-for-building-ai-applications.html">More building tools</a></li>
+     <li class="divider">Run it</li>
+     <li><a href="managing-models-with-sagemaker-ai.html">SageMaker AI</a></li>
+     <li><a href="operations-efficiency-and-optimization.html">Operations and cost</a></li>
+     <li><a href="governance-and-qa.html">Governance and QA</a></li>
+     <li><a href="security-identity-and-compliance.html">Security and compliance</a></li>
+     <li class="divider">Other AWS services</li>
+     <li><a href="other-services-analytics.html">Analytics</a></li>
+     <li><a href="other-services-compute-containers.html">Compute and containers</a></li>
+     <li><a href="other-services-database.html">Database</a></li>
+     <li><a href="other-services-developer-tools.html">Developer tools</a></li>
+     <li><a href="other-services-machine-learning.html">Machine learning</a></li>
+     <li><a href="other-services-storage-networking.html">Storage and networking</a></li>
+     <li class="divider">Exam</li>
+     <li><a href="exam-preparation.html">Exam preparation</a></li>
     </ul>
    </nav>
    <div class="main-wrapper">
@@ -238,6 +180,19 @@
    </div>
   </div>
   <script>
+   
+   function toggleTheme() {
+     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+     document.documentElement.setAttribute("data-theme", next);
+     localStorage.setItem("aip-theme", next);
+     document.querySelectorAll(".theme-toggle").forEach(function (button) {
+       button.textContent = next === "dark" ? "Light" : "Dark";
+     });
+   }
+   document.querySelectorAll(".theme-toggle").forEach(function (button) {
+     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+   });
+
    function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }

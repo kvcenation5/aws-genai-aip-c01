@@ -146,20 +146,12 @@
         </p>
         <ul>
          <li>
-          The LLM is given discretion on which
+          The LLM is given discretion on which tools to use for what purpose
          </li>
-        </ul>
-        <p>
-         tools to use for what purpose
-        </p>
-        <ul>
          <li>
-          The agent has a memory, an ability to
+          The agent has a memory, an ability to plan how to answer a request, and
          </li>
         </ul>
-        <p>
-         plan how to answer a request, and
-        </p>
         <p>
          User Agent Planning
         </p>
@@ -171,15 +163,9 @@
         </p>
         <ul>
          <li>
-          In practice, the “memory” is just the
+          In practice, the “memory” is just the chat history and external data stores, and the “planning module” is guidance
          </li>
         </ul>
-        <p>
-         chat history and external data stores,
-        </p>
-        <p>
-         and the “planning module” is guidance
-        </p>
         <p>
          given to the LLM on how to break
         </p>
@@ -200,12 +186,9 @@
         </p>
         <ul>
          <li>
-          Prompts associated with each tool are
+          Prompts associated with each tool are used to guide it on how to use its tools.
          </li>
         </ul>
-        <p>
-         used to guide it on how to use its tools.
-        </p>
         <p>
          Conceptual diagram of an LLM agent, as described
         </p>
@@ -218,6 +201,7 @@
         <p>
          to-llm-agents)
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-221">
@@ -238,12 +222,9 @@
         </p>
         <ul>
          <li>
-          In Bedrock, this can be a
+          In Bedrock, this can be a Lambda function.
          </li>
         </ul>
-        <p>
-         Lambda function.
-        </p>
         <p>
          The Outside
         </p>
@@ -269,24 +250,16 @@
         </p>
         <ul>
          <li>
-          Tools may access outside
+          Tools may access outside environment, information, retrievers, other at least.)
          </li>
         </ul>
-        <p>
-         environment,
-        </p>
-        <p>
-         information, retrievers, other
-        </p>
-        <p>
-         at least.)
-        </p>
         <p>
          Python modules, services, etc.
         </p>
         <p>
          Agent
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-222">
@@ -299,13 +272,8 @@
         </p>
         <ul>
          <li>
-          Start with a foundational model to work with
+          Start with a foundational model to work with Agent prompt
          </li>
-        </ul>
-        <p>
-         Agent prompt
-        </p>
-        <ul>
          <li>
           In Bedrock, “Action Groups” define a tool
          </li>
@@ -327,21 +295,11 @@
           Define name, description, type, and if it’s required or not
          </li>
          <li>
-          The description is actually important and will be used by the LLM to extract the the problem
+          The description is actually important and will be used by the LLM to extract the the problem required info from the user prompt
          </li>
-        </ul>
-        <p>
-         required info from the user prompt
-        </p>
-        <ul>
          <li>
-          You can also allow the FM to go back and ask the user for missing information it
+          You can also allow the FM to go back and ask the user for missing information it needs for a tool
          </li>
-        </ul>
-        <p>
-         needs for a tool
-        </p>
-        <ul>
          <li>
           This can be done using OpenAI-style schemas, or visually with a table in the Bedrock
          </li>
@@ -369,18 +327,16 @@
           This is “agentic RAG” – RAG is just another tool
          </li>
          <li>
-          Optional “Code Interpreter” allows the agent to write its own code to Lambda
+          Optional “Code Interpreter” allows the agent to write its own code to Lambda answer questions or produce charts. function(s)
          </li>
         </ul>
-        <p>
-         answer questions or produce charts. function(s)
-        </p>
         <p>
          Augmented
         </p>
         <p>
          prompt
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-223">
@@ -399,24 +355,14 @@
           On-Demand throughput (ODT)
          </li>
          <li>
-          Allows agent to run at quotas set at the account
+          Allows agent to run at quotas set at the account level
          </li>
-        </ul>
-        <p>
-         level
-        </p>
-        <ul>
          <li>
           Provisioned throughput (PT)
          </li>
          <li>
-          Allows you to purchase an increased rate and
+          Allows you to purchase an increased rate and number of tokens for your agent
          </li>
-        </ul>
-        <p>
-         number of tokens for your agent
-        </p>
-        <ul>
          <li>
           Your application can use the InvokeAgent
          </li>
@@ -427,6 +373,7 @@
         <p>
          for Amazon Bedrock Runtime Endpoint.
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-224">
@@ -445,31 +392,16 @@
           Let’s tie it all together
          </li>
          <li>
-          An agent that uses a
+          An agent that uses a knowledge base (my book)
          </li>
-        </ul>
-        <p>
-         knowledge base (my
-        </p>
-        <p>
-         book)
-        </p>
-        <ul>
          <li>
-          And a tool (action
+          And a tool (action group – what’s the weather)
          </li>
-        </ul>
-        <p>
-         group – what’s the
-        </p>
-        <p>
-         weather)
-        </p>
-        <ul>
          <li>
           And guardrails
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-225">
@@ -479,13 +411,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Similar to just giving tools to a
+          Similar to just giving tools to a single agent
          </li>
-        </ul>
-        <p>
-         single agent
-        </p>
-        <ul>
          <li>
           But many tools may be used at once
          </li>
@@ -504,12 +431,9 @@
         </p>
         <ul>
          <li>
-          Workflows that require complex
+          Workflows that require complex decision making can benefit from these
          </li>
         </ul>
-        <p>
-         decision making can benefit from these
-        </p>
         <p>
          agents (otherwise, keep it simple with Orchestrator Worker Synthesizer
         </p>
@@ -518,12 +442,9 @@
         </p>
         <ul>
          <li>
-          The Orchestrator breaks down
+          The Orchestrator breaks down tasks and delegates them to worker
          </li>
         </ul>
-        <p>
-         tasks and delegates them to worker
-        </p>
         <p>
          Worker
         </p>
@@ -544,6 +465,7 @@
         <p>
          Each LLM here may have its own tools and memory.
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-226">
@@ -575,13 +497,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Similar to just giving tools to a
+          Similar to just giving tools to a single agent
          </li>
-        </ul>
-        <p>
-         single agent
-        </p>
-        <ul>
          <li>
           But many tools may be used at once
          </li>
@@ -643,6 +560,7 @@
         <p>
          Each LLM here may have its own tools and memory.
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-228">
@@ -652,16 +570,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          A “router” LLM chooses just
+          A “router” LLM chooses just one of many specialized agents to call in turn
          </li>
-        </ul>
-        <p>
-         one of many specialized
-        </p>
-        <p>
-         agents to call in turn
-        </p>
-        <ul>
          <li>
           Use for complex tasks where
          </li>
@@ -680,13 +590,8 @@
         </p>
         <ul>
          <li>
-          i.e., how large of a model is
+          i.e., how large of a model is needed for the task
          </li>
-        </ul>
-        <p>
-         needed for the task
-        </p>
-        <ul>
          <li>
           What kind of customer service
          </li>
@@ -697,6 +602,7 @@
         <p>
          query is being received
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-229">
@@ -793,31 +699,15 @@
        <div class="slide-content">
         <ul>
          <li>
-          One LLM generates a
+          One LLM generates a response
          </li>
-        </ul>
-        <p>
-         response
-        </p>
-        <ul>
          <li>
-          Another evaluates that
+          Another evaluates that response
          </li>
-        </ul>
-        <p>
-         response
-        </p>
-        <ul>
          <li>
-          If it’s not good enough,
+          If it’s not good enough, provide feedback and try again
          </li>
         </ul>
-        <p>
-         provide feedback and try
-        </p>
-        <p>
-         again
-        </p>
         <p>
          Generator Evaluator
         </p>
@@ -826,26 +716,18 @@
           Examples
          </li>
          <li>
-          Code reviewing code and
+          Code reviewing code and incorporating those recommendations
          </li>
         </ul>
-        <p>
-         incorporating those
-        </p>
-        <p>
-         recommendations
-        </p>
         <p>
          Feedback
         </p>
         <ul>
          <li>
-          Complex search that requires
+          Complex search that requires multiple rounds
          </li>
         </ul>
-        <p>
-         multiple rounds
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-232">
@@ -888,13 +770,8 @@
           Facts you gave it in the past
          </li>
          <li>
-          “Memory Records” that store structured information derived from agent
+          “Memory Records” that store structured information derived from agent interactions
          </li>
-        </ul>
-        <p>
-         interactions
-        </p>
-        <ul>
          <li>
           “Strategies” for user preferences, semantic facts, session summaries
          </li>
@@ -914,6 +791,7 @@
           You could frame Knowledge Bases as a form of long-term memory too.
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-233">
@@ -934,13 +812,8 @@
           Released by Amazon as open source
          </li>
          <li>
-          You can create specialized agents and multi-
+          You can create specialized agents and multi- agent systems
          </li>
-        </ul>
-        <p>
-         agent systems
-        </p>
-        <ul>
          <li>
           Complex task decomposition
          </li>
@@ -966,6 +839,7 @@
           MCP (Model Context Protocol) support
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-234">
@@ -1037,91 +911,32 @@
        </div>
       </div>
       <div class="doc-section" id="slide-236">
-       <h2 id="slide-236">
-        Making it real – the Strands
+              <h2 id="slide-236">
+        Making it real – the Strands quickstart
        </h2>
        <div class="slide-content">
-        <p>
-         quickstart
-        </p>
-        <p>
-         from strands import Agent, tool
-        </p>
-        <p>
-         from strands_tools import calculator, current_time, python_repl
-        </p>
-        <p>
-         # Define a custom tool as a Python function using the @tool decorator
-        </p>
-        <p>
-         @tool
-        </p>
-        <p>
-         def letter_counter(word: str, letter: str) -&gt; int:
-        </p>
-        <p>
-         if not isinstance(word, str) or not isinstance(letter, str):
-        </p>
-        <p>
-         return 0
-        </p>
-        <p>
-         This example illustrates a mix
-        </p>
-        <p>
-         if len(letter) != 1:
-        </p>
-        <p>
-         of custom and built-in tools:
-        </p>
-        <p>
-         raise ValueError("The 'letter' parameter must be a single character")
-        </p>
-        <p>
-         return word.lower().count(letter.lower())
-        </p>
-        <p>
-         # Create an agent with tools from the strands-tools example tools package
-        </p>
-        <p>
-         # as well as our custom letter_counter tool
-        </p>
-        <p>
-         agent = Agent(tools=[calculator, current_time, python_repl, letter_counter])
-        </p>
-        <p>
-         # Ask the agent a question that uses the available tools
-        </p>
-        <p>
-         message = """
-        </p>
-        <p>
-         I have 4 requests:
-        </p>
-        <p>
-         1. What is the time right now?
-        </p>
-        <p>
-         2. Calculate 3111696 / 74088
-        </p>
-        <p>
-         3. Tell me how many letter R's are in the word "strawberry"
-        </p>
-        <p>
-         4. Output a script that does what we just spoke about!
-        </p>
-        <p>
-         Use your python tools to confirm that the script works before outputting it
-        </p>
-        <p>
-         """
-        </p>
-        <p>
-         agent(message)
-        </p>
-        <p>
-         Source: https://strandsagents.com/0.1.x/documentation/docs/user-guide/quickstart/
-        </p>
+        <p>This example mixes custom and built-in tools. Source: https://strandsagents.com/0.1.x/documentation/docs/user-guide/quickstart/</p>
+        <pre><code>from strands import Agent, tool
+from strands_tools import calculator, current_time, python_repl
+
+@tool
+def letter_counter(word: str, letter: str) -&gt; int:
+    if not isinstance(word, str) or not isinstance(letter, str):
+        return 0
+    if len(letter) != 1:
+        raise ValueError("The 'letter' parameter must be a single character")
+    return word.lower().count(letter.lower())
+
+agent = Agent(tools=[calculator, current_time, python_repl, letter_counter])
+
+message = """I have 4 requests:
+1. What is the time right now?
+2. Calculate 3111696 / 74088
+3. Tell me how many letter R's are in the word "strawberry"
+4. Output a script that does what we just spoke about!
+Use your python tools to confirm that the script works before outputting it
+"""
+agent(message)</code></pre>
        </div>
       </div>
       <div class="doc-section" id="slide-237">
@@ -1131,13 +946,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Another open-sourced framework for multi-agent
+          Another open-sourced framework for multi-agent workflows
          </li>
-        </ul>
-        <p>
-         workflows
-        </p>
-        <ul>
          <li>
           https://github.com/awslabs/agent-squad
          </li>
@@ -1172,12 +982,10 @@
           Coordinates multiple specialized agents (like Strands!)
          </li>
          <li>
-          Agent Squad is focused on routing, Strands on tool
+          Agent Squad is focused on routing, Strands on tool use in a single agent loop
          </li>
         </ul>
-        <p>
-         use in a single agent loop
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-238">
@@ -1187,13 +995,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Hands deployment and operation of AI agents at
+          Hands deployment and operation of AI agents at scale
          </li>
-        </ul>
-        <p>
-         scale
-        </p>
-        <ul>
          <li>
           No fussing with Docker, ECR, ECS, etc
          </li>
@@ -1210,13 +1013,8 @@
           You aren’t even tied to AWS’s Strands framework
          </li>
          <li>
-          OpenAI Agent SDK, LangGraph / LangChain,
+          OpenAI Agent SDK, LangGraph / LangChain, CrewAI, whatever
          </li>
-        </ul>
-        <p>
-         CrewAI, whatever
-        </p>
-        <ul>
          <li>
           (although… Strands does get better support…)
          </li>
@@ -1229,12 +1027,10 @@
         </p>
         <ul>
          <li>
-          Includes several tools and capabilities you can
+          Includes several tools and capabilities you can include in your agents
          </li>
         </ul>
-        <p>
-         include in your agents
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-239">
@@ -1286,39 +1082,22 @@
         </p>
         <ul>
          <li>
-          “Starter toolkit” manages it all for you, using
+          “Starter toolkit” manages it all for you, using CodeBuild
          </li>
-        </ul>
-        <p>
-         CodeBuild
-        </p>
-        <ul>
          <li>
-          But you can build your own Docker
+          But you can build your own Docker containers if you want
          </li>
-        </ul>
-        <p>
-         containers if you want
-        </p>
-        <ul>
          <li>
           Can have multiple endpoints
          </li>
          <li>
-          Observability dashboard lets you track
+          Observability dashboard lets you track usage and performance
          </li>
-        </ul>
-        <p>
-         usage and performance
-        </p>
-        <ul>
          <li>
-          Through “GenAI Observability” feature in
+          Through “GenAI Observability” feature in CloudWatch
          </li>
         </ul>
-        <p>
-         CloudWatch
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-241">
@@ -1355,13 +1134,8 @@
           Facts you gave it in the past
          </li>
          <li>
-          API involves “Memory Records” that store structured information
+          API involves “Memory Records” that store structured information derived from agent interactions
          </li>
-        </ul>
-        <p>
-         derived from agent interactions
-        </p>
-        <ul>
          <li>
           “Strategies” for user preferences, semantic facts, session summaries
          </li>
@@ -1378,6 +1152,7 @@
           Enter AgentCore Memory
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-242">
@@ -1415,25 +1190,16 @@
           Building agents in Bedrock is super easy
          </li>
          <li>
-          Importing is just a matter of running agentcore import-
+          Importing is just a matter of running agentcore import- agent
          </li>
-        </ul>
-        <p>
-         agent
-        </p>
-        <ul>
          <li>
-          This generates Strands code (or LangChain / LangGraph) in an output
+          This generates Strands code (or LangChain / LangGraph) in an output directory
          </li>
-        </ul>
-        <p>
-         directory
-        </p>
-        <ul>
          <li>
           From there you can test or deploy it like any other AgentCore agent
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-244">
@@ -1443,12 +1209,9 @@
        <div class="slide-content">
         <ul>
          <li>
-          Addresses the problem of using
+          Addresses the problem of using external tools at scale
          </li>
         </ul>
-        <p>
-         external tools at scale
-        </p>
         <p>
          Agent
         </p>
@@ -1462,12 +1225,9 @@
         </p>
         <ul>
          <li>
-          Targets can be OpenAPI (REST),
+          Targets can be OpenAPI (REST), Gateway
          </li>
         </ul>
-        <p>
-         Gateway
-        </p>
         <p>
          Smithy models (that’s an AWS thing),
         </p>
@@ -1493,12 +1253,9 @@
         </p>
         <ul>
          <li>
-          Manages OAuth security / credentials
+          Manages OAuth security / credentials message
          </li>
         </ul>
-        <p>
-         message
-        </p>
         <p>
          DB
         </p>
@@ -1510,6 +1267,7 @@
           Semantic tool selection
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-245">
@@ -1519,13 +1277,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          This is different from OAuth identity for users and connecting to services we
+          This is different from OAuth identity for users and connecting to services we talked about earlier
          </li>
-        </ul>
-        <p>
-         talked about earlier
-        </p>
-        <ul>
          <li>
           This is about your agent’s identity / identities
          </li>
@@ -1551,12 +1304,10 @@
           There is a lot of depth to this, but you probably don’t need it right away
          </li>
          <li>
-          Refer to https://docs.aws.amazon.com/bedrock-
+          Refer to https://docs.aws.amazon.com/bedrock- agentcore/latest/devguide/identity.html
          </li>
         </ul>
-        <p>
-         agentcore/latest/devguide/identity.html
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-246">
@@ -1590,13 +1341,8 @@
           Warning: Agent Squad is a bit fragile ATM
          </li>
          <li>
-          And this is all changing quickly. You might want to just watch; the concepts
+          And this is all changing quickly. You might want to just watch; the concepts are what’s important.
          </li>
-        </ul>
-        <p>
-         are what’s important.
-        </p>
-        <ul>
          <li>
           Remember to clean up when you’re done
          </li>
@@ -1607,6 +1353,7 @@
           Double check the Bedrock Agentcore console
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-247">
@@ -1655,13 +1402,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Standardized interface for agent-tool
+          Standardized interface for agent-tool interactions
          </li>
-        </ul>
-        <p>
-         interactions
-        </p>
-        <ul>
          <li>
           “Like a USB-C port for AI Applications” – Anthropic
          </li>
@@ -1677,13 +1419,8 @@
           Transport is stdio or HTTP streaming
          </li>
          <li>
-          Access external tools with consistent
+          Access external tools with consistent interaction patterns
          </li>
-        </ul>
-        <p>
-         interaction patterns
-        </p>
-        <ul>
          <li>
           Standardizes how apps provide context to LLM’s
          </li>
@@ -1696,12 +1433,9 @@
         </p>
         <ul>
          <li>
-          Servers may expose tools, resources, and
+          Servers may expose tools, resources, and prompts
          </li>
         </ul>
-        <p>
-         prompts
-        </p>
         <p>
          Data and
         </p>
@@ -1710,12 +1444,9 @@
         </p>
         <ul>
          <li>
-          Some popular MCP servers: file
+          Some popular MCP servers: file tools tools
          </li>
         </ul>
-        <p>
-         tools tools
-        </p>
         <p>
          …
         </p>
@@ -1727,6 +1458,7 @@
         <p>
          Maps… even Udemy!
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-249">
@@ -1760,21 +1492,11 @@
           Use MCP client libraries
          </li>
          <li>
-          Abstract away the complexities of the
+          Abstract away the complexities of the protocol, don’t re-invent the wheel!
          </li>
-        </ul>
-        <p>
-         protocol, don’t re-invent the wheel!
-        </p>
-        <ul>
          <li>
-          AWS’s official MCP architecture
+          AWS’s official MCP architecture guidance is on the right here
          </li>
-        </ul>
-        <p>
-         guidance is on the right here
-        </p>
-        <ul>
          <li>
           But it’s different from what the exam guide
          </li>
@@ -1784,148 +1506,50 @@
         </p>
         <ul>
          <li>
-          You can also deploy MCP servers with
+          You can also deploy MCP servers with AgentCore
          </li>
         </ul>
-        <p>
-         AgentCore
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-250">
        <h2 id="slide-250">
         OpenAPI and GenAI
        </h2>
-       <div class="slide-content">
-        <p>
-         openapi: 3.1.0
-        </p>
-        <p>
-         info:
-        </p>
-        <p>
-         title: Calculator Tool
-        </p>
-        <p>
-         version: 1.0.0
-        </p>
+              <div class="slide-content">
         <ul>
-         <li>
-          Originally Swagger – a spec for
-         </li>
+         <li>Originally Swagger, a spec for defining interfaces for web services.</li>
+         <li>Also used to define interfaces between foundation models and tools: inputs, outputs, and error conditions per tool.</li>
+         <li>Helps the model use a tool reliably. May be used with Bedrock action groups.</li>
+         <li>Upload the OpenAPI schema to S3, or edit it in the console.</li>
         </ul>
-        <p>
-         defining interfaces for web services
-        </p>
-        <p>
-         paths:
-        </p>
-        <p>
-         /add:
-        </p>
-        <ul>
-         <li>
-          Can also be used to define get:
-         </li>
-        </ul>
-        <p>
-         interfaces between FM’s and tools operationId: add
-        </p>
-        <p>
-         summary: Add two numbers
-        </p>
-        <ul>
-         <li>
-          Helps with reliable tool operations parameters:
-         </li>
-        </ul>
-        <p>
-         - name: a
-        </p>
-        <ul>
-         <li>
-          Standardize function definitions in: query
-         </li>
-        </ul>
-        <p>
-         required: true
-        </p>
-        <ul>
-         <li>
-          Define input parameters, expected
-         </li>
-        </ul>
-        <p>
-         schema: { type: number }
-        </p>
-        <p>
-         outputs, error conditions per tool
-        </p>
-        <p>
-         - name: b
-        </p>
-        <p>
-         in: query
-        </p>
-        <ul>
-         <li>
-          May be used with Bedrock action
-         </li>
-        </ul>
-        <p>
-         required: true
-        </p>
-        <p>
-         groups schema: { type: number }
-        </p>
-        <p>
-         responses:
-        </p>
-        <ul>
-         <li>
-          Upload OpenAPI schema to S3
-         </li>
-        </ul>
-        <p>
-         "200":
-        </p>
-        <p>
-         description: Sum
-        </p>
-        <ul>
-         <li>
-          Or edit it in the console
-         </li>
-        </ul>
-        <p>
-         content:
-        </p>
-        <ul>
-         <li>
-          The action group can then refer to it to
-         </li>
-        </ul>
-        <p>
-         application/json:
-        </p>
-        <p>
-         guide its tool use
-        </p>
-        <p>
-         schema:
-        </p>
-        <p>
-         type: object
-        </p>
-        <p>
-         properties:
-        </p>
-        <p>
-         result:
-        </p>
-        <p>
-         type: number
-        </p>
+        <pre><code>openapi: 3.1.0
+info:
+  title: Calculator Tool
+  version: 1.0.0
+paths:
+  /add:
+    get:
+      operationId: add
+      summary: Add two numbers
+      parameters:
+        - name: a
+          required: true
+          schema: { type: number }
+        - name: b
+          in: query
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: Sum
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: number</code></pre>
        </div>
       </div>
       <div class="doc-section" id="slide-251">
@@ -1946,13 +1570,8 @@
         </p>
         <ul>
          <li>
-          “Human augmentation pattern” – AI prepares
+          “Human augmentation pattern” – AI prepares drafts, humans refine
          </li>
-        </ul>
-        <p>
-         drafts, humans refine
-        </p>
-        <ul>
          <li>
           AI systems can implement escalation criteria
          </li>
@@ -1971,21 +1590,11 @@
           Based on confidence scores or risk assessments
          </li>
          <li>
-          Human feedback enables continuous
+          Human feedback enables continuous improvement
          </li>
-        </ul>
-        <p>
-         improvement
-        </p>
-        <ul>
          <li>
-          Front feedback collection with API Gateway to just AWS Lambda
+          Front feedback collection with API Gateway to just AWS Lambda ask humans if they like the output
          </li>
-        </ul>
-        <p>
-         ask humans if they like the output
-        </p>
-        <ul>
          <li>
           Store that feedback in DynamoDB
          </li>
@@ -1999,6 +1608,7 @@
         <p>
          Amazon DynamoDB
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-252">
@@ -2095,13 +1705,8 @@
         </p>
         <ul>
          <li>
-          Amazon S3, RDS, Aurora, WorkDocs…
+          Amazon S3, RDS, Aurora, WorkDocs… crawl using
          </li>
-        </ul>
-        <p>
-         crawl using
-        </p>
-        <ul>
          <li>
           Microsoft 365, Salesforce, GDrive, Gmail,
          </li>
@@ -2148,6 +1753,7 @@
         <p>
          …
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-255">
@@ -2163,13 +1769,8 @@
           Users can be authenticated through IAM Identity Center
          </li>
          <li>
-          Users receive responses generated only from the documents they have
+          Users receive responses generated only from the documents they have access to
          </li>
-        </ul>
-        <p>
-         access to
-        </p>
-        <ul>
          <li>
           IAM Identity Center can be configured with external Identity Providers
          </li>
@@ -2198,6 +1799,7 @@
         <p>
          (Web Application)
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-256">
@@ -2255,12 +1857,10 @@
           Leverages your company’s internal data
          </li>
          <li>
-          Possibility to leverage plugins (Jira, etc…)
+          Possibility to leverage plugins (Jira, etc…) https://aws.amazon.com/blogs/aws/amazon-q-business-now-generally
          </li>
         </ul>
-        <p>
-         https://aws.amazon.com/blogs/aws/amazon-q-business-now-generally
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-258">
@@ -2278,13 +1878,8 @@
         </p>
         <ul>
          <li>
-          Answer questions about resources in your
+          Answer questions about resources in your AWS account
          </li>
-        </ul>
-        <p>
-         AWS account
-        </p>
-        <ul>
          <li>
           Suggest CLI (Command Line Interface) to
          </li>
@@ -2309,15 +1904,9 @@
         </p>
         <ul>
          <li>
-          Helps you do bill analysis, resolve errors,
+          Helps you do bill analysis, resolve errors, - … troubleshooting…
          </li>
         </ul>
-        <p>
-         - …
-        </p>
-        <p>
-         troubleshooting…
-        </p>
         <p>
          AWS Account
         </p>
@@ -2327,6 +1916,7 @@
         <p>
          Developer
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-259">
@@ -2358,12 +1948,9 @@
        <div class="slide-content">
         <ul>
          <li>
-          AI code companion to help you
+          AI code companion to help you code new applications (similar to
          </li>
         </ul>
-        <p>
-         code new applications (similar to
-        </p>
         <p>
          GitHub Copilot)
         </p>
@@ -2380,23 +1967,13 @@
         </p>
         <ul>
          <li>
-          Real-time code suggestions and
+          Real-time code suggestions and security scans
          </li>
-        </ul>
-        <p>
-         security scans
-        </p>
-        <ul>
          <li>
-          Software agent to implement
+          Software agent to implement features, generate documentation, bootstrapping new projects
          </li>
         </ul>
-        <p>
-         features, generate documentation,
-        </p>
-        <p>
-         bootstrapping new projects
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-261">
@@ -2406,13 +1983,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Integrates with IDE (Integrated Development Environment) to
+          Integrates with IDE (Integrated Development Environment) to help with your software development needs
          </li>
-        </ul>
-        <p>
-         help with your software development needs
-        </p>
-        <ul>
          <li>
           Answer questions about AWS developmet
          </li>
@@ -2429,6 +2001,7 @@
         <p>
          Visual Studio Code Visual Studio
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-262">
@@ -2481,13 +2054,8 @@
           Bedrock has a CountTokens API
          </li>
          <li>
-          Returns token count for a given
+          Returns token count for a given request without actually running it
          </li>
-        </ul>
-        <p>
-         request without actually running it
-        </p>
-        <ul>
          <li>
           Different models behave differently
          </li>
@@ -2501,13 +2069,8 @@
           Optimize prompts to fit within token limits
          </li>
          <li>
-          CloudWatch tracks this too – also on the
+          CloudWatch tracks this too – also on the output side
          </li>
-        </ul>
-        <p>
-         output side
-        </p>
-        <ul>
          <li>
           InputTokenCount
          </li>
@@ -2515,6 +2078,7 @@
           outputTokenCount
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-265">
@@ -2524,13 +2088,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          You can use these for additional
+          You can use these for additional optimization opportunities
          </li>
-        </ul>
-        <p>
-         optimization opportunities
-        </p>
-        <ul>
          <li>
           Count, time for requests
          </li>
@@ -2543,12 +2102,9 @@
           TTFT Time to First Token (in streaming)
          </li>
          <li>
-          Throttles / server errors / client errors on
+          Throttles / server errors / client errors on invocation
          </li>
         </ul>
-        <p>
-         invocation
-        </p>
         <p>
          Amazon CloudWatch
         </p>
@@ -2560,6 +2116,7 @@
           And again – input / output token counts
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-266">
@@ -2578,13 +2135,8 @@
           Filtering chunks by metadata to toss irrelevant stuff
          </li>
          <li>
-          Summarize (or even toss) older parts of conversation
+          Summarize (or even toss) older parts of conversation history
          </li>
-        </ul>
-        <p>
-         history
-        </p>
-        <ul>
          <li>
           Response Size Controls / Response Limiting
          </li>
@@ -2592,13 +2144,8 @@
           Use maxTokens
          </li>
          <li>
-          Bake desired length in the prompt (“respond in 50 words
+          Bake desired length in the prompt (“respond in 50 words or less”)
          </li>
-        </ul>
-        <p>
-         or less”)
-        </p>
-        <ul>
          <li>
           Use few-shot examples to illustrate the desired verbosity
          </li>
@@ -2609,20 +2156,13 @@
           Prompt Compression
          </li>
          <li>
-          Use a small model to summarize large chats, documents
+          Use a small model to summarize large chats, documents before sending to larger model
          </li>
-        </ul>
-        <p>
-         before sending to larger model
-        </p>
-        <ul>
          <li>
-          Use Knowledge Bases instead of complete documents in
+          Use Knowledge Bases instead of complete documents in the prompt
          </li>
         </ul>
-        <p>
-         the prompt
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-267">
@@ -2638,13 +2178,8 @@
           Do you really need the largest, most expensive model?
          </li>
          <li>
-          If the “smarts” are in RAG and tool usage, maybe a smaller Prompt
+          If the “smarts” are in RAG and tool usage, maybe a smaller Prompt model will do just fine
          </li>
-        </ul>
-        <p>
-         model will do just fine
-        </p>
-        <ul>
          <li>
           Smaller models may also play a role in pre-processing
          </li>
@@ -2685,17 +2220,13 @@
         </p>
         <ul>
          <li>
-          A conditional Flow; Lambda; Agent Squad; Strands
+          A conditional Flow; Lambda; Agent Squad; Strands model model model
          </li>
-        </ul>
-        <p>
-         model model model
-        </p>
-        <ul>
          <li>
           This is a great application of agents – with a tool to score “complexity”
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-268">
@@ -2722,39 +2253,19 @@
         </p>
         <ul>
          <li>
-          This can use human or LLM judges, or just
+          This can use human or LLM judges, or just predefined metrics
          </li>
-        </ul>
-        <p>
-         predefined metrics
-        </p>
-        <ul>
          <li>
-          The compare feature in Evaluations lets
+          The compare feature in Evaluations lets you visualize the performance of different models with your prompts
          </li>
-        </ul>
-        <p>
-         you visualize the performance of different
-        </p>
-        <p>
-         models with your prompts
-        </p>
-        <ul>
          <li>
-          Pair that with token counting to
+          Pair that with token counting to estimate costs (or track actual costs)
          </li>
-        </ul>
-        <p>
-         estimate costs (or track actual costs)
-        </p>
-        <ul>
          <li>
-          Now you can make informed
+          Now you can make informed tradeoffs…
          </li>
         </ul>
-        <p>
-         tradeoffs…
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-269">
@@ -2787,29 +2298,14 @@
         </p>
         <ul>
          <li>
-          AWS Service Quotas has a Bedrock tool (seen
+          AWS Service Quotas has a Bedrock tool (seen here)
          </li>
-        </ul>
-        <p>
-         here)
-        </p>
-        <ul>
          <li>
-          Request a quota increase if necessary, or
+          Request a quota increase if necessary, or provisioned throughput
          </li>
-        </ul>
-        <p>
-         provisioned throughput
-        </p>
-        <ul>
          <li>
-          AWS CloudFormation templates can help with
+          AWS CloudFormation templates can help with capacity planning
          </li>
-        </ul>
-        <p>
-         capacity planning
-        </p>
-        <ul>
          <li>
           Tensor parallelism
          </li>
@@ -2820,6 +2316,7 @@
           Better memory utilization per container
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-270">
@@ -2846,13 +2343,8 @@
           You must provision for customized models
          </li>
          <li>
-          Useful for consistent performance with high
+          Useful for consistent performance with high volume
          </li>
-        </ul>
-        <p>
-         volume
-        </p>
-        <ul>
          <li>
           You provision for a given model, and must
          </li>
@@ -2871,13 +2363,8 @@
           CloudWatch is your friend, with dashboards
          </li>
          <li>
-          AWS Cost Explorer to attribute model costs to
+          AWS Cost Explorer to attribute model costs to business functions
          </li>
-        </ul>
-        <p>
-         business functions
-        </p>
-        <ul>
          <li>
           Auto-scaling
          </li>
@@ -2888,6 +2375,7 @@
         <p>
          OpenSearch serverless, AgentCore
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-271">
@@ -2900,13 +2388,8 @@
         </p>
         <ul>
          <li>
-          Cache embeddings of prompts &amp;
+          Cache embeddings of prompts &amp; responses instead of the prompt text
          </li>
-        </ul>
-        <p>
-         responses instead of the prompt text
-        </p>
-        <ul>
          <li>
           Store in an in-memory vector store
          </li>
@@ -2919,12 +2402,9 @@
           You *could* use OpenSearch too
          </li>
          <li>
-          For new prompts, create an embedding, find
+          For new prompts, create an embedding, find nearest neighbors in cache, if similarity score
          </li>
         </ul>
-        <p>
-         nearest neighbors in cache, if similarity score
-        </p>
         <p>
          &gt; threshold, return cached response
         </p>
@@ -2936,23 +2416,18 @@
           Balance cache hits with relevant responses
          </li>
          <li>
-          Make sure the overhead does not
+          Make sure the overhead does not outweigh the benefits
          </li>
         </ul>
-        <p>
-         outweigh the benefits
-        </p>
         <p>
          AWS reference architecture
         </p>
         <ul>
          <li>
-          Can dramatically improve latency for
+          Can dramatically improve latency for some applications.
          </li>
         </ul>
-        <p>
-         some applications.
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-272">
@@ -2960,10 +2435,10 @@
         Intelligent Caching Systems:
        </h2>
        <div class="slide-content">
-        <p>
-         Prompt Caching
-        </p>
         <ul>
+         <li>
+          Prompt Caching
+         </li>
          <li>
           Improves latency for supported models
          </li>
@@ -2973,103 +2448,38 @@
          <li>
           You cache a prompt prefix
          </li>
-        </ul>
-        <p>
-         instructions = ( "I will provide you with a
-        </p>
-        <ul>
          <li>
-          Static content, like instructions, and few-shot examples document, followed by a question about its
+          Static content, like instructions, and few-shot examples
          </li>
          <li>
-          Like a system prompt content. " "Your task is to analyze the
+          Like a system prompt
          </li>
-        </ul>
-        <p>
-         document, extract relevant information, and
-        </p>
-        <ul>
          <li>
           Place dynamic content at the end
          </li>
-        </ul>
-        <p>
-         provide " "a comprehensive answer to the
-        </p>
-        <ul>
          <li>
           A cache checkpoint separates the two
          </li>
-        </ul>
-        <p>
-         question. Please follow these detailed
-        </p>
-        <ul>
          <li>
           No need to tokenize the prefix again
          </li>
-        </ul>
-        <p>
-         instructions:" "\n\n1. Identifying Relevant
-        </p>
-        <p>
-         Quotes:" "\n - Carefully read through the
-        </p>
-        <ul>
          <li>
-          You might also cache an uploaded document that is
+          You might also cache an uploaded document that is queried repeatedly
          </li>
-        </ul>
-        <p>
-         entire document." "\n - Identify sections of
-        </p>
-        <p>
-         queried repeatedly
-        </p>
-        <p>
-         the text that are directly relevant to
-        </p>
-        <ul>
          <li>
-          Cached content is discounted per token answering the question." "\n - Select quotes
+          Cached content is discounted per token
          </li>
-        </ul>
-        <p>
-         that provide key information, context, or
-        </p>
-        <ul>
          <li>
           But writes may be more expensive
          </li>
-        </ul>
-        <p>
-         support for the answer." "\n - Quotes should
-        </p>
-        <ul>
          <li>
           Cache reads &amp; writes are monitored in CloudWatch
          </li>
-        </ul>
-        <p>
-         be concise and to the point, typically no more
-        </p>
-        <p>
-         than 2-3 sentences each." "\n - Choose a
-        </p>
-        <ul>
          <li>
-          Prompt caching is an option in Bedrock Prompt
+          Prompt caching is an option in Bedrock Prompt Management as well
          </li>
         </ul>
-        <p>
-         diverse range of quotes if multiple aspects of
-        </p>
-        <p>
-         Management as well
-        </p>
-        <p>
-         the question need to be addressed." "\n - …
-        </p>
+        <pre><code>instructions = ( "I will provide you with a document, followed by a question about its content. " "Your task is to analyze the document, extract relevant information, and provide " "a comprehensive answer to the question. Please follow these detailed instructions:" "\n\n1. Identifying Relevant Quotes:" "\n - Carefully read through the entire document." "\n - Identify sections of the text that are directly relevant to answering the question." "\n - Select quotes that provide key information, context, or support for the answer." "\n - Quotes should be concise and to the point, typically no more than 2-3 sentences each." "\n - Choose a diverse range of quotes if multiple aspects of the question need to be addressed." "\n - …</code></pre>
        </div>
       </div>
       <div class="doc-section" id="slide-273">
@@ -3077,85 +2487,40 @@
         Intelligent Caching Systems:
        </h2>
        <div class="slide-content">
-        <p>
-         Edge Caching
-        </p>
         <ul>
+         <li>
+          Edge Caching
+         </li>
          <li>
           Use CloudFront when you can
          </li>
-        </ul>
-        <p>
-         GET /ask?fingerprint=&lt;hash-of-request&gt;
-        </p>
-        <ul>
          <li>
           Reduces latency and backend requests
          </li>
          <li>
-          But wait, isn’t GenAI dynamic? What can
+          But wait, isn’t GenAI dynamic? What can you cache?
          </li>
-        </ul>
-        <p>
-         you cache?
-        </p>
-        <ul>
          <li>
-          Well, some prompts / responses are
+          Well, some prompts / responses are common and can be cached
          </li>
-        </ul>
-        <p>
-         common and can be cached Amazon CloudFront
-        </p>
-        <ul>
          <li>
-          If you have a deterministic request hash,
+          If you have a deterministic request hash, you can bake that fingerprint into a GET request, which CloudFront could cache
          </li>
-        </ul>
-        <p>
-         you can bake that fingerprint into a GET
-        </p>
-        <p>
-         request, which CloudFront could cache
-        </p>
-        <ul>
          <li>
-          The results can also be fingerprinted to
+          The results can also be fingerprinted to identify when it’s appropriate (based on model configuration values)
          </li>
-        </ul>
-        <p>
-         identify when it’s appropriate (based on
-        </p>
-        <p>
-         model configuration values)
-        </p>
-        <p>
-         Amazon API Gateway
-        </p>
-        <ul>
          <li>
-          Might want an aggressive TTL if things
+          Might want an aggressive TTL if things change often
          </li>
-        </ul>
-        <p>
-         change often
-        </p>
-        <ul>
          <li>
-          There’s more to an app than the LLM
+          There’s more to an app than the LLM piece
          </li>
-        </ul>
-        <p>
-         piece
-        </p>
-        <ul>
          <li>
           Cache that too
          </li>
         </ul>
-        <p>
-         AWS Lambda Amazon Bedrock
-        </p>
+        <pre><code>GET /ask?fingerprint=&lt;hash-of-request&gt;</code></pre>
+        <p>On the diagram: Amazon CloudFront, Amazon API Gateway, AWS Lambda, and Amazon Bedrock.</p>
        </div>
       </div>
       <div class="doc-section" id="slide-274">
@@ -3165,13 +2530,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Use parallel requests for complex
+          Use parallel requests for complex workflows
          </li>
-        </ul>
-        <p>
-         workflows
-        </p>
-        <ul>
          <li>
           Multi-agent workflows in parallel
          </li>
@@ -3184,13 +2544,8 @@
         </p>
         <ul>
          <li>
-          Cache / pre-compute predictable
+          Cache / pre-compute predictable queries
          </li>
-        </ul>
-        <p>
-         queries
-        </p>
-        <ul>
          <li>
           Response streaming
          </li>
@@ -3201,12 +2556,9 @@
           A feature of Bedrock
          </li>
          <li>
-          Specify
+          Specify performanceConfig={'latency':
          </li>
         </ul>
-        <p>
-         performanceConfig={'latency':
-        </p>
         <p>
          'optimized’} in your API calls
         </p>
@@ -3227,6 +2579,7 @@
           End to End Latency (E2E)
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-275">
@@ -3283,32 +2636,17 @@
           Hybrid search improves relevancy
          </li>
          <li>
-          You can also have your own custom
+          You can also have your own custom hybrid scoring functions
          </li>
-        </ul>
-        <p>
-         hybrid scoring functions
-        </p>
-        <ul>
          <li>
           Query pre-processing
          </li>
          <li>
-          Normalize query to the corpus in terms of
+          Normalize query to the corpus in terms of style
          </li>
-        </ul>
-        <p>
-         style
-        </p>
-        <ul>
          <li>
-          Break up multi-part questions – don’t try to
+          Break up multi-part questions – don’t try to look up two different things at once
          </li>
-        </ul>
-        <p>
-         look up two different things at once
-        </p>
-        <ul>
          <li>
           Filter out irrelevant stuff
          </li>
@@ -3319,6 +2657,7 @@
           Keyword extraction for hybrid search
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-277">
@@ -3328,13 +2667,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Different models have different parameters
+          Different models have different parameters you can tune
          </li>
-        </ul>
-        <p>
-         you can tune
-        </p>
-        <ul>
          <li>
           Use A/B testing to evaluate changes
          </li>
@@ -3348,13 +2682,8 @@
           Some common parameters
          </li>
          <li>
-          Temperature – Amount of randomness in the Evidently
+          Temperature – Amount of randomness in the Evidently response (0=not random, 1 = “creative”)
          </li>
-        </ul>
-        <p>
-         response (0=not random, 1 = “creative”)
-        </p>
-        <ul>
          <li>
           Top_p – “Nucleus sampling” – Probability threshold
          </li>
@@ -3367,6 +2696,7 @@
           Top_k – How many token options to sample from
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-278">
@@ -3405,31 +2735,16 @@
           Chain of Thought instruction patterns
          </li>
          <li>
-          “Reasoning” – forcing the FM to show the
+          “Reasoning” – forcing the FM to show the process step by step produces more accurate conclusions for complex reasoning tasks
          </li>
-        </ul>
-        <p>
-         process step by step produces more
-        </p>
-        <p>
-         accurate conclusions for complex
-        </p>
-        <p>
-         reasoning tasks
-        </p>
-        <ul>
          <li>
-          Feedback loops capturing user
+          Feedback loops capturing user satisfaction &amp; behavior
          </li>
-        </ul>
-        <p>
-         satisfaction &amp; behavior
-        </p>
-        <ul>
          <li>
           Use this to identify effective prompts
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-279">
@@ -3442,24 +2757,11 @@
         </p>
         <ul>
          <li>
-          SageMaker AI can deploy models up to
+          SageMaker AI can deploy models up to 500GB
          </li>
-        </ul>
-        <p>
-         500GB
-        </p>
-        <ul>
          <li>
-          Adjust container health check and download
+          Adjust container health check and download timeout quotas to allow enough time to download them and their resources!
          </li>
-        </ul>
-        <p>
-         timeout quotas to allow enough time to
-        </p>
-        <p>
-         download them and their resources!
-        </p>
-        <ul>
          <li>
           3rd party model parallelization supported
          </li>
@@ -3479,6 +2781,7 @@
         <p>
          ml.c5.9xlarge (CPU)
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-280">
@@ -3502,39 +2805,22 @@
         </p>
         <ul>
          <li>
-          Low latency, high bandwidth
+          Low latency, high bandwidth accelerator interconnects
          </li>
-        </ul>
-        <p>
-         accelerator interconnects
-        </p>
-        <ul>
          <li>
-          Use Lambda endpoint lifecycle
+          Use Lambda endpoint lifecycle management
          </li>
-        </ul>
-        <p>
-         management
-        </p>
-        <ul>
          <li>
-          Can automatically initialize
+          Can automatically initialize endpoints
          </li>
-        </ul>
-        <p>
-         endpoints
-        </p>
-        <ul>
          <li>
           Download model artifacts from S3
          </li>
          <li>
-          …on demand, when processing is
+          …on demand, when processing is triggered
          </li>
         </ul>
-        <p>
-         triggered
-        </p>
+       
        </div>
       </div>
      </div>

@@ -7,6 +7,13 @@
    Other Services - Storage &amp; Networking – AWS GenAI Developer Pro (AIP-C01)
   </title>
   <link href="style.css" rel="stylesheet"/>
+ <script>
+(function () {
+  var saved = localStorage.getItem("aip-theme");
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
  </head>
  <body>
   <div class="mobile-header">
@@ -16,6 +23,8 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
+   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
+     
   </div>
   <div class="app-container">
    <nav class="sidebar" id="sidebar">
@@ -23,94 +32,32 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
+     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
     </div>
     <ul class="nav-list">
-     <li>
-      <a href="index.html">
-       🏠 Home
-      </a>
-     </li>
-     <li class="divider">
-      Course Sections
-     </li>
-     <li class="">
-      <a href="generative-ai-fundamentals-and-bedrock.html">
-       Generative AI Fundamentals and Bedrock
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-data-for-generative-ai.html">
-       Managing Data for Generative AI
-      </a>
-     </li>
-     <li class="">
-      <a href="agentic-ai.html">
-       Agentic AI
-      </a>
-     </li>
-     <li class="">
-      <a href="operations-efficiency-and-optimization.html">
-       Operations Efficiency and Optimization
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-models-with-sagemaker-ai.html">
-       Managing Models with SageMaker AI
-      </a>
-     </li>
-     <li class="">
-      <a href="more-tools-for-building-ai-applications.html">
-       More Tools for Building AI Applications
-      </a>
-     </li>
-     <li class="">
-      <a href="governance-and-qa.html">
-       Governance and QA
-      </a>
-     </li>
-     <li class="">
-      <a href="security-identity-and-compliance.html">
-       Security, Identity, and Compliance
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-analytics.html">
-       Other Services - Analytics
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-compute-containers.html">
-       Other Services - Compute &amp; Containers
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-database.html">
-       Other Services - Database
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-developer-tools.html">
-       Other Services - Developer Tools
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-machine-learning.html">
-       Other Services - Machine Learning
-      </a>
-     </li>
-     <li class="active">
-      <a href="other-services-storage-networking.html">
-       Other Services - Storage &amp; Networking
-      </a>
-     </li>
-     <li class="">
-      <a href="exam-preparation.html">
-       Exam Preparation
-      </a>
-     </li>
+     <li><a href="index.html">Home</a></li>
+     <li class="divider">Foundations</li>
+     <li><a href="generative-ai-fundamentals-and-bedrock.html">Fundamentals and Bedrock</a></li>
+     <li><a href="managing-data-for-generative-ai.html">Managing data</a></li>
+     <li><a href="agentic-ai.html">Agentic AI</a></li>
+     <li><a href="more-tools-for-building-ai-applications.html">More building tools</a></li>
+     <li class="divider">Run it</li>
+     <li><a href="managing-models-with-sagemaker-ai.html">SageMaker AI</a></li>
+     <li><a href="operations-efficiency-and-optimization.html">Operations and cost</a></li>
+     <li><a href="governance-and-qa.html">Governance and QA</a></li>
+     <li><a href="security-identity-and-compliance.html">Security and compliance</a></li>
+     <li class="divider">Other AWS services</li>
+     <li><a href="other-services-analytics.html">Analytics</a></li>
+     <li><a href="other-services-compute-containers.html">Compute and containers</a></li>
+     <li><a href="other-services-database.html">Database</a></li>
+     <li><a href="other-services-developer-tools.html">Developer tools</a></li>
+     <li><a href="other-services-machine-learning.html">Machine learning</a></li>
+     <li class="active"><a href="other-services-storage-networking.html">Storage and networking</a></li>
+     <li class="divider">Exam</li>
+     <li><a href="exam-preparation.html">Exam preparation</a></li>
     </ul>
    </nav>
    <div class="main-wrapper">
@@ -130,110 +77,39 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          A fully-managed service for file transfers into and out of Amazon S3 or
-         </li>
+         <li>A fully-managed service for file transfers into and out of Amazon S3 or Amazon EFS using the FTP protocol</li>
+         <li>Supported Protocols</li>
+         <li>AWS Transfer for FTP (File Transfer Protocol (FTP))</li>
+         <li>AWS Transfer for FTPS (File Transfer Protocol over SSL (FTPS))</li>
+         <li>AWS Transfer for SFTP (Secure File Transfer Protocol (SFTP))</li>
+         <li>Managed infrastructure, Scalable, Reliable, Highly Available (multi-AZ)</li>
+         <li>Pay per provisioned endpoint per hour + data transfers in GB</li>
+         <li>Store and manage users’ credentials within the service</li>
+         <li>Integrate with existing authentication systems (Microsoft Active Directory, LDAP, Okta, Amazon Cognito, custom)</li>
+         <li>Usage: sharing files, public datasets, CRM, ERP, …</li>
         </ul>
-        <p>
-         Amazon EFS using the FTP protocol
-        </p>
-        <ul>
-         <li>
-          Supported Protocols
-         </li>
-         <li>
-          AWS Transfer for FTP (File Transfer Protocol (FTP))
-         </li>
-         <li>
-          AWS Transfer for FTPS (File Transfer Protocol over SSL (FTPS))
-         </li>
-         <li>
-          AWS Transfer for SFTP (Secure File Transfer Protocol (SFTP))
-         </li>
-         <li>
-          Managed infrastructure, Scalable, Reliable, Highly Available (multi-AZ)
-         </li>
-         <li>
-          Pay per provisioned endpoint per hour + data transfers in GB
-         </li>
-         <li>
-          Store and manage users’ credentials within the service
-         </li>
-         <li>
-          Integrate with existing authentication systems (Microsoft Active Directory,
-         </li>
-        </ul>
-        <p>
-         LDAP, Okta, Amazon Cognito, custom)
-        </p>
-        <ul>
-         <li>
-          Usage: sharing files, public datasets, CRM, ERP, …
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-605">
        <h2 id="slide-605">
         AWS Transfer Family
        </h2>
        <div class="slide-content">
-        <p>
-         MS Active Directory
-        </p>
-        <p>
-         authenticate
-        </p>
-        <p>
-         LDAP
-        </p>
-        <p>
-         … AWS Transfer for SFTP
-        </p>
-        <p>
-         Amazon S3
-        </p>
-        <p>
-         IAM Role
-        </p>
-        <p>
-         AWS Transfer for FTPS
-        </p>
-        <p>
-         Users
-        </p>
-        <p>
-         Route 53
-        </p>
-        <p>
-         (FTP client)
-        </p>
-        <p>
-         (optional) AWS Transfer for FTP
-        </p>
-        <p>
-         (only within VPC)
-        </p>
-        <p>
-         Amazon EFS
-        </p>
-        <p>
-         AWS Transfer Family
-        </p>
-       </div>
+        <ul>
+         <li>MS Active Directory authenticate LDAP … AWS Transfer for SFTP Amazon S3 IAM Role AWS Transfer for FTPS Users Route 53 (FTP client) (optional) AWS Transfer for FTP (only within</li>
+        </ul>
+        <p>On the diagram: VPC) Amazon EFS AWS Transfer Family.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-606">
        <h2 id="slide-606">
         Other Services You Should
        </h2>
        <div class="slide-content">
-        <p>
-         Know: Networking and
-        </p>
-        <p>
-         Content Delivery
-        </p>
-       </div>
+        <ul>
+         <li>Know: Networking and Content Delivery</li>
+        </ul>
+</div>
       </div>
       <div class="doc-section" id="slide-607">
        <h2 id="slide-607">
@@ -241,45 +117,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Content Delivery Network (CDN)
-         </li>
-         <li>
-          Improves read performance,
-         </li>
+         <li>Content Delivery Network (CDN)</li>
+         <li>Improves read performance, content is cached at the edge globally (edge locations, caches) worldwide), integration with Shield, AWS Web Application Source: https://aws.amazon.com/cloudfront/features/?nc=sn&amp;loc=2 Firewall</li>
         </ul>
-        <p>
-         content is cached at the edge
-        </p>
-        <ul>
-         <li>
-          Improves users experience
-         </li>
-         <li>
-          Hundreds of Points of Presence
-         </li>
-        </ul>
-        <p>
-         globally (edge locations, caches)
-        </p>
-        <ul>
-         <li>
-          DDoS protection (because
-         </li>
-        </ul>
-        <p>
-         worldwide), integration with
-        </p>
-        <p>
-         Shield, AWS Web Application
-        </p>
-        <p>
-         Source: https://aws.amazon.com/cloudfront/features/?nc=sn&amp;loc=2
-        </p>
-        <p>
-         Firewall
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-608">
        <h2 id="slide-608">
@@ -326,42 +167,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         GET /beach.jpg?size=300x300 HTTP/1.1
-        </p>
-        <p>
-         User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
-        </p>
-        <p>
-         Host: www.example.com
-        </p>
-        <p>
-         Accept-Encoding: gzip, deflate
-        </p>
-        <p>
-         Origin
-        </p>
-        <p>
-         Forward Request
-        </p>
-        <p>
-         to your Origin
-        </p>
-        <p>
-         S3
-        </p>
-        <p>
-         CloudFront Edge Location or
-        </p>
-        <p>
-         Client
-        </p>
-        <p>
-         HTTP
-        </p>
-        <p>
-         Local Cache
-        </p>
-       </div>
+<pre><code>GET /beach.jpg?size=300x300 HTTP/1.1 User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT) Host: www.example.com Accept-Encoding: gzip, deflate Origin Forward Request to your Origin S3 CloudFront Edge Location or Client HTTP Local Cache</code></pre>
+</p></div>
       </div>
       <div class="doc-section" id="slide-610">
        <h2 id="slide-610">
@@ -369,87 +176,27 @@
        </h2>
        <div class="slide-content">
         <p>
-         AWS Cloud
-        </p>
-        <p>
-         Public www
-        </p>
-        <p>
-         Private AWS
-        </p>
-        <p>
-         Edge Private AWS Edge
-        </p>
-        <p>
-         Los Angeles Mumbai
-        </p>
-        <p>
-         Private AWS Private AWS
-        </p>
-        <p>
-         Origin (S3 bucket)
-        </p>
-        <p>
-         OAC
-        </p>
-        <p>
-         Public www
-        </p>
-        <p>
-         Edge Edge
-        </p>
-        <p>
-         São Paulo Melbourne
-        </p>
-        <p>
-         Origin Access Control
-        </p>
-        <p>
-         + S3 bucket policy
-        </p>
-       </div>
+         AWS Cloud Public www Private AWS Edge Private AWS Edge Los Angeles Mumbai Private AWS Private AWS Origin (S3 bucket) OAC Public www Edge Edge São Paulo Melbourne Origin Access Control + S3 bucket policy
+        </p></div>
       </div>
       <div class="doc-section" id="slide-611">
        <h2 id="slide-611">
         CloudFront vs S3 Cross Region
        </h2>
        <div class="slide-content">
-        <p>
-         Replication
-        </p>
         <ul>
-         <li>
-          CloudFront:
-         </li>
-         <li>
-          Global Edge network
-         </li>
-         <li>
-          Files are cached for a TTL (maybe a day)
-         </li>
-         <li>
-          Great for static content that must be available everywhere
-         </li>
-         <li>
-          S3 Cross Region Replication:
-         </li>
-         <li>
-          Must be setup for each region you want replication to happen
-         </li>
-         <li>
-          Files are updated in near real-time
-         </li>
-         <li>
-          Read only
-         </li>
-         <li>
-          Great for dynamic content that needs to be available at low-
-         </li>
+         <li>Replication</li>
+         <li>CloudFront:</li>
+         <li>Global Edge network</li>
+         <li>Files are cached for a TTL (maybe a day)</li>
+         <li>Great for static content that must be available everywhere</li>
+         <li>S3 Cross Region Replication:</li>
+         <li>Must be setup for each region you want replication to happen</li>
+         <li>Files are updated in near real-time</li>
+         <li>Read only</li>
+         <li>Great for dynamic content that needs to be available at low- latency in few regions</li>
         </ul>
-        <p>
-         latency in few regions
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-612">
        <h2 id="slide-612">
@@ -457,26 +204,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Load balancers are servers that forward internet traffic to
-         </li>
+         <li>Load balancers are servers that forward internet traffic to multiple servers (EC2 Instances) downstream.</li>
         </ul>
-        <p>
-         multiple servers (EC2 Instances) downstream.
-        </p>
-        <p>
-         Load Balancer
-        </p>
-        <p>
-         User 1
-        </p>
-        <p>
-         User 2
-        </p>
-        <p>
-         User 3
-        </p>
-       </div>
+        <p>On the diagram: Load Balancer User 1 User 2 User 3.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-613">
        <h2 id="slide-613">
@@ -511,129 +242,30 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          An ELB (Elastic Load Balancer) is a managed load balancer
-         </li>
-         <li>
-          AWS guarantees that it will be working
-         </li>
-         <li>
-          AWS takes care of upgrades, maintenance, high availability
-         </li>
-         <li>
-          AWS provides only a few configuration knobs
-         </li>
-         <li>
-          It costs less to setup your own load balancer but it will be a lot
-         </li>
+         <li>An ELB (Elastic Load Balancer) is a managed load balancer</li>
+         <li>AWS guarantees that it will be working</li>
+         <li>AWS takes care of upgrades, maintenance, high availability</li>
+         <li>AWS provides only a few configuration knobs</li>
+         <li>It costs less to setup your own load balancer but it will be a lot more effort on your end (maintenance, integrations)</li>
+         <li>4 kinds of load balancers offered by AWS:</li>
+         <li>Application Load Balancer (HTTP / HTTPS only) – Layer 7</li>
+         <li>Network Load Balancer (ultra-high performance, allows for TCP) – Layer 4</li>
+         <li>Gateway Load Balancer – Layer 3</li>
+         <li>Classic Load Balancer (retired in 2023) – Layer 4 &amp; 7</li>
         </ul>
-        <p>
-         more effort on your end (maintenance, integrations)
-        </p>
-        <ul>
-         <li>
-          4 kinds of load balancers offered by AWS:
-         </li>
-         <li>
-          Application Load Balancer (HTTP / HTTPS only) – Layer 7
-         </li>
-         <li>
-          Network Load Balancer (ultra-high performance, allows for TCP) –
-         </li>
-        </ul>
-        <p>
-         Layer 4
-        </p>
-        <ul>
-         <li>
-          Gateway Load Balancer – Layer 3
-         </li>
-         <li>
-          Classic Load Balancer (retired in 2023) – Layer 4 &amp; 7
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-615">
        <h2 id="slide-615">
         Application Load Network Load Gateway Load
        </h2>
        <div class="slide-content">
-        <p>
-         Balancer Balancer Balancer
-        </p>
         <ul>
-         <li>
-          TCP / UDP protocols • GENEVE Protocol on
-         </li>
-         <li>
-          HTTP / HTTPS / gRPC
-         </li>
+         <li>Route Traffic to Firewalls that</li>
+         <li>High Performance: you manage on EC2 Instances seconds GWLB HTTP / HTTPS / gRPC TCP/UDP Users Application (source) traffic traffic (destination)</li>
         </ul>
-        <p>
-         IP Packets (Layer 3)
-        </p>
-        <p>
-         (Layer 4)
-        </p>
-        <p>
-         protocols (Layer 7)
-        </p>
-        <ul>
-         <li>
-          Route Traffic to Firewalls that
-         </li>
-         <li>
-          High Performance:
-         </li>
-        </ul>
-        <p>
-         you manage on EC2 Instances
-        </p>
-        <ul>
-         <li>
-          HTTP Routing features millions of request per
-         </li>
-         <li>
-          Intrusion detection
-         </li>
-        </ul>
-        <p>
-         seconds
-        </p>
-        <ul>
-         <li>
-          Static DNS (URL)
-         </li>
-         <li>
-          Static IP through Elastic IP
-         </li>
-        </ul>
-        <p>
-         GWLB
-        </p>
-        <p>
-         HTTP / HTTPS
-        </p>
-        <p>
-         / gRPC TCP/UDP
-        </p>
-        <p>
-         Users Application
-        </p>
-        <p>
-         (source) traffic traffic (destination)
-        </p>
-        <p>
-         ALB NLB
-        </p>
-        <p>
-         3rd Party Security
-        </p>
-        <p>
-         Virtual Appliances
-        </p>
-       </div>
+        <p>On the diagram: Balancer Balancer Balancer IP Packets (Layer 3) (Layer 4) protocols (Layer 7); ALB NLB 3rd Party Security Virtual Appliances.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-616">
        <h2 id="slide-616">
@@ -641,53 +273,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Leverage the AWS internal
-         </li>
+         <li>Leverage the AWS internal network to route to your application</li>
+         <li>2 Anycast IP are created for Edge location Europe America your application</li>
+         <li>The Anycast IP send traffic directly to</li>
+         <li>The Edge locations send the Australia traffic to your application India</li>
         </ul>
-        <p>
-         network to route to your
-        </p>
-        <p>
-         application
-        </p>
-        <ul>
-         <li>
-          2 Anycast IP are created for Edge location Europe
-         </li>
-        </ul>
-        <p>
-         America
-        </p>
-        <p>
-         your application
-        </p>
-        <ul>
-         <li>
-          The Anycast IP send traffic
-         </li>
-        </ul>
-        <p>
-         directly to Edge Locations
-        </p>
-        <p>
-         Private AWS
-        </p>
-        <p>
-         Public ALB
-        </p>
-        <ul>
-         <li>
-          The Edge locations send the
-         </li>
-        </ul>
-        <p>
-         Australia
-        </p>
-        <p>
-         traffic to your application India
-        </p>
-       </div>
+        <p>On the diagram: Edge Locations Private AWS Public ALB.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-617">
        <h2 id="slide-617">
@@ -785,72 +377,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          A highly available, scalable, fully
-         </li>
+         <li>A highly available, scalable, fully example.com? managed and</li>
+         <li>Authoritative = the customer (you) 54.22.33.44 can update the DNS records Client</li>
+         <li>Route 53 is also a Domain Registrar AWS Cloud resources</li>
+         <li>The only AWS service which Public IP provides 100% availability SLA 54.22.33.44 EC2 Instance</li>
+         <li>Why Route 53? 53 is a reference to the traditional DNS port</li>
         </ul>
-        <p>
-         example.com?
-        </p>
-        <p>
-         managed and Authoritative DNS Amazon
-        </p>
-        <p>
-         Route 53
-        </p>
-        <ul>
-         <li>
-          Authoritative = the customer (you)
-         </li>
-        </ul>
-        <p>
-         54.22.33.44
-        </p>
-        <p>
-         can update the DNS records Client
-        </p>
-        <ul>
-         <li>
-          Route 53 is also a Domain
-         </li>
-        </ul>
-        <p>
-         Registrar
-        </p>
-        <ul>
-         <li>
-          Ability to check the health of your
-         </li>
-        </ul>
-        <p>
-         AWS Cloud
-        </p>
-        <p>
-         resources
-        </p>
-        <ul>
-         <li>
-          The only AWS service which
-         </li>
-        </ul>
-        <p>
-         Public IP
-        </p>
-        <p>
-         provides 100% availability SLA 54.22.33.44
-        </p>
-        <p>
-         EC2 Instance
-        </p>
-        <ul>
-         <li>
-          Why Route 53? 53 is a reference
-         </li>
-        </ul>
-        <p>
-         to the traditional DNS port
-        </p>
-       </div>
+        <p>On the diagram: Authoritative DNS Amazon Route 53.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-620">
        <h2 id="slide-620">
@@ -897,42 +431,16 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          A – maps a hostname to IPv4
-         </li>
-         <li>
-          AAAA – maps a hostname to IPv6
-         </li>
-         <li>
-          CNAME – maps a hostname to another hostname
-         </li>
-         <li>
-          The target is a domain name which must have an A or AAAA record
-         </li>
-         <li>
-          Can’t create a CNAME record for the top node of a DNS namespace
-         </li>
+         <li>A – maps a hostname to IPv4</li>
+         <li>AAAA – maps a hostname to IPv6</li>
+         <li>CNAME – maps a hostname to another hostname</li>
+         <li>The target is a domain name which must have an A or AAAA record</li>
+         <li>Can’t create a CNAME record for the top node of a DNS namespace (Zone Apex)</li>
+         <li>Example: you can’t create for example.com, but you can create for www.example.com</li>
+         <li>NS – Name Servers for the Hosted Zone</li>
+         <li>Control how traffic is routed for a domain</li>
         </ul>
-        <p>
-         (Zone Apex)
-        </p>
-        <ul>
-         <li>
-          Example: you can’t create for example.com, but you can create for
-         </li>
-        </ul>
-        <p>
-         www.example.com
-        </p>
-        <ul>
-         <li>
-          NS – Name Servers for the Hosted Zone
-         </li>
-         <li>
-          Control how traffic is routed for a domain
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-622">
        <h2 id="slide-622">
@@ -940,159 +448,28 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          A container for records that define how to route traffic to a
-         </li>
+         <li>A container for records that define how to route traffic to a domain and its subdomains route traffic on the Internet (public domain names) application1.mypublicdomain.com</li>
+         <li>Private Hosted Zones – contain records that specify how you route traffic within one or more VPCs (private domain names) application1.company.internal</li>
+         <li>You pay $0.50 per month per hosted zone</li>
         </ul>
-        <p>
-         domain and its subdomains
-        </p>
-        <ul>
-         <li>
-          Public Hosted Zones – contains records that specify how to
-         </li>
-        </ul>
-        <p>
-         route traffic on the Internet (public domain names)
-        </p>
-        <p>
-         application1.mypublicdomain.com
-        </p>
-        <ul>
-         <li>
-          Private Hosted Zones – contain records that specify how you
-         </li>
-        </ul>
-        <p>
-         route traffic within one or more VPCs (private domain names)
-        </p>
-        <p>
-         application1.company.internal
-        </p>
-        <ul>
-         <li>
-          You pay $0.50 per month per hosted zone
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-623">
        <h2 id="slide-623">
         Route 53 – Public vs. Private Hosted
        </h2>
        <div class="slide-content">
-        <p>
-         Zones
-        </p>
-        <p>
-         Public Hosted Zone Private Hosted Zone
-        </p>
-        <p>
-         example.com?
-        </p>
-        <p>
-         VPC
-        </p>
-        <p>
-         54.22.33.44
-        </p>
-        <p>
-         Private Hosted Zone
-        </p>
-        <p>
-         Client
-        </p>
-        <p>
-         Public Hosted Zone
-        </p>
-        <p>
-         ?
-        </p>
-        <p>
-         l
-        </p>
-        <p>
-         a
-        </p>
-        <p>
-         n
-        </p>
-        <p>
-         r
-        </p>
-        <p>
-         e 5
-        </p>
-        <p>
-         t 3
-        </p>
-        <p>
-         n
-        </p>
-        <p>
-         .
-        </p>
-        <p>
-         i 0
-        </p>
-        <p>
-         .
-        </p>
-        <p>
-         e .
-        </p>
-        <p>
-         0
-        </p>
-        <p>
-         l
-        </p>
-        <p>
-         p . DB Instance
-        </p>
-        <p>
-         m 0
-        </p>
-        <p>
-         VPC 1
-        </p>
-        <p>
-         a (db.example.internal)
-        </p>
-        <p>
-         x
-        </p>
-        <p>
-         e
-        </p>
-        <p>
-         . (Private IP)
-        </p>
-        <p>
-         b
-        </p>
-        <p>
-         d
-        </p>
-        <p>
-         S3 Bucket Amazon EC2 Instance Application EC2 Instance EC2 Instance
-        </p>
-        <p>
-         CloudFront (Public IP) Load Balancer (webapp.example.internal) (api.example.internal)
-        </p>
-        <p>
-         (Private IP) (Private IP)
-        </p>
-       </div>
+        <ul>
+         <li>Zones Public Hosted Zone Private Hosted Zone example.com? VPC 54.22.33.44 Private Hosted Zone Client Public Hosted Zone ? l a n r e 5 t 3 n . i 0 . e . 0 l p . DB Instance m 0 VPC 1 a (db.example.internal) x e . (Private IP) b d S3 Bucket Amazon EC2 Instance Application EC2 Instance EC2 Instance CloudFront (Public IP) Load Balancer (webapp.example.internal) (api.example.internal)</li>
+        </ul>
+        <p>On the diagram: (Private IP) (Private IP).</p>
+</div>
       </div>
       <div class="doc-section" id="slide-624">
        <h2 id="slide-624">
-        Other Services You
+        Other Services You Should Know: Storage
        </h2>
        <div class="slide-content">
-        <p>
-         Should Know: Storage
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-625">
@@ -1101,33 +478,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          An EBS (Elastic Block Store) Volume is a network drive you can
-         </li>
+         <li>An EBS (Elastic Block Store) Volume is a network drive you can attach to your instances while they run</li>
+         <li>It allows your instances to persist data, even after their termination</li>
+         <li>They can only be mounted to one instance at a time (at the CCP level)</li>
+         <li>They are bound to a specific availability zone</li>
+         <li>Analogy: Think of them as a “network USB stick”</li>
         </ul>
-        <p>
-         attach to your instances while they run
-        </p>
-        <ul>
-         <li>
-          It allows your instances to persist data, even after their termination
-         </li>
-         <li>
-          They can only be mounted to one instance at a time (at the CCP
-         </li>
-        </ul>
-        <p>
-         level)
-        </p>
-        <ul>
-         <li>
-          They are bound to a specific availability zone
-         </li>
-         <li>
-          Analogy: Think of them as a “network USB stick”
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-626">
        <h2 id="slide-626">
@@ -1135,40 +492,17 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          It’s a network drive (i.e. not a physical drive)
-         </li>
-         <li>
-          It uses the network to communicate the instance, which means there might be
-         </li>
+         <li>It’s a network drive (i.e. not a physical drive)</li>
+         <li>It uses the network to communicate the instance, which means there might be a bit of latency</li>
+         <li>It can be detached from an EC2 instance and attached to another one quickly</li>
+         <li>It’s locked to an Availability Zone (AZ)</li>
+         <li>An EBS Volume in us-east-1a cannot be attached to us-east-1b</li>
+         <li>To move a volume across, you first need to snapshot it</li>
+         <li>Have a provisioned capacity (size in GBs, and IOPS)</li>
+         <li>You get billed for all the provisioned capacity</li>
+         <li>You can increase the capacity of the drive over time</li>
         </ul>
-        <p>
-         a bit of latency
-        </p>
-        <ul>
-         <li>
-          It can be detached from an EC2 instance and attached to another one quickly
-         </li>
-         <li>
-          It’s locked to an Availability Zone (AZ)
-         </li>
-         <li>
-          An EBS Volume in us-east-1a cannot be attached to us-east-1b
-         </li>
-         <li>
-          To move a volume across, you first need to snapshot it
-         </li>
-         <li>
-          Have a provisioned capacity (size in GBs, and IOPS)
-         </li>
-         <li>
-          You get billed for all the provisioned capacity
-         </li>
-         <li>
-          You can increase the capacity of the drive over time
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-627">
        <h2 id="slide-627">
@@ -1176,18 +510,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         US-EAST-1A US-EAST-1B
-        </p>
-        <p>
-         EBS EBS EBS EBS EBS
-        </p>
-        <p>
-         (10 GB) (100 GB) (50 GB) (50 GB) (10 GB)
-        </p>
-        <p>
-         unattached
-        </p>
-       </div>
+         US-EAST-1A US-EAST-1B EBS EBS EBS EBS EBS (10 GB) (100 GB) (50 GB) (50 GB) (10 GB) unattached
+        </p></div>
       </div>
       <div class="doc-section" id="slide-628">
        <h2 id="slide-628">
@@ -1219,34 +543,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Managed NFS (network file system) that can be mounted on many
-         </li>
+         <li>Managed NFS (network file system) that can be mounted on many EC2 us-east-1a us-east-1b us-east-1c</li>
         </ul>
-        <p>
-         EC2
-        </p>
-        <ul>
-         <li>
-          EFS works with EC2 instances in multi-AZ
-         </li>
-         <li>
-          Highly available, scalable, expensive (3x gp2), pay per use
-         </li>
-        </ul>
-        <p>
-         us-east-1a us-east-1b us-east-1c
-        </p>
-        <p>
-         EC2 Instances EC2 Instances EC2 Instances
-        </p>
-        <p>
-         Security Group
-        </p>
-        <p>
-         EFS FileSystem
-        </p>
-       </div>
+        <p>On the diagram: EC2 Instances EC2 Instances EC2 Instances Security Group EFS FileSystem.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-630">
        <h2 id="slide-630">
@@ -1254,34 +554,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Use cases: content management, web serving, data sharing,
-         </li>
+         <li>Use cases: content management, web serving, data sharing, Wordpress</li>
+         <li>Uses NFSv4.1 protocol</li>
+         <li>Uses security group to control access to EFS</li>
+         <li>Compatible with Linux based AMI (not Windows)</li>
+         <li>Encryption at rest using KMS</li>
+         <li>POSIX file system (~Linux) that has a standard file API</li>
+         <li>File system scales automatically, pay-per-use, no capacity planning!</li>
         </ul>
-        <p>
-         Wordpress
-        </p>
-        <ul>
-         <li>
-          Uses NFSv4.1 protocol
-         </li>
-         <li>
-          Uses security group to control access to EFS
-         </li>
-         <li>
-          Compatible with Linux based AMI (not Windows)
-         </li>
-         <li>
-          Encryption at rest using KMS
-         </li>
-         <li>
-          POSIX file system (~Linux) that has a standard file API
-         </li>
-         <li>
-          File system scales automatically, pay-per-use, no capacity planning!
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-631">
        <h2 id="slide-631">
@@ -1289,49 +570,20 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          EFS Scale
-         </li>
-         <li>
-          1000s of concurrent NFS clients, 10 GB+ /s throughput
-         </li>
-         <li>
-          Grow to Petabyte-scale network file system, automatically
-         </li>
-         <li>
-          Performance Mode (set at EFS creation time)
-         </li>
-         <li>
-          General Purpose (default) – latency-sensitive use cases (web server, CMS, etc…)
-         </li>
-         <li>
-          Max I/O – higher latency, throughput, highly parallel (big data, media processing)
-         </li>
-         <li>
-          Throughput Mode
-         </li>
-         <li>
-          Bursting – 1 TB = 50MiB/s + burst of up to 100MiB/s
-         </li>
-         <li>
-          Provisioned – set your throughput regardless of storage size, ex: 1 GiB/s for 1 TB
-         </li>
+         <li>EFS Scale</li>
+         <li>1000s of concurrent NFS clients, 10 GB+ /s throughput</li>
+         <li>Grow to Petabyte-scale network file system, automatically</li>
+         <li>Performance Mode (set at EFS creation time)</li>
+         <li>General Purpose (default) – latency-sensitive use cases (web server, CMS, etc…)</li>
+         <li>Max I/O – higher latency, throughput, highly parallel (big data, media processing)</li>
+         <li>Throughput Mode</li>
+         <li>Bursting – 1 TB = 50MiB/s + burst of up to 100MiB/s</li>
+         <li>Provisioned – set your throughput regardless of storage size, ex: 1 GiB/s for 1 TB storage</li>
+         <li>Elastic – automatically scales throughput up or down based on your workloads</li>
+         <li>Up to 3GiB/s for reads and 1GiB/s for writes</li>
+         <li>Used for unpredictable workloads</li>
         </ul>
-        <p>
-         storage
-        </p>
-        <ul>
-         <li>
-          Elastic – automatically scales throughput up or down based on your workloads
-         </li>
-         <li>
-          Up to 3GiB/s for reads and 1GiB/s for writes
-         </li>
-         <li>
-          Used for unpredictable workloads
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-632">
        <h2 id="slide-632">
@@ -1339,74 +591,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Storage Tiers (lifecycle management
-         </li>
+         <li>Storage Tiers (lifecycle management feature – move file after N days) lower price to store. year), 50% cheaper no access for 60 days</li>
+         <li>Implement lifecycle policies to move files between storage tiers EFS Standard</li>
+         <li>Availability and durability move Lifecycle Policy</li>
+         <li>Standard: Multi-AZ, great for prod</li>
+         <li>One Zone: One AZ, great for dev, backup enabled by default, compatible with</li>
+         <li>Over 90% in cost savings EFS IA Amazon EFS File System</li>
         </ul>
-        <p>
-         feature – move file after N days)
-        </p>
-        <ul>
-         <li>
-          Standard: for frequently accessed files
-         </li>
-         <li>
-          Infrequent access (EFS-IA): cost to retrieve files,
-         </li>
-        </ul>
-        <p>
-         lower price to store.
-        </p>
-        <ul>
-         <li>
-          Archive: rarely accessed data (few times each
-         </li>
-        </ul>
-        <p>
-         year), 50% cheaper no access
-        </p>
-        <p>
-         for 60 days
-        </p>
-        <ul>
-         <li>
-          Implement lifecycle policies to move files between
-         </li>
-        </ul>
-        <p>
-         storage tiers
-        </p>
-        <p>
-         EFS Standard
-        </p>
-        <ul>
-         <li>
-          Availability and durability move
-         </li>
-        </ul>
-        <p>
-         Lifecycle Policy
-        </p>
-        <ul>
-         <li>
-          Standard: Multi-AZ, great for prod
-         </li>
-         <li>
-          One Zone: One AZ, great for dev, backup enabled
-         </li>
-        </ul>
-        <p>
-         by default, compatible with IA (EFS One Zone-IA)
-        </p>
-        <ul>
-         <li>
-          Over 90% in cost savings EFS IA
-         </li>
-        </ul>
-        <p>
-         Amazon EFS File System
-        </p>
-       </div>
+        <p>On the diagram: IA (EFS One Zone-IA).</p>
+</div>
       </div>
       <div class="doc-section" id="slide-633">
        <h2 id="slide-633">
@@ -1414,68 +607,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          EBS volumes…
-         </li>
+         <li>EBS volumes… Availability Zone 1 Availability Zone 2 EBS EBS them while your application is handling a lot of traffic</li>
+         <li>Root EBS Volumes of instances get snapshot restore terminated by default if the EC2 instance gets terminated. (you can disable that) EBS Snapshot</li>
         </ul>
-        <p>
-         Availability Zone 1 Availability Zone 2
-        </p>
-        <ul>
-         <li>
-          one instance (except multi-attach io1/io2)
-         </li>
-         <li>
-          are locked at the Availability Zone (AZ) level
-         </li>
-         <li>
-          gp2: IO increases if the disk size increases
-         </li>
-         <li>
-          gp3 &amp; io1: can increase IO independently
-         </li>
-         <li>
-          To migrate an EBS volume across AZ
-         </li>
-         <li>
-          Take a snapshot
-         </li>
-         <li>
-          Restore the snapshot to another AZ
-         </li>
-        </ul>
-        <p>
-         EBS EBS
-        </p>
-        <ul>
-         <li>
-          EBS backups use IO and you shouldn’t run
-         </li>
-        </ul>
-        <p>
-         them while your application is handling a lot
-        </p>
-        <p>
-         of traffic
-        </p>
-        <ul>
-         <li>
-          Root EBS Volumes of instances get
-         </li>
-        </ul>
-        <p>
-         snapshot restore
-        </p>
-        <p>
-         terminated by default if the EC2 instance
-        </p>
-        <p>
-         gets terminated. (you can disable that)
-        </p>
-        <p>
-         EBS Snapshot
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-634">
        <h2 id="slide-634">
@@ -1483,66 +618,21 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Mounting 100s of instances across AZ
-         </li>
+         <li>Mounting 100s of instances across AZ Availability Zone 1 Availability Zone 2 Linux Linux EFS EFS savings</li>
+         <li>Remember: EFS vs EBS vs Instance Store EFS</li>
         </ul>
-        <p>
-         Availability Zone 1 Availability Zone 2
-        </p>
-        <ul>
-         <li>
-          EFS share website files (WordPress)
-         </li>
-        </ul>
-        <p>
-         Linux Linux
-        </p>
-        <ul>
-         <li>
-          Only for Linux Instances (POSIX)
-         </li>
-         <li>
-          EFS has a higher price point than EBS
-         </li>
-         <li>
-          Can leverage Storage Tiers for cost
-         </li>
-        </ul>
-        <p>
-         EFS EFS
-        </p>
-        <p>
-         savings
-        </p>
-        <p>
-         Mount Mount
-        </p>
-        <p>
-         Target Target
-        </p>
-        <ul>
-         <li>
-          Remember: EFS vs EBS vs Instance
-         </li>
-        </ul>
-        <p>
-         Store
-        </p>
-        <p>
-         EFS
-        </p>
-       </div>
+        <p>On the diagram: Mount Mount Target Target.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-635">
        <h2 id="slide-635">
         Making GenAI
        </h2>
        <div class="slide-content">
-        <p>
-         Architectural Decisions
-        </p>
-       </div>
+        <ul>
+         <li>Architectural Decisions</li>
+        </ul>
+</div>
       </div>
       <div class="doc-section" id="slide-636">
        <h2 id="slide-636">
@@ -1550,191 +640,34 @@
        </h2>
        <div class="slide-content">
         <p>
-         just Bedrock
-        </p>
-        <p>
-         Source: “Generative AI Application Builder on AWS”
-        </p>
-       </div>
+         just Bedrock Source: “Generative AI Application Builder on AWS”
+        </p></div>
       </div>
       <div class="doc-section" id="slide-637">
        <h2 id="slide-637">
         Choosing a Vector Store
        </h2>
        <div class="slide-content">
-        <p>
-         Cost Ops Key limitations /
-        </p>
-        <p>
-         Option Best fit Why you’d choose it Security &amp; compliance
-        </p>
-        <p>
-         profile burden gotchas
-        </p>
-        <p>
-         Custom RAG at Mature search features + strong
-        </p>
-        <p>
-         OpenSearch Service (managed $$–$$$ VPC patterns, fine-grained access You pay for provisioned
-        </p>
-        <p>
-         scale where you control over performance tuning, Medium
-        </p>
-        <p>
-         cluster) (always-on) controls (varies by config) capacity; tuning matters
-        </p>
-        <p>
-         want control index settings, networking
-        </p>
-        <p>
-         Spiky/variable $–$$ Less tuning control;
-        </p>
-        <p>
-         Don’t manage clusters; good IAM-centric patterns; fewer knobs
-        </p>
-        <p>
-         OpenSearch Serverless query traffic; (usage- Low performance predictability
-        </p>
-        <p>
-         default for “serverless RAG” than provisioned
-        </p>
-        <p>
-         low-ops based) can vary
-        </p>
-        <p>
-         Enterprise Built for enterprise content +
-        </p>
-        <p>
-         Less “vector-db tinkering”;
-        </p>
-        <p>
-         document document-level ACL enforcement
-        </p>
-        <p>
-         Amazon Kendra $$$ Very low Strong enterprise security posture cost can be high for large
-        </p>
-        <p>
-         search with (huge if
-        </p>
-        <p>
-         corp deployments
-        </p>
-        <p>
-         permissions SharePoint/Confluence/Box)
-        </p>
-        <p>
-         “RAG + You already have relational + Strong compliance story + DB Needs pgvector enabled +
-        </p>
-        <p>
-         $$ (depends
-        </p>
-        <p>
-         Aurora PostgreSQL + pgvector relational data” metadata filters + transactions; add Medium governance; works in GovCloud per correct version; scaling and
-        </p>
-        <p>
-         on size/HA)
-        </p>
-        <p>
-         in one system vector similarity in the same DB AWS ANN tuning are your job
-        </p>
-        <p>
-         “RAG + graph Best when relationships matter It’s an analytics engine;
-        </p>
-        <p>
-         relationships” (fraud rings, supply chain, IAM Good for regulated industries; graph vector loading has
-        </p>
-        <p>
-         Neptune Analytics $$–$$$ Medium
-        </p>
-        <p>
-         and hybrid graphs) + vector search inside governance patterns constraints (e.g., not from
-        </p>
-        <p>
-         reasoning traversals Neptune DB snapshots)
-        </p>
-        <p>
-         Massive-scale,
-        </p>
-        <p>
-         Purpose-built vector store in S3; Metadata / filtering limits
-        </p>
-        <p>
-         cost-optimized
-        </p>
-        <p>
-         claims big cost reduction + simple $ (very cost- Inherits S3 durability/availability (e.g., per-vector metadata
-        </p>
-        <p>
-         Amazon S3 Vectors vector storage Very low
-        </p>
-        <p>
-         “no infra” operations, but potentially driven) model; IAM-based access patterns limits when used w/ Bedrock
-        </p>
-        <p>
-         (especially for
-        </p>
-        <p>
-         high latency KB) – Can be very slow
-        </p>
-        <p>
-         S3 data)
-        </p>
-       </div>
+        <ul>
+         <li>Cost Ops Key limitations / Option Best fit Why you’d choose it Security &amp; compliance profile burden gotchas Custom RAG at Mature search features + strong OpenSearch Service (managed $$–$$$ VPC patterns, fine-grained access You pay for provisioned scale where you control over performance tuning, Medium cluster) (always-on) controls (varies by config) capacity; tuning matters want control index settings, networking Spiky/variable $–$$ Less tuning control; Don’t manage clusters; good IAM-centric patterns; fewer knobs OpenSearch Serverless query traffic; (usage- Low performance predictability default for “serverless RAG” than provisioned low-ops based) can vary Enterprise Built for enterprise content + Less “vector-db tinkering”; document document-level ACL enforcement Amazon Kendra $$$ Very low Strong enterprise security posture cost can be high for large search with (huge if corp deployments permissions SharePoint/Confluence/Box) “RAG + You already have relational + Strong compliance story + DB Needs pgvector enabled + $$ (depends Aurora PostgreSQL + pgvector relational data” metadata filters + transactions; add Medium governance; works in GovCloud per correct version; scaling and on size/HA) in one system vector similarity in the same DB AWS ANN tuning are your job “RAG + graph Best when relationships matter It’s an analytics engine; relationships” (fraud rings, supply chain, IAM Good for regulated industries; graph vector loading has Neptune Analytics $$–$$$ Medium and hybrid graphs) + vector search inside governance patterns constraints (e.g., not from reasoning traversals Neptune DB snapshots) Massive-scale, Purpose-built vector store in S3; Metadata / filtering limits cost-optimized claims big cost reduction + simple $ (very cost- Inherits S3 durability/availability (e.g., per-vector metadata Amazon S3 Vectors vector storage Very low “no infra” operations, but potentially driven) model; IAM-based access patterns limits when used w/ Bedrock (especially for high latency KB) – Can be very slow S3 data)</li>
+        </ul>
+</div>
       </div>
       <div class="doc-section" id="slide-638">
        <h2 id="slide-638">
         Choosing a Vector Store
        </h2>
        <div class="slide-content">
-        <p>
-         If the question mentions…
-        </p>
         <ul>
-         <li>
-          SharePoint / Confluence / document permissions / “must respect
-         </li>
+         <li>If the question mentions…</li>
+         <li>SharePoint / Confluence / document permissions / “must respect existing ACLs” → Kendra</li>
+         <li>Graph relationships (“who knows who”, fraud rings, lineage, dependency graphs) → Neptune Analytics</li>
+         <li>Already on Postgres + need joins/transactions + vector search → Aurora + pgvector</li>
+         <li>Huge vector corpus + cost pressure + vectors mostly tied to S3 objects → S3 Vectors</li>
+         <li>Need full search platform + lots of tuning control → OpenSearch managed</li>
+         <li>Unpredictable traffic + “minimize ops” → OpenSearch Serverless</li>
         </ul>
-        <p>
-         existing ACLs” → Kendra
-        </p>
-        <ul>
-         <li>
-          Graph relationships (“who knows who”, fraud rings, lineage,
-         </li>
-        </ul>
-        <p>
-         dependency graphs) → Neptune Analytics
-        </p>
-        <ul>
-         <li>
-          Already on Postgres + need joins/transactions + vector search →
-         </li>
-        </ul>
-        <p>
-         Aurora + pgvector
-        </p>
-        <ul>
-         <li>
-          Huge vector corpus + cost pressure + vectors mostly tied to S3
-         </li>
-        </ul>
-        <p>
-         objects → S3 Vectors
-        </p>
-        <ul>
-         <li>
-          Need full search platform + lots of tuning control → OpenSearch
-         </li>
-        </ul>
-        <p>
-         managed
-        </p>
-        <ul>
-         <li>
-          Unpredictable traffic + “minimize ops” → OpenSearch Serverless
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-639">
        <h2 id="slide-639">
@@ -1742,21 +675,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Cost-first: S3 Vectors (massive corpora, infrequent queries)
-        </p>
-        <p>
-         Permissions-first: Kendra
-        </p>
-        <p>
-         Relationship-first: Neptune Analytics
-        </p>
-        <p>
-         SQL-first: Aurora + pgvector
-        </p>
-        <p>
-         Search-first: OpenSearch (managed/serverless)
-        </p>
-       </div>
+         Cost-first: S3 Vectors (massive corpora, infrequent queries) Permissions-first: Kendra Relationship-first: Neptune Analytics SQL-first: Aurora + pgvector Search-first: OpenSearch (managed/serverless)
+        </p></div>
       </div>
       <div class="doc-section" id="slide-640">
        <h2 id="slide-640">
@@ -1764,30 +684,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Dimension OpenSearch OpenSearch Serverless
-        </p>
-        <p>
-         Billing Always-on nodes Per-request + storage
-        </p>
-        <p>
-         Tuning Full control (, shards) Limited
-        </p>
-        <p>
-         Latency Predictable Variable
-        </p>
-        <p>
-         Scaling Manual/Auto Automatic
-        </p>
-        <p>
-         “Need fine-grained
-        </p>
-        <p>
-         Exam Bias “Unpredictable traffic”
-        </p>
-        <p>
-         control”
-        </p>
-       </div>
+         Dimension OpenSearch OpenSearch Serverless Billing Always-on nodes Per-request + storage Tuning Full control (, shards) Limited Latency Predictable Variable Scaling Manual/Auto Automatic “Need fine-grained Exam Bias “Unpredictable traffic” control”
+        </p></div>
       </div>
       <div class="doc-section" id="slide-641">
        <h2 id="slide-641">
@@ -1795,32 +693,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Functions?
-        </p>
-        <ul>
-         <li>
-          Auditable state transitions
-         </li>
-         <li>
-          Retry &amp; failure isolation
-         </li>
-         <li>
-          Explicit approval steps
-         </li>
-         <li>
-          Human approval
-         </li>
-         <li>
-          Serverless is nice, but Step Functions
-         </li>
-        </ul>
-        <p>
-         aren’t the only serverless choice.
-        </p>
-        <p>
-         Source: Orchestrating Clinical Generative AI Workflows Using AWS Step Functions
-        </p>
-       </div>
+         Functions? aren’t the only serverless choice. Source: Orchestrating Clinical Generative AI Workflows Using AWS Step Functions
+        </p></div>
       </div>
       <div class="doc-section" id="slide-642">
        <h2 id="slide-642">
@@ -1828,78 +702,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Internal use only
-         </li>
-         <li>
-          Not worrying about
-         </li>
+         <li>Internal use only</li>
+         <li>Not worrying about CloudFront, WAF for Bedrock retrieval access control required for</li>
+         <li>And for Sharepoint integration user context passed through to Kendra for auth</li>
+         <li>Bedrock used for retrieval Amazon Cognito Amazon Kendra using Kendra, generation of result</li>
         </ul>
-        <p>
-         CloudFront, WAF
-        </p>
-        <ul>
-         <li>
-          Kendra is appropriate here
-         </li>
-        </ul>
-        <p>
-         for Bedrock retrieval
-        </p>
-        <ul>
-         <li>
-          Due to document-level
-         </li>
-        </ul>
-        <p>
-         access control required for
-        </p>
-        <p>
-         Legal
-        </p>
-        <p>
-         Amazon API Gateway AWS Lambda Amazon Bedrock
-        </p>
-        <ul>
-         <li>
-          And for Sharepoint
-         </li>
-        </ul>
-        <p>
-         integration
-        </p>
-        <ul>
-         <li>
-          Cognito authenticates users,
-         </li>
-        </ul>
-        <p>
-         user context passed through
-        </p>
-        <p>
-         to Kendra for auth
-        </p>
-        <ul>
-         <li>
-          Bedrock used for retrieval
-         </li>
-        </ul>
-        <p>
-         Amazon Cognito
-        </p>
-        <p>
-         Amazon Kendra using Kendra, generation of
-        </p>
-        <p>
-         result
-        </p>
-        <p>
-         Amazon Simple Storage
-        </p>
-        <p>
-         Service (Amazon S3) Sharepoint
-        </p>
-       </div>
+        <p>On the diagram: Legal Amazon API Gateway AWS Lambda Amazon Bedrock; Amazon Simple Storage Service (Amazon S3) Sharepoint.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-643">
        <h2 id="slide-643">
@@ -1907,83 +716,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          External-facing systems
-         </li>
+         <li>External-facing systems need</li>
+         <li>Lambda can call Bedrock, referencing AWS WAF Amazon CloudFront data in OpenSearch</li>
+         <li>Maybe Lambda also does other DB queries here</li>
+         <li>If personal / private info is involved, Cognito may Amazon API Gateway AWS Lambda Amazon Bedrock also be a factor</li>
+         <li>Requirements may also involve guardrails ingestion Amazon OpenSearch Lambda -&gt; Bedrock (for (Serverless) embeddings) -&gt; OpenSearch?</li>
         </ul>
-        <p>
-         need WAF, CloudFront,
-        </p>
-        <p>
-         API Gateway
-        </p>
-        <ul>
-         <li>
-          Lambda can call
-         </li>
-        </ul>
-        <p>
-         Bedrock, referencing
-        </p>
-        <p>
-         AWS WAF Amazon CloudFront
-        </p>
-        <p>
-         data in OpenSearch
-        </p>
-        <ul>
-         <li>
-          Maybe Lambda also
-         </li>
-        </ul>
-        <p>
-         does other DB queries
-        </p>
-        <p>
-         here
-        </p>
-        <ul>
-         <li>
-          If personal / private info
-         </li>
-        </ul>
-        <p>
-         is involved, Cognito may
-        </p>
-        <p>
-         Amazon API Gateway AWS Lambda Amazon Bedrock also be a factor
-        </p>
-        <ul>
-         <li>
-          Requirements may also
-         </li>
-        </ul>
-        <p>
-         involve guardrails
-        </p>
-        <ul>
-         <li>
-          Think also about
-         </li>
-        </ul>
-        <p>
-         ingestion
-        </p>
-        <ul>
-         <li>
-          S3 -&gt; EventBridge -&gt;
-         </li>
-        </ul>
-        <p>
-         Amazon OpenSearch Lambda -&gt; Bedrock (for
-        </p>
-        <p>
-         (Serverless) embeddings) -&gt;
-        </p>
-        <p>
-         OpenSearch?
-        </p>
-       </div>
+        <p>On the diagram: WAF, CloudFront, API Gateway.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-644">
        <h2 id="slide-644">
@@ -2061,7 +801,7 @@
       </li>
       <li>
        <a href="#slide-615">
-        Application Load Network Load Gateway Lo...
+        Application Load Network Load Gateway Load
        </a>
       </li>
       <li>
@@ -2106,7 +846,7 @@
       </li>
       <li>
        <a href="#slide-624">
-        Other Services You
+        Other Services You Should Know: Storage
        </a>
       </li>
       <li>
@@ -2214,6 +954,19 @@
    </div>
   </div>
   <script>
+   
+   function toggleTheme() {
+     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+     document.documentElement.setAttribute("data-theme", next);
+     localStorage.setItem("aip-theme", next);
+     document.querySelectorAll(".theme-toggle").forEach(function (button) {
+       button.textContent = next === "dark" ? "Light" : "Dark";
+     });
+   }
+   document.querySelectorAll(".theme-toggle").forEach(function (button) {
+     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+   });
+
    function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }

@@ -7,6 +7,13 @@
    Security, Identity, and Compliance – AWS GenAI Developer Pro (AIP-C01)
   </title>
   <link href="style.css" rel="stylesheet"/>
+ <script>
+(function () {
+  var saved = localStorage.getItem("aip-theme");
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
  </head>
  <body>
   <div class="mobile-header">
@@ -16,6 +23,8 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
+   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
+     
   </div>
   <div class="app-container">
    <nav class="sidebar" id="sidebar">
@@ -23,94 +32,32 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
+     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
     </div>
     <ul class="nav-list">
-     <li>
-      <a href="index.html">
-       🏠 Home
-      </a>
-     </li>
-     <li class="divider">
-      Course Sections
-     </li>
-     <li class="">
-      <a href="generative-ai-fundamentals-and-bedrock.html">
-       Generative AI Fundamentals and Bedrock
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-data-for-generative-ai.html">
-       Managing Data for Generative AI
-      </a>
-     </li>
-     <li class="">
-      <a href="agentic-ai.html">
-       Agentic AI
-      </a>
-     </li>
-     <li class="">
-      <a href="operations-efficiency-and-optimization.html">
-       Operations Efficiency and Optimization
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-models-with-sagemaker-ai.html">
-       Managing Models with SageMaker AI
-      </a>
-     </li>
-     <li class="">
-      <a href="more-tools-for-building-ai-applications.html">
-       More Tools for Building AI Applications
-      </a>
-     </li>
-     <li class="">
-      <a href="governance-and-qa.html">
-       Governance and QA
-      </a>
-     </li>
-     <li class="active">
-      <a href="security-identity-and-compliance.html">
-       Security, Identity, and Compliance
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-analytics.html">
-       Other Services - Analytics
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-compute-containers.html">
-       Other Services - Compute &amp; Containers
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-database.html">
-       Other Services - Database
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-developer-tools.html">
-       Other Services - Developer Tools
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-machine-learning.html">
-       Other Services - Machine Learning
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-storage-networking.html">
-       Other Services - Storage &amp; Networking
-      </a>
-     </li>
-     <li class="">
-      <a href="exam-preparation.html">
-       Exam Preparation
-      </a>
-     </li>
+     <li><a href="index.html">Home</a></li>
+     <li class="divider">Foundations</li>
+     <li><a href="generative-ai-fundamentals-and-bedrock.html">Fundamentals and Bedrock</a></li>
+     <li><a href="managing-data-for-generative-ai.html">Managing data</a></li>
+     <li><a href="agentic-ai.html">Agentic AI</a></li>
+     <li><a href="more-tools-for-building-ai-applications.html">More building tools</a></li>
+     <li class="divider">Run it</li>
+     <li><a href="managing-models-with-sagemaker-ai.html">SageMaker AI</a></li>
+     <li><a href="operations-efficiency-and-optimization.html">Operations and cost</a></li>
+     <li><a href="governance-and-qa.html">Governance and QA</a></li>
+     <li class="active"><a href="security-identity-and-compliance.html">Security and compliance</a></li>
+     <li class="divider">Other AWS services</li>
+     <li><a href="other-services-analytics.html">Analytics</a></li>
+     <li><a href="other-services-compute-containers.html">Compute and containers</a></li>
+     <li><a href="other-services-database.html">Database</a></li>
+     <li><a href="other-services-developer-tools.html">Developer tools</a></li>
+     <li><a href="other-services-machine-learning.html">Machine learning</a></li>
+     <li><a href="other-services-storage-networking.html">Storage and networking</a></li>
+     <li class="divider">Exam</li>
+     <li><a href="exam-preparation.html">Exam preparation</a></li>
     </ul>
    </nav>
    <div class="main-wrapper">
@@ -130,48 +77,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Dealing with PII or other sensitive
-         </li>
+         <li>Dealing with PII or other sensitive data</li>
+         <li>digits of a credit card or social security number</li>
+         <li>Masking passwords</li>
+         <li>Supported in Glue DataBrew and Redshift</li>
+         <li>--create a masking policy that fully masks the credit card number</li>
         </ul>
-        <p>
-         data
-        </p>
-        <ul>
-         <li>
-          Masking obfuscates data
-         </li>
-         <li>
-          For example, masking all but the last 4
-         </li>
-        </ul>
-        <p>
-         digits of a credit card or social security
-        </p>
-        <p>
-         number
-        </p>
-        <ul>
-         <li>
-          Masking passwords
-         </li>
-         <li>
-          Supported in Glue DataBrew and
-         </li>
-        </ul>
-        <p>
-         Redshift
-        </p>
-        <p>
-         --create a masking policy that fully masks the credit card number
-        </p>
-        <p>
-         CREATE MASKING POLICY mask_credit_card_full WITH (credit_card
-        </p>
-        <p>
-         VARCHAR(256)) USING ('000000XXXX0000'::TEXT);
-        </p>
-       </div>
+        <pre><code>CREATE MASKING POLICY mask_credit_card_full WITH (credit_card VARCHAR(256)) USING ('000000XXXX0000'::TEXT);</code></pre>
+</div>
       </div>
       <div class="doc-section" id="slide-452">
        <h2 id="slide-452">
@@ -179,34 +92,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Anonymization techniques
-         </li>
-         <li>
-          Replace with random
-         </li>
-         <li>
-          Shuffle
-         </li>
-         <li>
-          Encrypt (deterministic or
-         </li>
+         <li>Anonymization techniques</li>
+         <li>Replace with random</li>
+         <li>Shuffle</li>
+         <li>Encrypt (deterministic or probabilistic)</li>
+         <li>Hashing</li>
+         <li>Or just delete it or don’t import it in the first place.</li>
         </ul>
-        <p>
-         probabilistic)
-        </p>
-        <ul>
-         <li>
-          Hashing
-         </li>
-         <li>
-          Or just delete it or don’t
-         </li>
-        </ul>
-        <p>
-         import it in the first place.
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-453">
        <h2 id="slide-453">
@@ -214,104 +107,26 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Salting involves appending or prepending a random
-         </li>
+         <li>Salting involves appending or prepending a random value, known as a "salt," to a piece of data (often a password) before hashing it.</li>
+         <li>Prevents pre-computed "rainbow table" attacks where adversaries use pre-generated hashes of commonly used passwords to find matches.</li>
+         <li>Ensures that the same piece of data (like two identical passwords) doesn't produce the same hash across different instances due to the unique salt.</li>
+         <li>Use strong, cryptographically secure random values for salts</li>
+         <li>Rotate salts periodically</li>
+         <li>Each user should have a unique salt</li>
+         <li>Salt and hash passwords before storing</li>
         </ul>
-        <p>
-         value, known as a "salt," to a piece of data (often a
-        </p>
-        <p>
-         password) before hashing it.
-        </p>
-        <ul>
-         <li>
-          Prevents pre-computed "rainbow table" attacks
-         </li>
-        </ul>
-        <p>
-         where adversaries use pre-generated hashes of
-        </p>
-        <p>
-         commonly used passwords to find matches.
-        </p>
-        <ul>
-         <li>
-          Ensures that the same piece of data (like two
-         </li>
-        </ul>
-        <p>
-         identical passwords) doesn't produce the same hash
-        </p>
-        <p>
-         across different instances due to the unique salt.
-        </p>
-        <ul>
-         <li>
-          Use strong, cryptographically secure random values
-         </li>
-        </ul>
-        <p>
-         for salts
-        </p>
-        <ul>
-         <li>
-          Rotate salts periodically
-         </li>
-         <li>
-          Each user should have a unique salt
-         </li>
-         <li>
-          Salt and hash passwords before storing
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-454">
        <h2 id="slide-454">
         Key Salting: Example
        </h2>
        <div class="slide-content">
-        <p>
-         Hashed value
-        </p>
-        <p>
-         Username Salt value String to be hashed = SHA256 (Password +
-        </p>
-        <p>
-         Salt value)
-        </p>
-        <p>
-         9C9B913EB1B6254F4737
-        </p>
-        <p>
-         password123D;%yL9TS:5 CE947EFD16F16E916F9D6
-        </p>
-        <p>
-         user1 D;%yL9TS:5PalS/d
-        </p>
-        <p>
-         PalS/d EE5C1102A2002E48D4C8
-        </p>
-        <p>
-         8BD
-        </p>
-        <p>
-         6058B4EB46BD6487298B
-        </p>
-        <p>
-         password123)&lt;,- 59440EC8E70EAE482239F
-        </p>
-        <p>
-         user2 )&lt;,-&lt;U(jLezy4j&gt;*
-        </p>
-        <p>
-         &lt;U(jLezy4j&gt;* F2B4E7CA69950DFBD553
-        </p>
-        <p>
-         2F2
-        </p>
-       </div>
+        <ul>
+         <li>Hashed value Username Salt value String to be hashed = SHA256 (Password + Salt value) 9C9B913EB1B6254F4737 password123D;%yL9TS:5 CE947EFD16F16E916F9D6 user1 D;%yL9TS:5PalS/d PalS/d EE5C1102A2002E48D4C8 8BD 6058B4EB46BD6487298B password123)&lt;,- 59440EC8E70EAE482239F user2</li>
+        </ul>
+        <p>On the diagram: )&lt;,-&lt;U(jLezy4j&gt;* &lt;U(jLezy4j&gt;* F2B4E7CA69950DFBD553 2F2.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-455">
        <h2 id="slide-455">
@@ -319,137 +134,49 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          IAM = Identity and Access Management, Global service
-         </li>
-         <li>
-          Root account created by default, shouldn’t be used or shared
-         </li>
-         <li>
-          Users are people within your organization, and can be grouped
-         </li>
-         <li>
-          Groups only contain users, not other groups
-         </li>
-         <li>
-          Users don’t have to belong to a group, and user can belong to multiple
-         </li>
+         <li>IAM = Identity and Access Management, Global service</li>
+         <li>Root account created by default, shouldn’t be used or shared</li>
+         <li>Users are people within your organization, and can be grouped</li>
+         <li>Groups only contain users, not other groups</li>
+         <li>Users don’t have to belong to a group, and user can belong to multiple groups</li>
         </ul>
-        <p>
-         groups
-        </p>
-        <p>
-         Group: Developers Group: Operations
-        </p>
-        <p>
-         Group
-        </p>
-        <p>
-         Audit Team
-        </p>
-        <p>
-         Alice Bob Charles David Edward Fred
-        </p>
-       </div>
+        <p>On the diagram: Group: Developers Group: Operations Group Audit Team Alice Bob Charles David Edward Fred.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-456">
        <h2 id="slide-456">
         IAM: Permissions
        </h2>
        <div class="slide-content">
-        <p>
-         {
-        </p>
-        <p>
-         "Version": "2012-10-17",
-        </p>
         <ul>
-         <li>
-          Users or Groups can be "Statement": [
-         </li>
+         <li>Users or groups can be assigned JSON documents called policies.</li>
+         <li>These policies define the permissions of the users.</li>
+         <li>Apply least privilege: don’t give more permissions than a user needs.</li>
         </ul>
-        <p>
-         {
-        </p>
-        <p>
-         assigned JSON "Effect": "Allow",
-        </p>
-        <p>
-         "Action": "ec2:Describe*",
-        </p>
-        <p>
-         documents called policies
-        </p>
-        <p>
-         "Resource": "*"
-        </p>
-        <p>
-         },
-        </p>
-        <ul>
-         <li>
-          These policies define the {
-         </li>
-        </ul>
-        <p>
-         "Effect": "Allow",
-        </p>
-        <p>
-         permissions of the users
-        </p>
-        <p>
-         "Action": "elasticloadbalancing:Describe*",
-        </p>
-        <p>
-         "Resource": "*"
-        </p>
-        <p>
-         },
-        </p>
-        <ul>
-         <li>
-          In AWS you apply the least
-         </li>
-        </ul>
-        <p>
-         {
-        </p>
-        <p>
-         privilege principle: don’t "Effect": "Allow",
-        </p>
-        <p>
-         "Action": [
-        </p>
-        <p>
-         give more permissions
-        </p>
-        <p>
-         "cloudwatch:ListMetrics",
-        </p>
-        <p>
-         "cloudwatch:GetMetricStatistics",
-        </p>
-        <p>
-         than a user needs
-        </p>
-        <p>
-         "cloudwatch:Describe*"
-        </p>
-        <p>
-         ],
-        </p>
-        <p>
-         "Resource": "*"
-        </p>
-        <p>
-         }
-        </p>
-        <p>
-         ]
-        </p>
-        <p>
-         }
-        </p>
+        <pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "ec2:Describe*",
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "elasticloadbalancing:Describe*",
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:ListMetrics",
+        "cloudwatch:GetMetricStatistics",
+        "cloudwatch:Describe*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}</code></pre>
        </div>
       </div>
       <div class="doc-section" id="slide-457">
@@ -458,18 +185,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Audit Team
-        </p>
-        <p>
-         Developers Operations
-        </p>
-        <p>
-         inline
-        </p>
-        <p>
-         Alice Bob Charles David Edward Fred
-        </p>
-       </div>
+         Audit Team Developers Operations inline Alice Bob Charles David Edward Fred
+        </p></div>
       </div>
       <div class="doc-section" id="slide-458">
        <h2 id="slide-458">
@@ -477,69 +194,19 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Consists of
-         </li>
-         <li>
-          Version: policy language version, always include
-         </li>
+         <li>Consists of</li>
+         <li>Version: policy language version, always include “2012-10-17”</li>
+         <li>Id: an identifier for the policy (optional)</li>
+         <li>Statement: one or more individual statements (required)</li>
+         <li>Statements consists of</li>
+         <li>Sid: an identifier for the statement (optional)</li>
+         <li>Effect: whether the statement allows or denies access (Allow, Deny)</li>
+         <li>Principal: account/user/role to which this policy applied to</li>
+         <li>Action: list of actions this policy allows or denies</li>
+         <li>Resource: list of resources to which the actions applied to</li>
+         <li>Condition: conditions for when this policy is in effect sundog-educatio(no.cpomtional)</li>
         </ul>
-        <p>
-         “2012-10-17”
-        </p>
-        <ul>
-         <li>
-          Id: an identifier for the policy (optional)
-         </li>
-         <li>
-          Statement: one or more individual statements
-         </li>
-        </ul>
-        <p>
-         (required)
-        </p>
-        <ul>
-         <li>
-          Statements consists of
-         </li>
-         <li>
-          Sid: an identifier for the statement (optional)
-         </li>
-         <li>
-          Effect: whether the statement allows or denies
-         </li>
-        </ul>
-        <p>
-         access (Allow, Deny)
-        </p>
-        <ul>
-         <li>
-          Principal: account/user/role to which this policy
-         </li>
-        </ul>
-        <p>
-         applied to
-        </p>
-        <ul>
-         <li>
-          Action: list of actions this policy allows or denies
-         </li>
-         <li>
-          Resource: list of resources to which the actions
-         </li>
-        </ul>
-        <p>
-         applied to
-        </p>
-        <ul>
-         <li>
-          Condition: conditions for when this policy is in effect
-         </li>
-        </ul>
-        <p>
-         sundog-educatio(no.cpomtional)
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-459">
        <h2 id="slide-459">
@@ -547,129 +214,40 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Strong passwords = higher security for your account
-         </li>
-         <li>
-          In AWS, you can setup a password policy:
-         </li>
-         <li>
-          Set a minimum password length
-         </li>
-         <li>
-          Require specific character types:
-         </li>
-         <li>
-          including uppercase letters
-         </li>
-         <li>
-          lowercase letters
-         </li>
-         <li>
-          numbers
-         </li>
-         <li>
-          non-alphanumeric characters
-         </li>
-         <li>
-          Allow all IAM users to change their own passwords
-         </li>
-         <li>
-          Require users to change their password after some time (password
-         </li>
+         <li>Strong passwords = higher security for your account</li>
+         <li>In AWS, you can setup a password policy:</li>
+         <li>Set a minimum password length</li>
+         <li>Require specific character types:</li>
+         <li>including uppercase letters</li>
+         <li>lowercase letters</li>
+         <li>numbers</li>
+         <li>non-alphanumeric characters</li>
+         <li>Allow all IAM users to change their own passwords</li>
+         <li>Require users to change their password after some time (password expiration)</li>
+         <li>Prevent password re-use</li>
         </ul>
-        <p>
-         expiration)
-        </p>
-        <ul>
-         <li>
-          Prevent password re-use
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-460">
        <h2 id="slide-460">
         Multi Factor Authentication - MFA
        </h2>
        <div class="slide-content">
-        <p>
-         M F A
-        </p>
         <ul>
-         <li>
-          Users have access to your account and can possibly change
-         </li>
+         <li>M F A configurations or delete resources in your AWS account + Password Alice</li>
+         <li>Main benefit of MFA: if a password is stolen or hacked, the account is not compromised M F A =&gt; Successful login</li>
         </ul>
-        <p>
-         configurations or delete resources in your AWS account
-        </p>
-        <ul>
-         <li>
-          You want to protect your Root Accounts and IAM users
-         </li>
-         <li>
-          MFA = password you know + security device you own
-         </li>
-        </ul>
-        <p>
-         +
-        </p>
-        <p>
-         Password
-        </p>
-        <p>
-         Alice
-        </p>
-        <ul>
-         <li>
-          Main benefit of MFA:
-         </li>
-        </ul>
-        <p>
-         if a password is stolen or hacked, the account is not
-        </p>
-        <p>
-         compromised
-        </p>
-        <p>
-         M F A
-        </p>
-        <p>
-         =&gt;
-        </p>
-        <p>
-         Successful login
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-461">
        <h2 id="slide-461">
         MFA devices options in AWS
        </h2>
        <div class="slide-content">
-        <p>
-         Virtual MFA device Universal 2nd Factor (U2F) Security Key
-        </p>
-        <p>
-         YubiKey by Yubico (3rd party)
-        </p>
-        <p>
-         Google Authenticator Authy
-        </p>
-        <p>
-         (phone only) (phone only)
-        </p>
-        <p>
-         Support for multiple root and IAM users
-        </p>
-        <p>
-         Support for multiple tokens on a single device.
-        </p>
-        <p>
-         using a single security key
-        </p>
-       </div>
+        <ul>
+         <li>Virtual MFA device Universal 2nd Factor (U2F) Security Key YubiKey by Yubico (3rd party) Google Authenticator Authy (phone only) (phone only) Support for multiple root and IAM users Support for multiple tokens on a single device. using a single security key</li>
+        </ul>
+</div>
       </div>
       <div class="doc-section" id="slide-462">
        <h2 id="slide-462">
@@ -677,129 +255,51 @@
        </h2>
        <div class="slide-content">
         <p>
-         Hardware Key Fob MFA Device for
-        </p>
-        <p>
-         Hardware Key Fob MFA Device
-        </p>
-        <p>
-         AWS GovCloud (US)
-        </p>
-        <p>
-         Provided by Gemalto (3rd party) Provided by SurePassID (3rd party)
-        </p>
-       </div>
+         Hardware Key Fob MFA Device for Hardware Key Fob MFA Device AWS GovCloud (US) Provided by Gemalto (3rd party) Provided by SurePassID (3rd party)
+        </p></div>
       </div>
       <div class="doc-section" id="slide-463">
        <h2 id="slide-463">
-        IAM Roles for
+        IAM Roles for Services
        </h2>
        <div class="slide-content">
-        <p>
-         Services
-        </p>
-        <p>
-         IAM Role
-        </p>
         <ul>
-         <li>
-          Some AWS service will need
-         </li>
+         <li>IAM Role to perform actions on your behalf EC2 Instance</li>
+         <li>To do so, we will assign (virtual server) permissions to AWS services with IAM Roles</li>
+         <li>Common roles: Access AWS</li>
+         <li>EC2 Instance Roles</li>
+         <li>Lambda Function Roles</li>
+         <li>Roles for CloudFormation</li>
         </ul>
-        <p>
-         to perform actions on your
-        </p>
-        <p>
-         behalf
-        </p>
-        <p>
-         EC2 Instance
-        </p>
-        <ul>
-         <li>
-          To do so, we will assign (virtual server)
-         </li>
-        </ul>
-        <p>
-         permissions to AWS
-        </p>
-        <p>
-         services with IAM Roles
-        </p>
-        <ul>
-         <li>
-          Common roles:
-         </li>
-        </ul>
-        <p>
-         Access AWS
-        </p>
-        <ul>
-         <li>
-          EC2 Instance Roles
-         </li>
-         <li>
-          Lambda Function Roles
-         </li>
-         <li>
-          Roles for CloudFormation
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-464">
        <h2 id="slide-464">
         AWS IAM Identity Center
        </h2>
        <div class="slide-content">
-        <p>
-         (successor to AWS Single Sign-On)
-        </p>
         <ul>
-         <li>
-          One login (single sign-on) for all your
-         </li>
-         <li>
-          AWS accounts in AWS Organizations
-         </li>
-         <li>
-          Business cloud applications (e.g., Salesforce, Box,
-         </li>
+         <li>(successor to AWS Single Sign-On)</li>
+         <li>One login (single sign-on) for all your</li>
+         <li>AWS accounts in AWS Organizations</li>
+         <li>Business cloud applications (e.g., Salesforce, Box, Microsoft 365, …)</li>
+         <li>SAML2.0-enabled applications</li>
+         <li>EC2 Windows Instances</li>
+         <li>Identity providers</li>
+         <li>Built-in identity store in IAM Identity Center</li>
+         <li>3rd party: Active Directory (AD), OneLogin, Okta…</li>
         </ul>
-        <p>
-         Microsoft 365, …)
-        </p>
-        <ul>
-         <li>
-          SAML2.0-enabled applications
-         </li>
-         <li>
-          EC2 Windows Instances
-         </li>
-         <li>
-          Identity providers
-         </li>
-         <li>
-          Built-in identity store in IAM Identity Center
-         </li>
-         <li>
-          3rd party: Active Directory (AD), OneLogin, Okta…
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-465">
        <h2 id="slide-465">
         AWS IAM Identity Center – Login
        </h2>
        <div class="slide-content">
-        <p>
-         Flow
-        </p>
-        <p>
-         AWS IAM Identity Center
-        </p>
-       </div>
+        <ul>
+         <li>Flow AWS IAM Identity Center</li>
+        </ul>
+</div>
       </div>
       <div class="doc-section" id="slide-466">
        <h2 id="slide-466">
@@ -807,208 +307,36 @@
        </h2>
        <div class="slide-content">
         <p>
-         AWS Cloud
-        </p>
-        <p>
-         AWS IAM Identity Center
-        </p>
-        <p>
-         AWS
-        </p>
-        <p>
-         Windows
-        </p>
-        <p>
-         SSO
-        </p>
-        <p>
-         login Organization
-        </p>
-        <p>
-         EC2
-        </p>
-        <p>
-         Permission Sets Business Cloud Apps
-        </p>
-        <p>
-         Browser Interface
-        </p>
-        <p>
-         Store / retrieve
-        </p>
-        <p>
-         User identities
-        </p>
-        <p>
-         Active Directory
-        </p>
-        <p>
-         IAM Identity Center
-        </p>
-        <p>
-         Custom SAML2.0-enabled Apps
-        </p>
-        <p>
-         Users &amp; groups
-        </p>
-        <p>
-         Built-in Identity Store
-        </p>
-        <p>
-         (On-premises, cloud)
-        </p>
-       </div>
+         AWS Cloud AWS IAM Identity Center AWS Windows SSO login Organization EC2 Permission Sets Business Cloud Apps Browser Interface Store / retrieve User identities Active Directory IAM Identity Center Custom SAML2.0-enabled Apps Users &amp; groups Built-in Identity Store (On-premises, cloud)
+        </p></div>
       </div>
       <div class="doc-section" id="slide-467">
        <h2 id="slide-467">
         IAM Identity Center
        </h2>
        <div class="slide-content">
-        <p>
-         AWS Organization
-        </p>
-        <p>
-         IAM Identity Center
-        </p>
-        <p>
-         (in Management account)
-        </p>
-        <p>
-         Management Account
-        </p>
-        <p>
-         Group (Developers)
-        </p>
-        <p>
-         OU (Development) OU (Production)
-        </p>
-        <p>
-         Bob Alice
-        </p>
-        <p>
-         Dev Account A Prod Account A
-        </p>
-        <p>
-         assign assign
-        </p>
-        <p>
-         Dev Account B Prod Account B
-        </p>
-        <p>
-         Permission Set
-        </p>
-        <p>
-         ReadOnlyAccess
-        </p>
-        <p>
-         Permission Set
-        </p>
-        <p>
-         FullAccess
-        </p>
-       </div>
+        <ul>
+         <li>AWS Organization IAM Identity Center (in Management account) Management Account Group (Developers) OU (Development) OU (Production) Bob Alice Dev Account A Prod Account A assign assign</li>
+        </ul>
+        <p>On the diagram: Dev Account B Prod Account B Permission Set ReadOnlyAccess Permission Set FullAccess.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-468">
        <h2 id="slide-468">
         AWS IAM Identity Center
        </h2>
        <div class="slide-content">
-        <p>
-         Fine-grained Permissions and Assignments
-        </p>
         <ul>
-         <li>
-          Multi-Account Permissions
-         </li>
-         <li>
-          Manage access across AWS accounts in your AWS
-         </li>
+         <li>Fine-grained Permissions and Assignments Organization AWS Organization assigned to users and groups to define AWS access Dev Prod Account Account</li>
+         <li>Application Assignments</li>
+         <li>SSO access to many SAML 2.0 business applications RDS Aurora RDS Aurora (Salesforce, Box, Microsoft 365, …)</li>
+         <li>Provide required URLs, certificates, and metadata IAM Role IAM Role</li>
+         <li>Attribute-Based Access Control (ABAC) assume Permission Sets</li>
+         <li>Fine-grained permissions based on users’ attributes stored (DB Admins) in</li>
+         <li>Example: cost center, title, locale, … Permission Sets (DB Admins) access by changing the attributes</li>
         </ul>
-        <p>
-         Organization AWS Organization
-        </p>
-        <ul>
-         <li>
-          Permission Sets – a collection of one or more IAM Policies
-         </li>
-        </ul>
-        <p>
-         assigned to users and groups to define AWS access
-        </p>
-        <p>
-         Dev Prod
-        </p>
-        <p>
-         Account Account
-        </p>
-        <ul>
-         <li>
-          Application Assignments
-         </li>
-         <li>
-          SSO access to many SAML 2.0 business applications
-         </li>
-        </ul>
-        <p>
-         RDS Aurora RDS Aurora
-        </p>
-        <p>
-         (Salesforce, Box, Microsoft 365, …)
-        </p>
-        <ul>
-         <li>
-          Provide required URLs, certificates, and metadata IAM Role IAM Role
-         </li>
-         <li>
-          Attribute-Based Access Control (ABAC)
-         </li>
-        </ul>
-        <p>
-         assume
-        </p>
-        <p>
-         Permission Sets
-        </p>
-        <ul>
-         <li>
-          Fine-grained permissions based on users’ attributes stored
-         </li>
-        </ul>
-        <p>
-         (DB Admins)
-        </p>
-        <p>
-         in IAM Identity Center Identity Store
-        </p>
-        <ul>
-         <li>
-          Example: cost center, title, locale, …
-         </li>
-        </ul>
-        <p>
-         Permission Sets
-        </p>
-        <ul>
-         <li>
-          Use case: Define permissions once, then modify AWS
-         </li>
-        </ul>
-        <p>
-         (DB Admins)
-        </p>
-        <p>
-         access by changing the attributes
-        </p>
-        <p>
-         Database
-        </p>
-        <p>
-         IAM Identity Center
-        </p>
-        <p>
-         Admins
-        </p>
-       </div>
+        <p>On the diagram: IAM Identity Center Identity Store; Database IAM Identity Center Admins.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-469">
        <h2 id="slide-469">
@@ -1016,39 +344,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Easy way to set up and govern a secure and compliant
-         </li>
+         <li>Easy way to set up and govern a secure and compliant multi-account AWS environment based on best practices</li>
+         <li>AWS Control Tower uses AWS Organizations to create accounts</li>
+         <li>Benefits:</li>
+         <li>Automate the set up of your environment in a few clicks</li>
+         <li>Automate ongoing policy management using guardrails</li>
+         <li>Detect policy violations and remediate them</li>
+         <li>Monitor compliance through an interactive dashboard</li>
         </ul>
-        <p>
-         multi-account AWS environment based on best practices
-        </p>
-        <ul>
-         <li>
-          AWS Control Tower uses AWS Organizations to create
-         </li>
-        </ul>
-        <p>
-         accounts
-        </p>
-        <ul>
-         <li>
-          Benefits:
-         </li>
-         <li>
-          Automate the set up of your environment in a few clicks
-         </li>
-         <li>
-          Automate ongoing policy management using guardrails
-         </li>
-         <li>
-          Detect policy violations and remediate them
-         </li>
-         <li>
-          Monitor compliance through an interactive dashboard
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-470">
        <h2 id="slide-470">
@@ -1056,273 +360,58 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Provides ongoing governance for your Control Tower environment (AWS
-         </li>
+         <li>Provides ongoing governance for your Control Tower environment (AWS Accounts) accounts) AWS Control Tower notify Guardrail trigger (Detective) (NON_COMPLIANT) AWS Config Admin SNS monitor un-tagged resources invoke Member remediate Accounts (add tags) Lambda</li>
         </ul>
-        <p>
-         Accounts)
-        </p>
-        <ul>
-         <li>
-          Preventive Guardrail – using SCPs (e.g., Restrict Regions across all your
-         </li>
-        </ul>
-        <p>
-         accounts)
-        </p>
-        <ul>
-         <li>
-          Detective Guardrail – using AWS Config (e.g., identify untagged resources)
-         </li>
-        </ul>
-        <p>
-         AWS Control Tower
-        </p>
-        <p>
-         notify
-        </p>
-        <p>
-         Guardrail trigger
-        </p>
-        <p>
-         (Detective) (NON_COMPLIANT)
-        </p>
-        <p>
-         AWS Config
-        </p>
-        <p>
-         Admin
-        </p>
-        <p>
-         SNS
-        </p>
-        <p>
-         monitor un-tagged
-        </p>
-        <p>
-         resources invoke
-        </p>
-        <p>
-         Member remediate
-        </p>
-        <p>
-         Accounts (add tags)
-        </p>
-        <p>
-         Lambda
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-471">
        <h2 id="slide-471">
         Why encryption?
        </h2>
        <div class="slide-content">
-        <p>
-         Encryption in flight (TLS / SSL)
-        </p>
         <ul>
-         <li>
-          Data is encrypted before sending and decrypted after receiving
-         </li>
-         <li>
-          TLS certificates help with encryption (HTTPS)
-         </li>
-         <li>
-          Encryption in flight ensures no MITM (man in the middle attack)
-         </li>
+         <li>Encryption in flight (TLS / SSL) can happen Username: admin aGVsbG8gd29 Username: admin Password: supersecret ybGQgZWh… Password: supersecret TLS Encryption TLS Decryption Client HTTPS Website Client Server</li>
         </ul>
-        <p>
-         can happen
-        </p>
-        <p>
-         Username: admin aGVsbG8gd29 Username: admin
-        </p>
-        <p>
-         Password: supersecret ybGQgZWh… Password: supersecret
-        </p>
-        <p>
-         TLS Encryption TLS Decryption
-        </p>
-        <p>
-         Client
-        </p>
-        <p>
-         HTTPS Website
-        </p>
-        <p>
-         Client Server
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-472">
        <h2 id="slide-472">
         Why encryption?
        </h2>
        <div class="slide-content">
-        <p>
-         Server-side encryption at rest
-        </p>
         <ul>
-         <li>
-          Data is encrypted after being received by the server
-         </li>
-         <li>
-          Data is decrypted before being sent
-         </li>
-         <li>
-          It is stored in an encrypted form thanks to a key (usually a data key)
-         </li>
-         <li>
-          The encryption / decryption keys must be managed somewhere, and
-         </li>
+         <li>Server-side encryption at rest the server must have access to it Encryption Decryption + + HTTP(S) HTTP(S) Object Object Data key Data key AWS Service (e.g., S3)</li>
         </ul>
-        <p>
-         the server must have access to it
-        </p>
-        <p>
-         Encryption Decryption
-        </p>
-        <p>
-         + +
-        </p>
-        <p>
-         HTTP(S) HTTP(S)
-        </p>
-        <p>
-         Object Object
-        </p>
-        <p>
-         Data key Data key
-        </p>
-        <p>
-         AWS Service (e.g., S3)
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-473">
        <h2 id="slide-473">
         Why encryption?
        </h2>
        <div class="slide-content">
-        <p>
-         Client-side encryption
-        </p>
         <ul>
-         <li>
-          Data is encrypted by the client and never decrypted by the server
-         </li>
-         <li>
-          Data will be decrypted by a receiving client
-         </li>
-         <li>
-          The server should not be able to decrypt the data
-         </li>
-         <li>
-          Could leverage Envelope Encryption
-         </li>
+         <li>Client-side encryption store Encryption + Data key Object (client-side) retrieve + Encrypted object Decryption Data key Object (client-side) Any storage service (FTP, S3, …) Client</li>
         </ul>
-        <p>
-         store
-        </p>
-        <p>
-         Encryption
-        </p>
-        <p>
-         +
-        </p>
-        <p>
-         Data key
-        </p>
-        <p>
-         Object
-        </p>
-        <p>
-         (client-side)
-        </p>
-        <p>
-         retrieve
-        </p>
-        <p>
-         + Encrypted object
-        </p>
-        <p>
-         Decryption
-        </p>
-        <p>
-         Data key
-        </p>
-        <p>
-         Object
-        </p>
-        <p>
-         (client-side)
-        </p>
-        <p>
-         Any storage service
-        </p>
-        <p>
-         (FTP, S3, …)
-        </p>
-        <p>
-         Client
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-474">
        <h2 id="slide-474">
         AWS KMS (Key Management
        </h2>
        <div class="slide-content">
-        <p>
-         Service)
-        </p>
         <ul>
-         <li>
-          Anytime you hear “encryption” for an AWS service, it’s most likely
-         </li>
+         <li>Service)</li>
+         <li>Anytime you hear “encryption” for an AWS service, it’s most likely KMS</li>
+         <li>AWS manages encryption keys for us</li>
+         <li>Fully integrated with IAM for authorization</li>
+         <li>Easy way to control access to your data</li>
+         <li>Able to audit KMS Key usage using CloudTrail</li>
+         <li>Seamlessly integrated into most AWS services (EBS, S3, RDS, SSM…)</li>
+         <li>Never ever store your secrets in plaintext, especially in your code!</li>
+         <li>KMS Key Encryption also available through API calls (SDK, CLI)</li>
+         <li>Encrypted secrets can be stored in the code / environment variables</li>
         </ul>
-        <p>
-         KMS
-        </p>
-        <ul>
-         <li>
-          AWS manages encryption keys for us
-         </li>
-         <li>
-          Fully integrated with IAM for authorization
-         </li>
-         <li>
-          Easy way to control access to your data
-         </li>
-         <li>
-          Able to audit KMS Key usage using CloudTrail
-         </li>
-         <li>
-          Seamlessly integrated into most AWS services (EBS, S3, RDS,
-         </li>
-        </ul>
-        <p>
-         SSM…)
-        </p>
-        <ul>
-         <li>
-          Never ever store your secrets in plaintext, especially in your
-         </li>
-        </ul>
-        <p>
-         code!
-        </p>
-        <ul>
-         <li>
-          KMS Key Encryption also available through API calls (SDK, CLI)
-         </li>
-         <li>
-          Encrypted secrets can be stored in the code / environment variables
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-475">
        <h2 id="slide-475">
@@ -1330,43 +419,18 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          KMS Keys is the new name of KMS Customer Master Key
-         </li>
-         <li>
-          Symmetric (AES-256 keys)
-         </li>
-         <li>
-          Single encryption key that is used to Encrypt and Decrypt
-         </li>
-         <li>
-          AWS services that are integrated with KMS use Symmetric CMKs
-         </li>
-         <li>
-          You never get access to the KMS Key unencrypted (must call KMS API to use)
-         </li>
-         <li>
-          Asymmetric (RSA &amp; ECC key pairs)
-         </li>
-         <li>
-          Public (Encrypt) and Private Key (Decrypt) pair
-         </li>
-         <li>
-          Used for Encrypt/Decrypt, or Sign/Verify operations
-         </li>
-         <li>
-          The public key is downloadable, but you can’t access the Private Key
-         </li>
+         <li>KMS Keys is the new name of KMS Customer Master Key</li>
+         <li>Symmetric (AES-256 keys)</li>
+         <li>Single encryption key that is used to Encrypt and Decrypt</li>
+         <li>AWS services that are integrated with KMS use Symmetric CMKs</li>
+         <li>You never get access to the KMS Key unencrypted (must call KMS API to use)</li>
+         <li>Asymmetric (RSA &amp; ECC key pairs)</li>
+         <li>Public (Encrypt) and Private Key (Decrypt) pair</li>
+         <li>Used for Encrypt/Decrypt, or Sign/Verify operations</li>
+         <li>The public key is downloadable, but you can’t access the Private Key unencrypted</li>
+         <li>Use case: encryption outside of AWS by users who can’t call the KMS API</li>
         </ul>
-        <p>
-         unencrypted
-        </p>
-        <ul>
-         <li>
-          Use case: encryption outside of AWS by users who can’t call the KMS API
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-476">
        <h2 id="slide-476">
@@ -1413,33 +477,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Region eu-west-2 Region ap-southeast-2
-        </p>
-        <p>
-         EBS Volume EBS Volume
-        </p>
-        <p>
-         Encrypted Encrypted
-        </p>
-        <p>
-         With KMS KMS Key A With KMS KMS Key B
-        </p>
-        <p>
-         EBS Snapshot EBS Snapshot
-        </p>
-        <p>
-         Encrypted Encrypted
-        </p>
-        <p>
-         With KMS With KMS
-        </p>
-        <p>
-         KMS Key A KMS Key B
-        </p>
-        <p>
-         KMS ReEncrypt with KMS Key B
-        </p>
-       </div>
+         Region eu-west-2 Region ap-southeast-2 EBS Volume EBS Volume Encrypted Encrypted With KMS KMS Key A With KMS KMS Key B EBS Snapshot EBS Snapshot Encrypted Encrypted With KMS With KMS KMS Key A KMS Key B KMS ReEncrypt with KMS Key B
+        </p></div>
       </div>
       <div class="doc-section" id="slide-478">
        <h2 id="slide-478">
@@ -1447,34 +486,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Amazon Macie is a fully managed data security and data privacy
-         </li>
+         <li>Amazon Macie is a fully managed data security and data privacy service that uses machine learning and pattern matching to discover and protect your sensitive data in AWS.</li>
+         <li>Macie helps identify and alert you to sensitive data, such as personally identifiable information (PII) analyze notify integrations</li>
         </ul>
-        <p>
-         service that uses machine learning and pattern matching to
-        </p>
-        <p>
-         discover and protect your sensitive data in AWS.
-        </p>
-        <ul>
-         <li>
-          Macie helps identify and alert you to sensitive data, such as
-         </li>
-        </ul>
-        <p>
-         personally identifiable information (PII)
-        </p>
-        <p>
-         analyze notify integrations
-        </p>
-        <p>
-         S3 Buckets Macie Amazon
-        </p>
-        <p>
-         Discover Sensitive Data (PII) EventBridge
-        </p>
-       </div>
+        <p>On the diagram: S3 Buckets Macie Amazon Discover Sensitive Data (PII) EventBridge.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-479">
        <h2 id="slide-479">
@@ -1508,42 +524,10 @@
         AWS Secrets Manager – Multi-Region
        </h2>
        <div class="slide-content">
-        <p>
-         Secrets
-        </p>
         <ul>
-         <li>
-          Replicate Secrets across multiple AWS Regions
-         </li>
-         <li>
-          Secrets Manager keeps read replicas in sync with the primary Secret
-         </li>
-         <li>
-          Ability to promote a read replica Secret to a standalone Secret
-         </li>
-         <li>
-          Use cases: multi-region apps, disaster recovery strategies, multi-
-         </li>
+         <li>Secrets region DB… us-east-1 (Primary) us-west-2 (Secondary) Secrets replicate Secrets Manager Manager MySecret-A MySecret-A (primary) (replica)</li>
         </ul>
-        <p>
-         region DB…
-        </p>
-        <p>
-         us-east-1 (Primary) us-west-2 (Secondary)
-        </p>
-        <p>
-         Secrets replicate Secrets
-        </p>
-        <p>
-         Manager Manager
-        </p>
-        <p>
-         MySecret-A MySecret-A
-        </p>
-        <p>
-         (primary) (replica)
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-481">
        <h2 id="slide-481">
@@ -1551,70 +535,32 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Give users an identity to interact with our web or mobile application
-         </li>
-         <li>
-          Cognito User Pools:
-         </li>
-         <li>
-          Sign in functionality for app users
-         </li>
-         <li>
-          Integrate with API Gateway &amp; Application Load Balancer
-         </li>
-         <li>
-          Cognito Identity Pools (Federated Identity):
-         </li>
-         <li>
-          Provide AWS credentials to users so they can access AWS resources directly
-         </li>
-         <li>
-          Integrate with Cognito User Pools as an identity provider
-         </li>
-         <li>
-          Cognito vs IAM: “hundreds of users”, ”mobile users”, “authenticate
-         </li>
+         <li>Give users an identity to interact with our web or mobile application</li>
+         <li>Cognito User Pools:</li>
+         <li>Sign in functionality for app users</li>
+         <li>Integrate with API Gateway &amp; Application Load Balancer</li>
+         <li>Cognito Identity Pools (Federated Identity):</li>
+         <li>Provide AWS credentials to users so they can access AWS resources directly</li>
+         <li>Integrate with Cognito User Pools as an identity provider</li>
+         <li>Cognito vs IAM: “hundreds of users”, ”mobile users”, “authenticate with SAML”</li>
         </ul>
-        <p>
-         with SAML”
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-482">
        <h2 id="slide-482">
         Cognito User Pools (CUP) – User
        </h2>
        <div class="slide-content">
-        <p>
-         Features
-        </p>
         <ul>
-         <li>
-          Create a serverless database of user for your web &amp; mobile
-         </li>
+         <li>Features</li>
+         <li>Create a serverless database of user for your web &amp; mobile apps</li>
+         <li>Simple login: Username (or email) / password combination</li>
+         <li>Password reset</li>
+         <li>Email &amp; Phone Number Verification</li>
+         <li>Multi-factor authentication (MFA)</li>
+         <li>Federated Identities: users from Facebook, Google, SAML…</li>
         </ul>
-        <p>
-         apps
-        </p>
-        <ul>
-         <li>
-          Simple login: Username (or email) / password combination
-         </li>
-         <li>
-          Password reset
-         </li>
-         <li>
-          Email &amp; Phone Number Verification
-         </li>
-         <li>
-          Multi-factor authentication (MFA)
-         </li>
-         <li>
-          Federated Identities: users from Facebook, Google, SAML…
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-483">
        <h2 id="slide-483">
@@ -1622,136 +568,47 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          CUP integrates with API Gateway and Application Load Balancer
-         </li>
+         <li>CUP integrates with API Gateway and Application Load Balancer Cognito User Pools Authenticate Authenticate Cognito User Pools Retrieve token Evaluate Cognito Token REST API + Pass Token Application Load Balancer + Listeners &amp; Rules backend</li>
         </ul>
-        <p>
-         Cognito User Pools
-        </p>
-        <p>
-         Authenticate Authenticate
-        </p>
-        <p>
-         Cognito User Pools
-        </p>
-        <p>
-         Retrieve token
-        </p>
-        <p>
-         Evaluate Cognito Token
-        </p>
-        <p>
-         REST API +
-        </p>
-        <p>
-         Pass Token Application Load Balancer
-        </p>
-        <p>
-         + Listeners &amp; Rules
-        </p>
-        <p>
-         backend Target Group
-        </p>
-        <p>
-         API Gateway
-        </p>
-        <p>
-         Backend
-        </p>
-       </div>
+        <p>On the diagram: Target Group API Gateway Backend.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-484">
        <h2 id="slide-484">
         Cognito Identity Pools (Federated
        </h2>
        <div class="slide-content">
-        <p>
-         Identities)
-        </p>
         <ul>
-         <li>
-          Get identities for “users” so they obtain temporary AWS
-         </li>
+         <li>Identities)</li>
+         <li>Get identities for “users” so they obtain temporary AWS credentials</li>
+         <li>Users source can be Cognito User Pools, 3rd party logins, etc…</li>
+         <li>Users can then access AWS services directly or through API Gateway</li>
+         <li>The IAM policies applied to the credentials are defined in Cognito</li>
+         <li>They can be customized based on the user_id for fine grained control</li>
+         <li>Default IAM roles for authenticated and guest users</li>
         </ul>
-        <p>
-         credentials
-        </p>
-        <ul>
-         <li>
-          Users source can be Cognito User Pools, 3rd party logins, etc…
-         </li>
-         <li>
-          Users can then access AWS services directly or through API
-         </li>
-        </ul>
-        <p>
-         Gateway
-        </p>
-        <ul>
-         <li>
-          The IAM policies applied to the credentials are defined in Cognito
-         </li>
-         <li>
-          They can be customized based on the user_id for fine grained
-         </li>
-        </ul>
-        <p>
-         control
-        </p>
-        <ul>
-         <li>
-          Default IAM roles for authenticated and guest users
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-485">
        <h2 id="slide-485">
         Cognito Identity Pools – Diagram
        </h2>
        <div class="slide-content">
-        <p>
-         Login and Get Token
-        </p>
-        <p>
-         Social Identity Provider
-        </p>
-        <p>
-         Web &amp; Mobile Exchange token Cognito Identity Pools
-        </p>
-        <p>
-         for temporary
-        </p>
-        <p>
-         Applications
-        </p>
-        <p>
-         AWS credentials validate
-        </p>
-        <p>
-         Direct access to AWS
-        </p>
-        <p>
-         Cognito
-        </p>
-        <p>
-         User Pools
-        </p>
-        <p>
-         Private S3 Bucket DynamoDB Table
-        </p>
-       </div>
+        <ul>
+         <li>Login and Get Token Social Identity Provider Web &amp; Mobile Exchange token Cognito Identity Pools for temporary Applications AWS credentials validate Direct access to</li>
+        </ul>
+        <p>On the diagram: AWS Cognito User Pools Private S3 Bucket DynamoDB Table.</p>
+</div>
       </div>
       <div class="doc-section" id="slide-486">
        <h2 id="slide-486">
         Cognito Identity Pools
        </h2>
        <div class="slide-content">
-        <p>
-         Row Level Security in DynamoDB
-        </p>
-       </div>
+        <ul>
+         <li>Row Level Security in DynamoDB</li>
+        </ul>
+</div>
       </div>
       <div class="doc-section" id="slide-487">
        <h2 id="slide-487">
@@ -1759,37 +616,16 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Protects your web applications from common web exploits
-         </li>
+         <li>Protects your web applications from common web exploits (Layer 7)</li>
+         <li>Layer 7 is HTTP (vs Layer 4 is TCP/UDP)</li>
+         <li>Deploy on</li>
+         <li>Application Load Balancer</li>
+         <li>API Gateway</li>
+         <li>CloudFront</li>
+         <li>AppSync GraphQL API</li>
+         <li>Cognito User Pool</li>
         </ul>
-        <p>
-         (Layer 7)
-        </p>
-        <ul>
-         <li>
-          Layer 7 is HTTP (vs Layer 4 is TCP/UDP)
-         </li>
-         <li>
-          Deploy on
-         </li>
-         <li>
-          Application Load Balancer
-         </li>
-         <li>
-          API Gateway
-         </li>
-         <li>
-          CloudFront
-         </li>
-         <li>
-          AppSync GraphQL API
-         </li>
-         <li>
-          Cognito User Pool
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-488">
        <h2 id="slide-488">
@@ -1797,42 +633,16 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Define Web ACL (Web Access Control List) Rules:
-         </li>
-         <li>
-          IP Set: up to 10,000 IP addresses – use multiple Rules for more IPs
-         </li>
-         <li>
-          HTTP headers, HTTP body, or URI strings Protects from common
-         </li>
+         <li>Define Web ACL (Web Access Control List) Rules:</li>
+         <li>IP Set: up to 10,000 IP addresses – use multiple Rules for more IPs</li>
+         <li>HTTP headers, HTTP body, or URI strings</li>
+         <li>Protects from common attack - SQL injection and Cross-Site Scripting (XSS)</li>
+         <li>Size constraints, geo-match (block countries)</li>
+         <li>Rate-based rules (to count occurrences of events) – for DDoS protection</li>
+         <li>Web ACL are Regional except for CloudFront</li>
+         <li>A rule group is a reusable set of rules that you can add to a web ACL</li>
         </ul>
-        <p>
-         attack - SQL injection and Cross-Site Scripting (XSS)
-        </p>
-        <ul>
-         <li>
-          Size constraints, geo-match (block countries)
-         </li>
-         <li>
-          Rate-based rules (to count occurrences of events) – for DDoS
-         </li>
-        </ul>
-        <p>
-         protection
-        </p>
-        <ul>
-         <li>
-          Web ACL are Regional except for CloudFront
-         </li>
-         <li>
-          A rule group is a reusable set of rules that you can add to a
-         </li>
-        </ul>
-        <p>
-         web ACL
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-489">
        <h2 id="slide-489">
@@ -1840,109 +650,30 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          VPC is something you should know in depth for the AWS Certified
-         </li>
+         <li>VPC is something you should know in depth for the AWS Certified Solutions Architect Associate &amp; AWS Certified SysOps Administrator</li>
+         <li>At the AWS Certified Developer Level, you should know about:</li>
+         <li>VPC, Subnets, Internet Gateways &amp; NAT Gateways</li>
+         <li>Security Groups, Network ACL (NACL), VPC Flow Logs</li>
+         <li>VPC Peering, VPC Endpoints</li>
+         <li>Site to Site VPN &amp; Direct Connect</li>
+         <li>I will just give you an overview, less than1 or 2 questions at your exam.</li>
+         <li>Later in the course, I will be highlighting when VPC concepts are helpful</li>
         </ul>
-        <p>
-         Solutions Architect Associate &amp; AWS Certified SysOps Administrator
-        </p>
-        <ul>
-         <li>
-          At the AWS Certified Developer Level, you should know about:
-         </li>
-         <li>
-          VPC, Subnets, Internet Gateways &amp; NAT Gateways
-         </li>
-         <li>
-          Security Groups, Network ACL (NACL), VPC Flow Logs
-         </li>
-         <li>
-          VPC Peering, VPC Endpoints
-         </li>
-         <li>
-          Site to Site VPN &amp; Direct Connect
-         </li>
-         <li>
-          I will just give you an overview, less than1 or 2 questions at your
-         </li>
-        </ul>
-        <p>
-         exam.
-        </p>
-        <ul>
-         <li>
-          Later in the course, I will be highlighting when VPC concepts are
-         </li>
-        </ul>
-        <p>
-         helpful
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-490">
        <h2 id="slide-490">
         VPC &amp; Subnets
        </h2>
        <div class="slide-content">
-        <p>
-         Primer www
-        </p>
         <ul>
-         <li>
-          VPC: private network to deploy your
-         </li>
+         <li>A VPC is a private network inside your AWS account. It is a regional resource.</li>
+         <li>A subnet is a network inside your VPC. It is an Availability Zone resource.</li>
+         <li>A public subnet is accessible from the internet.</li>
+         <li>A private subnet is not accessible from the internet.</li>
+         <li>To define access between subnets, use route tables.</li>
         </ul>
-        <p>
-         resources (regional resource)
-        </p>
-        <ul>
-         <li>
-          Subnets allow you to partition your
-         </li>
-        </ul>
-        <p>
-         network inside your VPC
-        </p>
-        <p>
-         (Availability Zone resource)
-        </p>
-        <ul>
-         <li>
-          A public subnet is a subnet that is
-         </li>
-        </ul>
-        <p>
-         Public Subnet
-        </p>
-        <p>
-         accessible from the internet
-        </p>
-        <ul>
-         <li>
-          A private subnet is a subnet that is
-         </li>
-        </ul>
-        <p>
-         not accessible from the internet
-        </p>
-        <ul>
-         <li>
-          To define access to the internet and
-         </li>
-        </ul>
-        <p>
-         between subnets, we use Route
-        </p>
-        <p>
-         Private Subnet
-        </p>
-        <p>
-         Tables.
-        </p>
-        <p>
-         AZ A
-        </p>
+        <p>On the diagram: public subnet, private subnet, and route tables in Availability Zone A.</p>
        </div>
       </div>
       <div class="doc-section" id="slide-491">
@@ -1950,83 +681,22 @@
         VPC Diagram
        </h2>
        <div class="slide-content">
-        <p>
-         AWS Cloud
-        </p>
-        <p>
-         Region
-        </p>
-        <p>
-         Availability Zone 1 Availability Zone 2
-        </p>
-        <p>
-         VPC
-        </p>
-        <p>
-         VPC CIDR Range:
-        </p>
-        <p>
-         10.0.0.0/16
-        </p>
-        <p>
-         Public subnet Public subnet
-        </p>
-        <p>
-         Private subnet Private subnet
-        </p>
-       </div>
+        <ul>
+         <li>One region, two Availability Zones, one VPC.</li>
+         <li>VPC CIDR range: 10.0.0.0/16.</li>
+         <li>Each Availability Zone has a public subnet and a private subnet.</li>
+        </ul></div>
       </div>
       <div class="doc-section" id="slide-492">
        <h2 id="slide-492">
         Internet Gateway &amp; NAT
        </h2>
        <div class="slide-content">
-        <p>
-         Gateways www
-        </p>
         <ul>
-         <li>
-          Internet Gateways helps our VPC
-         </li>
+         <li>Public subnets have a route to the internet gateway, so instances there can connect with the internet.</li>
+         <li>NAT gateways (AWS-managed) and NAT instances (self-managed) let instances in a private subnet reach the internet while remaining private.</li>
         </ul>
-        <p>
-         IGW
-        </p>
-        <p>
-         instances connect with the internet
-        </p>
-        <ul>
-         <li>
-          Public Subnets have a route to the
-         </li>
-        </ul>
-        <p>
-         internet gateway. NAT
-        </p>
-        <p>
-         Public Subnet
-        </p>
-        <ul>
-         <li>
-          NAT Gateways (AWS-managed)
-         </li>
-        </ul>
-        <p>
-         &amp; NAT Instances (self-managed)
-        </p>
-        <p>
-         allow your instances in your
-        </p>
-        <p>
-         Private Subnet
-        </p>
-        <p>
-         Private Subnets to access the
-        </p>
-        <p>
-         internet while remaining private AZ A
-        </p>
-       </div>
+        <p>On the diagram: internet gateway, NAT, public subnet, and private subnet in Availability Zone A.</p></div>
       </div>
       <div class="doc-section" id="slide-493">
        <h2 id="slide-493">
@@ -2034,61 +704,9 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          NACL (Network ACL)
-         </li>
-        </ul>
-        <p>
-         VPC
-        </p>
-        <ul>
-         <li>
-          A firewall which controls traffic from and Public subnet
-         </li>
-        </ul>
-        <p>
-         to subnet
-        </p>
-        <ul>
-         <li>
-          Can have ALLOW and DENY rules
-         </li>
-         <li>
-          Are attached at the Subnet level
-         </li>
-        </ul>
-        <p>
-         NACL
-        </p>
-        <ul>
-         <li>
-          Rules only include IP addresses
-         </li>
-         <li>
-          Security Groups
-         </li>
-         <li>
-          A firewall that controls traffic to and from
-         </li>
-        </ul>
-        <p>
-         an ENI / an EC2 Instance
-        </p>
-        <ul>
-         <li>
-          Can have only ALLOW rules
-         </li>
-         <li>
-          Rules include IP addresses and other
-         </li>
-        </ul>
-        <p>
-         security groups
-        </p>
-        <p>
-         Security group
-        </p>
-       </div>
+         <li>A network ACL (NACL) filters traffic from the VPC into a subnet.</li>
+         <li>A security group filters traffic to an elastic network interface, such as an EC2 instance.</li>
+        </ul></div>
       </div>
       <div class="doc-section" id="slide-494">
        <h2 id="slide-494">
@@ -2096,12 +714,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Secur
-        </p>
-        <p>
-         ity.html#VPC_Security_Comparison
-        </p>
-       </div>
+         https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Secur ity.html#VPC_Security_Comparison
+        </p></div>
       </div>
       <div class="doc-section" id="slide-495">
        <h2 id="slide-495">
@@ -2156,65 +770,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Connect two VPC, privately
-         </li>
-        </ul>
-        <p>
-         VPC peering
-        </p>
-        <p>
-         using AWS’ network
-        </p>
-        <p>
-         A →B
-        </p>
-        <p>
-         VPC A
-        </p>
-        <p>
-         VPC B
-        </p>
-        <ul>
-         <li>
-          Make them behave as if they
-         </li>
-        </ul>
-        <p>
-         were in the same network
-        </p>
-        <ul>
-         <li>
-          Must not have overlapping
-         </li>
-        </ul>
-        <p>
-         CIDR (IP address range)
-        </p>
-        <p>
-         VPC C
-        </p>
-        <ul>
-         <li>
-          VPC Peering connection is not
-         </li>
-        </ul>
-        <p>
-         VPC peering VPC peering
-        </p>
-        <p>
-         transitive (must be established
-        </p>
-        <p>
-         A →C B →C
-        </p>
-        <p>
-         for each VPC that need to
-        </p>
-        <p>
-         communicate with one another)
-        </p>
-       </div>
+         <li>Connect two VPCs privately using the AWS network.</li>
+         <li>They behave as if they were in the same network. Each VPC keeps its own CIDR, which is its IP address range.</li>
+         <li>Peering is not transitive. A connection must be established for each pair that needs to communicate: A to B, A to C, and B to C.</li>
+        </ul></div>
       </div>
       <div class="doc-section" id="slide-497">
        <h2 id="slide-497">
@@ -2222,66 +781,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Endpoints allow you to connect to AWS
-         </li>
+         <li>Endpoints let you connect to AWS services over a private network instead of the public internet.</li>
+         <li>That gives you stronger security and lower latency.</li>
+         <li>A gateway endpoint covers S3 and DynamoDB.</li>
+         <li>An interface endpoint is an elastic network interface. It covers most services, including S3 and DynamoDB.</li>
+         <li>Endpoints are only used from inside your VPC.</li>
         </ul>
-        <p>
-         VPC
-        </p>
-        <p>
-         Services using a private network
-        </p>
-        <p>
-         Private subnet
-        </p>
-        <p>
-         instead of the public www network
-        </p>
-        <ul>
-         <li>
-          This gives you enhanced security and
-         </li>
-        </ul>
-        <p>
-         lower latency to access AWS services
-        </p>
-        <p>
-         VPC Endpoint
-        </p>
-        <p>
-         Interface (ENI)
-        </p>
-        <ul>
-         <li>
-          VPC Endpoint Gateway: S3 &amp;
-         </li>
-        </ul>
-        <p>
-         DynamoDB
-        </p>
-        <p>
-         VPC Endpoint
-        </p>
-        <ul>
-         <li>
-          VPC Endpoint Interface: most services
-         </li>
-        </ul>
-        <p>
-         Gateway
-        </p>
-        <p>
-         (including S3 &amp; DynamoDB)
-        </p>
-        <ul>
-         <li>
-          Only used within your VPC
-         </li>
-        </ul>
-        <p>
-         S3 DynamoDB CloudWatch
-        </p>
+        <p>On the diagram: a private subnet, an interface endpoint, a gateway endpoint, then S3, DynamoDB, and CloudWatch.</p>
        </div>
       </div>
       <div class="doc-section" id="slide-498">
@@ -2296,46 +802,14 @@
          <li>
           Connect an on-premises VPN to AWS
          </li>
-         <li>
-          The connection is automatically encrypted Public www Public www
-         </li>
-         <li>
-          Goes over the public internet
-         </li>
-         <li>
-          Direct Connect (DX)
-         </li>
-         <li>
-          Establish a physical connection between on- Site-to-Site VPN
-         </li>
+         <li>The connection is automatically encrypted.</li>
+         <li>It goes over the public internet.</li>
+         <li>Direct Connect (DX) is a physical connection between on-premises and AWS.</li>
+         <li>The connection is private, secure, and fast.</li>
+         <li>It goes over a private network.</li>
+         <li>It takes at least a month to establish.</li>
         </ul>
-        <p>
-         premises and AWS
-        </p>
-        <p>
-         (encrypted)
-        </p>
-        <ul>
-         <li>
-          The connection is private, secure and fast
-         </li>
-         <li>
-          Goes over a private network
-         </li>
-         <li>
-          Takes at least a month to establish
-         </li>
-        </ul>
-        <p>
-         On-premises DC VPC
-        </p>
-        <p>
-         Private Private
-        </p>
-        <p>
-         Direct Connect
-        </p>
-       </div>
+        <p>On the diagram: on-premises data center, a Site-to-Site VPN over the public internet, and Direct Connect into a private VPC.</p></div>
       </div>
       <div class="doc-section" id="slide-499">
        <h2 id="slide-499">
@@ -2385,70 +859,23 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Don’t stress if you didn’t understand everything in that section
-         </li>
-         <li>
-          I will be highlighting in the course the specific VPC features we
-         </li>
+         <li>Don’t stress if you didn’t understand everything in that section</li>
+         <li>I will be highlighting in the course the specific VPC features we need</li>
+         <li>Feel free to revisit that section after you’re done in the course !</li>
+         <li>Moving on ☺</li>
         </ul>
-        <p>
-         need
-        </p>
-        <ul>
-         <li>
-          Feel free to revisit that section after you’re done in the course !
-         </li>
-         <li>
-          Moving on ☺
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-501">
        <h2 id="slide-501">
         AWS PrivateLink (VPC Endpoint
        </h2>
        <div class="slide-content">
-        <p>
-         Services)
-        </p>
         <ul>
-         <li>
-          Most secure &amp; scalable way to expose a service to 1000s of VPCs
-         </li>
-         <li>
-          Does not require VPC peering, internet gateway, NAT, route tables…
-         </li>
-         <li>
-          Requires a network load balancer (Service VPC) and ENI (Customer
-         </li>
+         <li>Services) VPC) 3rd party VPC Your VPC AWS Private Link AWS private Application Network Elastic Network Consumer service</li>
         </ul>
-        <p>
-         VPC)
-        </p>
-        <p>
-         3rd party VPC
-        </p>
-        <p>
-         Your VPC
-        </p>
-        <p>
-         AWS Private Link
-        </p>
-        <p>
-         AWS
-        </p>
-        <p>
-         private
-        </p>
-        <p>
-         Application Network Elastic Network Consumer
-        </p>
-        <p>
-         service Load Balancer Interface (ENI) Application
-        </p>
-       </div>
+        <p>On the diagram: Load Balancer Interface (ENI) Application.</p>
+</div>
       </div>
      </div>
      <div class="section-nav">
@@ -2524,7 +951,7 @@
       </li>
       <li>
        <a href="#slide-463">
-        IAM Roles for
+        IAM Roles for Services
        </a>
       </li>
       <li>
@@ -2722,6 +1149,19 @@
    </div>
   </div>
   <script>
+   
+   function toggleTheme() {
+     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+     document.documentElement.setAttribute("data-theme", next);
+     localStorage.setItem("aip-theme", next);
+     document.querySelectorAll(".theme-toggle").forEach(function (button) {
+       button.textContent = next === "dark" ? "Light" : "Dark";
+     });
+   }
+   document.querySelectorAll(".theme-toggle").forEach(function (button) {
+     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+   });
+
    function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }

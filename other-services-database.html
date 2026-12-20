@@ -7,6 +7,13 @@
    Other Services - Database – AWS GenAI Developer Pro (AIP-C01)
   </title>
   <link href="style.css" rel="stylesheet"/>
+ <script>
+(function () {
+  var saved = localStorage.getItem("aip-theme");
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
  </head>
  <body>
   <div class="mobile-header">
@@ -16,6 +23,8 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
+   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
+     
   </div>
   <div class="app-container">
    <nav class="sidebar" id="sidebar">
@@ -23,94 +32,32 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
+     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
     </div>
     <ul class="nav-list">
-     <li>
-      <a href="index.html">
-       🏠 Home
-      </a>
-     </li>
-     <li class="divider">
-      Course Sections
-     </li>
-     <li class="">
-      <a href="generative-ai-fundamentals-and-bedrock.html">
-       Generative AI Fundamentals and Bedrock
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-data-for-generative-ai.html">
-       Managing Data for Generative AI
-      </a>
-     </li>
-     <li class="">
-      <a href="agentic-ai.html">
-       Agentic AI
-      </a>
-     </li>
-     <li class="">
-      <a href="operations-efficiency-and-optimization.html">
-       Operations Efficiency and Optimization
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-models-with-sagemaker-ai.html">
-       Managing Models with SageMaker AI
-      </a>
-     </li>
-     <li class="">
-      <a href="more-tools-for-building-ai-applications.html">
-       More Tools for Building AI Applications
-      </a>
-     </li>
-     <li class="">
-      <a href="governance-and-qa.html">
-       Governance and QA
-      </a>
-     </li>
-     <li class="">
-      <a href="security-identity-and-compliance.html">
-       Security, Identity, and Compliance
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-analytics.html">
-       Other Services - Analytics
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-compute-containers.html">
-       Other Services - Compute &amp; Containers
-      </a>
-     </li>
-     <li class="active">
-      <a href="other-services-database.html">
-       Other Services - Database
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-developer-tools.html">
-       Other Services - Developer Tools
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-machine-learning.html">
-       Other Services - Machine Learning
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-storage-networking.html">
-       Other Services - Storage &amp; Networking
-      </a>
-     </li>
-     <li class="">
-      <a href="exam-preparation.html">
-       Exam Preparation
-      </a>
-     </li>
+     <li><a href="index.html">Home</a></li>
+     <li class="divider">Foundations</li>
+     <li><a href="generative-ai-fundamentals-and-bedrock.html">Fundamentals and Bedrock</a></li>
+     <li><a href="managing-data-for-generative-ai.html">Managing data</a></li>
+     <li><a href="agentic-ai.html">Agentic AI</a></li>
+     <li><a href="more-tools-for-building-ai-applications.html">More building tools</a></li>
+     <li class="divider">Run it</li>
+     <li><a href="managing-models-with-sagemaker-ai.html">SageMaker AI</a></li>
+     <li><a href="operations-efficiency-and-optimization.html">Operations and cost</a></li>
+     <li><a href="governance-and-qa.html">Governance and QA</a></li>
+     <li><a href="security-identity-and-compliance.html">Security and compliance</a></li>
+     <li class="divider">Other AWS services</li>
+     <li><a href="other-services-analytics.html">Analytics</a></li>
+     <li><a href="other-services-compute-containers.html">Compute and containers</a></li>
+     <li class="active"><a href="other-services-database.html">Database</a></li>
+     <li><a href="other-services-developer-tools.html">Developer tools</a></li>
+     <li><a href="other-services-machine-learning.html">Machine learning</a></li>
+     <li><a href="other-services-storage-networking.html">Storage and networking</a></li>
+     <li class="divider">Exam</li>
+     <li><a href="exam-preparation.html">Exam preparation</a></li>
     </ul>
    </nav>
    <div class="main-wrapper">
@@ -130,37 +77,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Aurora is an “AWS-implementation” of PostgreSQL / MySQL …
-         </li>
-         <li>
-          DocumentDB is the same for MongoDB (which is a NoSQL
-         </li>
+         <li>Aurora is an “AWS-implementation” of PostgreSQL / MySQL …</li>
+         <li>DocumentDB is the same for MongoDB (which is a NoSQL database)</li>
+         <li>MongoDB is used to store, query, and index JSON data</li>
+         <li>Similar “deployment concepts” as Aurora</li>
+         <li>Fully Managed, highly available with replication across 3 AZ</li>
+         <li>DocumentDB storage automatically grows in increments of 10GB</li>
+         <li>Automatically scales to workloads with millions of requests per seconds</li>
         </ul>
-        <p>
-         database)
-        </p>
-        <ul>
-         <li>
-          MongoDB is used to store, query, and index JSON data
-         </li>
-         <li>
-          Similar “deployment concepts” as Aurora
-         </li>
-         <li>
-          Fully Managed, highly available with replication across 3 AZ
-         </li>
-         <li>
-          DocumentDB storage automatically grows in increments of 10GB
-         </li>
-         <li>
-          Automatically scales to workloads with millions of requests per
-         </li>
-        </ul>
-        <p>
-         seconds
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-547">
        <h2 id="slide-547">
@@ -168,270 +93,52 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          The same way RDS is to get managed Relational Databases…
-         </li>
-         <li>
-          ElastiCache is to get managed Redis or Memcached
-         </li>
-         <li>
-          Caches are in-memory databases with really high performance,
-         </li>
+         <li>The same way RDS is to get managed Relational Databases…</li>
+         <li>ElastiCache is to get managed Redis or Memcached</li>
+         <li>Caches are in-memory databases with really high performance, low latency</li>
+         <li>Helps reduce load off of databases for read intensive workloads</li>
+         <li>Helps make your application stateless</li>
+         <li>AWS takes care of OS maintenance / patching, optimizations, setup, configuration, monitoring, failure recovery and backups</li>
+         <li>Using ElastiCache involves heavy application code changes</li>
         </ul>
-        <p>
-         low latency
-        </p>
-        <ul>
-         <li>
-          Helps reduce load off of databases for read intensive workloads
-         </li>
-         <li>
-          Helps make your application stateless
-         </li>
-         <li>
-          AWS takes care of OS maintenance / patching, optimizations,
-         </li>
-        </ul>
-        <p>
-         setup, configuration, monitoring, failure recovery and backups
-        </p>
-        <ul>
-         <li>
-          Using ElastiCache involves heavy application code
-         </li>
-        </ul>
-        <p>
-         changes
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-548">
        <h2 id="slide-548">
         ElastiCache
        </h2>
        <div class="slide-content">
-        <p>
-         Solution Architecture - DB Cache
-        </p>
         <ul>
-         <li>
-          Applications queries
-         </li>
+         <li>Solution Architecture - DB Cache Amazon ElastiCache, if not ElastiCache available, get from RDS and store in Cache hit ElastiCache.</li>
+         <li>Helps relieve load in RDS Cache miss application</li>
+         <li>Cache must have an Read from DB invalidation strategy to make sure only the most current data is used in Write to cache Amazon there. RDS</li>
         </ul>
-        <p>
-         Amazon
-        </p>
-        <p>
-         ElastiCache, if not
-        </p>
-        <p>
-         ElastiCache
-        </p>
-        <p>
-         available, get from RDS
-        </p>
-        <p>
-         and store in
-        </p>
-        <p>
-         Cache hit
-        </p>
-        <p>
-         ElastiCache.
-        </p>
-        <ul>
-         <li>
-          Helps relieve load in
-         </li>
-        </ul>
-        <p>
-         RDS Cache miss
-        </p>
-        <p>
-         application
-        </p>
-        <ul>
-         <li>
-          Cache must have an
-         </li>
-        </ul>
-        <p>
-         Read from DB
-        </p>
-        <p>
-         invalidation strategy to
-        </p>
-        <p>
-         make sure only the most
-        </p>
-        <p>
-         current data is used in
-        </p>
-        <p>
-         Write to cache Amazon
-        </p>
-        <p>
-         there.
-        </p>
-        <p>
-         RDS
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-549">
        <h2 id="slide-549">
         ElastiCache
        </h2>
        <div class="slide-content">
-        <p>
-         Solution Architecture – User Session Store
-        </p>
         <ul>
-         <li>
-          User logs into any of
-         </li>
+         <li>Solution Architecture – User Session Store Write session the application application</li>
+         <li>The application writes Amazon the session data into ElastiCache ElastiCache Retrieve session r</li>
+         <li>The user hits another e application s instance of our U application</li>
+         <li>The instance retrieves the data and the user application is already logged in</li>
         </ul>
-        <p>
-         Write session
-        </p>
-        <p>
-         the application
-        </p>
-        <p>
-         application
-        </p>
-        <ul>
-         <li>
-          The application writes
-         </li>
-        </ul>
-        <p>
-         Amazon
-        </p>
-        <p>
-         the session data into
-        </p>
-        <p>
-         ElastiCache
-        </p>
-        <p>
-         ElastiCache
-        </p>
-        <p>
-         Retrieve session
-        </p>
-        <p>
-         r
-        </p>
-        <ul>
-         <li>
-          The user hits another e
-         </li>
-        </ul>
-        <p>
-         application
-        </p>
-        <p>
-         s
-        </p>
-        <p>
-         instance of our
-        </p>
-        <p>
-         U
-        </p>
-        <p>
-         application
-        </p>
-        <ul>
-         <li>
-          The instance retrieves
-         </li>
-        </ul>
-        <p>
-         the data and the user
-        </p>
-        <p>
-         application
-        </p>
-        <p>
-         is already logged in
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-550">
        <h2 id="slide-550">
         ElastiCache – Redis vs Memcached
        </h2>
        <div class="slide-content">
-        <p>
-         REDIS MEMCACHED
-        </p>
         <ul>
-         <li>
-          Multi-node for partitioning of
-         </li>
-         <li>
-          Multi AZ with Auto-Failover
-         </li>
+         <li>REDIS MEMCACHED data (sharding) and have high availability (replication)</li>
+         <li>Data Durability using AOF</li>
+         <li>Non persistent persistence (Serverless) + Replication sharding</li>
         </ul>
-        <p>
-         data (sharding)
-        </p>
-        <ul>
-         <li>
-          Read Replicas to scale reads
-         </li>
-         <li>
-          No high availability
-         </li>
-        </ul>
-        <p>
-         and have high availability
-        </p>
-        <p>
-         (replication)
-        </p>
-        <ul>
-         <li>
-          Data Durability using AOF
-         </li>
-         <li>
-          Non persistent
-         </li>
-        </ul>
-        <p>
-         persistence
-        </p>
-        <ul>
-         <li>
-          Backup and restore
-         </li>
-         <li>
-          Backup and restore features
-         </li>
-        </ul>
-        <p>
-         (Serverless)
-        </p>
-        <ul>
-         <li>
-          Supports Sets and Sorted Sets
-         </li>
-         <li>
-          Multi-threaded architecture
-         </li>
-        </ul>
-        <p>
-         +
-        </p>
-        <p>
-         Replication
-        </p>
-        <p>
-         sharding
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-551">
        <h2 id="slide-551">
@@ -439,53 +146,17 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Full compatibility with Valkey (open source)
-         </li>
-         <li>
-          Basically an alternative to Redis OSS
-         </li>
-         <li>
-          It’s actually a fork of Redis
-         </li>
-         <li>
-          ElastiCache for Valkey supports vector
-         </li>
+         <li>Full compatibility with Valkey (open source)</li>
+         <li>Basically an alternative to Redis OSS</li>
+         <li>It’s actually a fork of Redis</li>
+         <li>ElastiCache for Valkey supports vector search!</li>
+         <li>Obviously important for GenAI / RAG / semantic caching</li>
+         <li>Supports billions of high-dimensional embedding vectors</li>
+         <li>Microsecond latency</li>
+         <li>Recall &gt; 99%</li>
+         <li>Appropriate for high performance &amp; scalability requirements</li>
         </ul>
-        <p>
-         search!
-        </p>
-        <ul>
-         <li>
-          Obviously important for GenAI / RAG / semantic
-         </li>
-        </ul>
-        <p>
-         caching
-        </p>
-        <ul>
-         <li>
-          Supports billions of high-dimensional embedding
-         </li>
-        </ul>
-        <p>
-         vectors
-        </p>
-        <ul>
-         <li>
-          Microsecond latency
-         </li>
-         <li>
-          Recall &gt; 99%
-         </li>
-         <li>
-          Appropriate for high performance &amp; scalability
-         </li>
-        </ul>
-        <p>
-         requirements
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-552">
        <h2 id="slide-552">
@@ -493,29 +164,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Also supports Valkey and Redis OSS vector search
-         </li>
-         <li>
-          All in memory (super fast latency and throughput)
-         </li>
-         <li>
-          Multi-AZ
-         </li>
-         <li>
-          Vector index algorithms
-         </li>
-         <li>
-          Flat: brute force linear processing
-         </li>
-         <li>
-          : just like Opensearch, gives an approximation for faster
-         </li>
+         <li>Also supports Valkey and Redis OSS vector search</li>
+         <li>All in memory (super fast latency and throughput)</li>
+         <li>Multi-AZ</li>
+         <li>Vector index algorithms</li>
+         <li>Flat: brute force linear processing</li>
+         <li>: just like Opensearch, gives an approximation for faster execution</li>
         </ul>
-        <p>
-         execution
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-553">
        <h2 id="slide-553">
@@ -523,54 +179,19 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Fully managed graph database
-         </li>
-         <li>
-          A popular graph dataset would be a social network
-         </li>
-         <li>
-          Users have friends
-         </li>
-         <li>
-          Posts have comments
-         </li>
-         <li>
-          Comments have likes from users
-         </li>
-         <li>
-          Users share and like posts…
-         </li>
-         <li>
-          Highly available across 3 AZ, with up to 15 read replicas
-         </li>
-         <li>
-          Build and run applications working with highly connected
-         </li>
+         <li>Fully managed graph database</li>
+         <li>A popular graph dataset would be a social network</li>
+         <li>Users have friends</li>
+         <li>Posts have comments</li>
+         <li>Comments have likes from users</li>
+         <li>Users share and like posts…</li>
+         <li>Highly available across 3 AZ, with up to 15 read replicas</li>
+         <li>Build and run applications working with highly connected datasets – optimized for these complex and hard queries</li>
+         <li>Can store up to billions of relations and query the graph with milliseconds latency</li>
+         <li>Highly available with replications across multiple AZs</li>
+         <li>Great for knowledge graphs (Wikipedia), fraud detection, recommendation engines, social networking</li>
         </ul>
-        <p>
-         datasets – optimized for these complex and hard queries
-        </p>
-        <ul>
-         <li>
-          Can store up to billions of relations and query the graph with
-         </li>
-        </ul>
-        <p>
-         milliseconds latency
-        </p>
-        <ul>
-         <li>
-          Highly available with replications across multiple AZs
-         </li>
-         <li>
-          Great for knowledge graphs (Wikipedia), fraud detection,
-         </li>
-        </ul>
-        <p>
-         recommendation engines, social networking
-        </p>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-554">
        <h2 id="slide-554">
@@ -578,41 +199,24 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Neptune Analytics
-         </li>
-         <li>
-          Analytics engine built on top of Neptune
-         </li>
+         <li>Neptune Analytics</li>
+         <li>Analytics engine built on top of Neptune database</li>
+         <li>vectors.topKByEmbedding</li>
+         <li>Query vector databases with explicit vector values</li>
+         <li>Can filter by vertex attributes</li>
+         <li>Returns top nodes and their scores</li>
         </ul>
-        <p>
-         database
-        </p>
-        <ul>
-         <li>
-          vectors.topKByEmbedding
-         </li>
-         <li>
-          Query vector databases with explicit vector values
-         </li>
-         <li>
-          Can filter by vertex attributes
-         </li>
-         <li>
-          Returns top nodes and their scores
-         </li>
-        </ul>
-       </div>
+</div>
       </div>
       <div class="doc-section" id="slide-555">
        <h2 id="slide-555">
         Other Services You Should
        </h2>
        <div class="slide-content">
-        <p>
-         Know: Developer Tools
-        </p>
-       </div>
+        <ul>
+         <li>Know: Developer Tools</li>
+        </ul>
+</div>
       </div>
      </div>
      <div class="section-nav">
@@ -681,6 +285,19 @@
    </div>
   </div>
   <script>
+   
+   function toggleTheme() {
+     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+     document.documentElement.setAttribute("data-theme", next);
+     localStorage.setItem("aip-theme", next);
+     document.querySelectorAll(".theme-toggle").forEach(function (button) {
+       button.textContent = next === "dark" ? "Light" : "Dark";
+     });
+   }
+   document.querySelectorAll(".theme-toggle").forEach(function (button) {
+     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+   });
+
    function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }

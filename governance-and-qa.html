@@ -7,6 +7,13 @@
    Governance and QA – AWS GenAI Developer Pro (AIP-C01)
   </title>
   <link href="style.css" rel="stylesheet"/>
+ <script>
+(function () {
+  var saved = localStorage.getItem("aip-theme");
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
  </head>
  <body>
   <div class="mobile-header">
@@ -16,6 +23,8 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
+   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
+     
   </div>
   <div class="app-container">
    <nav class="sidebar" id="sidebar">
@@ -23,94 +32,32 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
+     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
     </div>
     <ul class="nav-list">
-     <li>
-      <a href="index.html">
-       🏠 Home
-      </a>
-     </li>
-     <li class="divider">
-      Course Sections
-     </li>
-     <li class="">
-      <a href="generative-ai-fundamentals-and-bedrock.html">
-       Generative AI Fundamentals and Bedrock
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-data-for-generative-ai.html">
-       Managing Data for Generative AI
-      </a>
-     </li>
-     <li class="">
-      <a href="agentic-ai.html">
-       Agentic AI
-      </a>
-     </li>
-     <li class="">
-      <a href="operations-efficiency-and-optimization.html">
-       Operations Efficiency and Optimization
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-models-with-sagemaker-ai.html">
-       Managing Models with SageMaker AI
-      </a>
-     </li>
-     <li class="">
-      <a href="more-tools-for-building-ai-applications.html">
-       More Tools for Building AI Applications
-      </a>
-     </li>
-     <li class="active">
-      <a href="governance-and-qa.html">
-       Governance and QA
-      </a>
-     </li>
-     <li class="">
-      <a href="security-identity-and-compliance.html">
-       Security, Identity, and Compliance
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-analytics.html">
-       Other Services - Analytics
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-compute-containers.html">
-       Other Services - Compute &amp; Containers
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-database.html">
-       Other Services - Database
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-developer-tools.html">
-       Other Services - Developer Tools
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-machine-learning.html">
-       Other Services - Machine Learning
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-storage-networking.html">
-       Other Services - Storage &amp; Networking
-      </a>
-     </li>
-     <li class="">
-      <a href="exam-preparation.html">
-       Exam Preparation
-      </a>
-     </li>
+     <li><a href="index.html">Home</a></li>
+     <li class="divider">Foundations</li>
+     <li><a href="generative-ai-fundamentals-and-bedrock.html">Fundamentals and Bedrock</a></li>
+     <li><a href="managing-data-for-generative-ai.html">Managing data</a></li>
+     <li><a href="agentic-ai.html">Agentic AI</a></li>
+     <li><a href="more-tools-for-building-ai-applications.html">More building tools</a></li>
+     <li class="divider">Run it</li>
+     <li><a href="managing-models-with-sagemaker-ai.html">SageMaker AI</a></li>
+     <li><a href="operations-efficiency-and-optimization.html">Operations and cost</a></li>
+     <li class="active"><a href="governance-and-qa.html">Governance and QA</a></li>
+     <li><a href="security-identity-and-compliance.html">Security and compliance</a></li>
+     <li class="divider">Other AWS services</li>
+     <li><a href="other-services-analytics.html">Analytics</a></li>
+     <li><a href="other-services-compute-containers.html">Compute and containers</a></li>
+     <li><a href="other-services-database.html">Database</a></li>
+     <li><a href="other-services-developer-tools.html">Developer tools</a></li>
+     <li><a href="other-services-machine-learning.html">Machine learning</a></li>
+     <li><a href="other-services-storage-networking.html">Storage and networking</a></li>
+     <li class="divider">Exam</li>
+     <li><a href="exam-preparation.html">Exam preparation</a></li>
     </ul>
    </nav>
    <div class="main-wrapper">
@@ -137,132 +84,30 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Every Agent response includes a trace {
-         </li>
+         <li>Every agent response includes a trace of what it got back, including knowledge bases.</li>
+         <li>PostProcessing collects the final response of actions.</li>
+         <li>RoutingClassifier records how the request was classified and routed.</li>
         </ul>
-        <p>
-         "orchestrationTrace": {
-        </p>
-        <ul>
-         <li>
-          Shows its “reasoning” process
-         </li>
-        </ul>
-        <p>
-         "observation": {
-        </p>
-        <ul>
-         <li>
-          What knowledge bases did it hit, what did
-         </li>
-        </ul>
-        <p>
-         it get back "actionGroupInvocationOutput": {
-        </p>
-        <ul>
-         <li>
-          How did it use action groups "metadata": {
-         </li>
-         <li>
-          Error details "clientRequestId": "75f5e9fc-6981-4887-a793-
-         </li>
-        </ul>
-        <p>
-         77bbd3bd83af",
-        </p>
-        <ul>
-         <li>
-          Different trace types:
-         </li>
-        </ul>
-        <p>
-         "endTime": "2025-06-19T01:56:04.191408Z",
-        </p>
-        <ul>
-         <li>
-          PreProcessing – categorizing user input
-         </li>
-        </ul>
-        <p>
-         "startTime": "2025-06-19T01:56:03.929317Z",
-        </p>
-        <ul>
-         <li>
-          Orchestration – Calling action groups and
-         </li>
-        </ul>
-        <p>
-         "totalTimeMs": 262
-        </p>
-        <p>
-         knowledge bases
-        </p>
-        <p>
-         },
-        </p>
-        <ul>
-         <li>
-          PostProcessing – Collect final response
-         </li>
-        </ul>
-        <p>
-         "text": "The function get_time was called
-        </p>
-        <ul>
-         <li>
-          CustomOrchestration – Determining order
-         </li>
-        </ul>
-        <p>
-         successfully. The current time is 01:56:04"
-        </p>
-        <p>
-         of actions
-        </p>
-        <p>
-         },
-        </p>
-        <ul>
-         <li>
-          RoutingClassifier – How it classified and
-         </li>
-        </ul>
-        <p>
-         routed the request "traceId": "1776395b-435a-4c3a-b66c-4ab947f9dc6c-
-        </p>
-        <ul>
-         <li>
-          Failure – Why a step failed 0",
-         </li>
-        </ul>
-        <p>
-         "type": "ACTION_GROUP"
-        </p>
-        <ul>
-         <li>
-          Guardrail – What your guardrails did
-         </li>
-        </ul>
-        <p>
-         }
-        </p>
-        <p>
-         }
-        </p>
-        <p>
-         }
-        </p>
-       </div>
+        <pre><code>{
+  "orchestrationTrace": {
+    "observation": {
+      "actionGroupInvocationOutput": {
+        "text": "The function get_time was called successfully. The current time is 01:56:04"
+      },
+      "traceId": "1776395b-435a-4c3a-b66c-4ab947f9dc6c",
+      "startTime": "2025-06-19T01:56:03.929317Z",
+      "endTime": "2025-06-19T01:56:04.191408Z",
+      "totalTimeMs": 262,
+      "type": "ACTION_GROUP"
+    }
+  }
+}</code></pre></div>
       </div>
       <div class="doc-section" id="slide-399">
        <h2 id="slide-399">
-        Foundation model
+        Foundation model evaluation criteria
        </h2>
        <div class="slide-content">
-        <p>
-         evaluation criteria
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-400">
@@ -271,61 +116,15 @@
        </h2>
        <div class="slide-content">
         <p>
-         Evaluation
-        </p>
-        <ul>
-         <li>
-          The complex and non-
-         </li>
-        </ul>
-        <p>
-         deterministic nature of
-        </p>
-        <p>
-         generative AI makes it hard to
-        </p>
-        <p>
-         measure.
-        </p>
-        <ul>
+         Evaluation deterministic nature of generative AI makes it hard to measure.
+        </p><ul>
          <li>
           Humans are often your best
          </li>
         </ul>
         <p>
-         source of feedback
-        </p>
-        <ul>
-         <li>
-          UX: How does it feel to
-         </li>
-        </ul>
-        <p>
-         use this model?
-        </p>
-        <ul>
-         <li>
-          Contextual relevancy /
-         </li>
-        </ul>
-        <p>
-         sensitivity
-        </p>
-        <ul>
-         <li>
-          Creativity &amp; flexibility
-         </li>
-         <li>
-          Handling
-         </li>
-        </ul>
-        <p>
-         unexpected or
-        </p>
-        <p>
-         complex problems
-        </p>
-       </div>
+         source of feedback use this model? sensitivity unexpected or complex problems
+        </p></div>
       </div>
       <div class="doc-section" id="slide-401">
        <h2 id="slide-401">
@@ -338,78 +137,8 @@
          </li>
         </ul>
         <p>
-         SME’s
-        </p>
-        <ul>
-         <li>
-          Might test performance for a specific application
-         </li>
-         <li>
-          Might test performance for specific kinds of problems (like reasoning ability) Test prompts
-         </li>
-         <li>
-          Can be useful as initial metrics before getting human feedback
-         </li>
-        </ul>
-        <p>
-         Scores
-        </p>
-        <ul>
-         <li>
-          Often used for FM “leaderboards”
-         </li>
-         <li>
-          Things you can measure
-         </li>
-         <li>
-          Accuracy
-         </li>
-         <li>
-          How close was the generated result to the “ideal” one? Evaluator
-         </li>
-         <li>
-          Speed / Efficiency
-         </li>
-         <li>
-          How quickly was the result generated?
-         </li>
-         <li>
-          Scalability
-         </li>
-         <li>
-          How does it hold up to more data? More users? Longer prompts? More context?
-         </li>
-         <li>
-          Context retrieval
-         </li>
-         <li>
-          We’re getting there… but if the system retrieves external data, how relevant is that
-         </li>
-        </ul>
-        <p>
-         data?
-        </p>
-        <ul>
-         <li>
-          Only as good as your test and evaluation data… these metrics can be flawed
-         </li>
-        </ul>
-        <p>
-         and incomplete
-        </p>
-        <p>
-         Evaluation
-        </p>
-        <p>
-         Generated
-        </p>
-        <p>
-         responses
-        </p>
-        <p>
-         responses
-        </p>
-       </div>
+         SME’s Scores data? and incomplete Evaluation Generated responses responses
+        </p></div>
       </div>
       <div class="doc-section" id="slide-402">
        <h2 id="slide-402">
@@ -417,49 +146,12 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          A “trusted” model is used to evaluate responses from your test prompts
-         </li>
-         <li>
-          This assumes you have a “trusted” model (who watches the watchers?)
-         </li>
-         <li>
-          If your model and the judge model share some of the same problems, that could be a problem.
-         </li>
-         <li>
-          Perhaps better for testing “small” language models designed for efficiency
-         </li>
+         <li>A “trusted” model is used to evaluate responses from your test prompts</li>
+         <li>This assumes you have a “trusted” model (who watches the watchers?)</li>
+         <li>If your model and the judge model share some of the same problems, that could be a problem.</li>
+         <li>Perhaps better for testing “small” language models designed for efficiency</li>
         </ul>
-        <p>
-         Generated
-        </p>
-        <p>
-         Your model
-        </p>
-        <p>
-         responses
-        </p>
-        <p>
-         Test prompts
-        </p>
-        <p>
-         Scores
-        </p>
-        <p>
-         Judge model
-        </p>
-        <p>
-         (relevancy,
-        </p>
-        <p>
-         Comprehensiveness,
-        </p>
-        <p>
-         Evaluation data Accuracy, etc.)
-        </p>
-        <p>
-         (answers, context)
-        </p>
+        <p>On the diagram: Generated, Your model, responses, Test prompts, Scores, Judge model, (relevancy, Comprehensiveness, Evaluation data, Accuracy, etc.), (answers, context)</p>
        </div>
       </div>
       <div class="doc-section" id="slide-403">
@@ -468,29 +160,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         approaches
-        </p>
-        <ul>
-         <li>
-          Why not both?
-         </li>
-         <li>
-          Comparing human
-         </li>
-        </ul>
-        <p>
-         and benchmark-
-        </p>
-        <p>
-         based approaches
-        </p>
-        <p>
-         can reveal the
-        </p>
-        <p>
-         limitations of both
-        </p>
-       </div>
+         approaches and benchmarkbased approaches can reveal the limitations of both
+        </p></div>
       </div>
       <div class="doc-section" id="slide-404">
        <h2 id="slide-404">
@@ -509,26 +180,8 @@
          </li>
         </ul>
         <p>
-         Certified AI Practitioner
-        </p>
-        <ul>
-         <li>
-          Counts number of overlapping “units” between
-         </li>
-        </ul>
-        <p>
-         Unigrams: Certified, AI, Practitioner
-        </p>
-        <p>
-         computer-generated output and evaluation ground-
-        </p>
-        <p>
-         Bigrams: Certified AI, AI Practitioner
-        </p>
-        <p>
-         truth output.
-        </p>
-        <ul>
+         Certified AI Practitioner Unigrams: Certified, AI, Practitioner computer-generated output and evaluation ground- Bigrams: Certified AI, AI Practitioner truth output.
+        </p><ul>
          <li>
           Words, n-grams, sentence fragments
          </li>
@@ -584,49 +237,16 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Used for machine translation
-         </li>
-         <li>
-          Compares machine translation to human translation
-         </li>
-         <li>
-          Measure PRECISION of N-grams
-         </li>
-         <li>
-          As opposed to ROUGE, which is recall
-         </li>
-         <li>
-          Precision compares to everything, recall just
-         </li>
-        </ul>
-        <p>
-         to “relevant” results (overlapping results in
-        </p>
-        <p>
-         the case of ROUGE)
-        </p>
-        <ul>
-         <li>
-          Checks how many words / phrases appear in
-         </li>
-        </ul>
-        <p>
-         the reference translation
-        </p>
-        <ul>
-         <li>
-          Works at the sentence level
-         </li>
-         <li>
-          Brevity penalty
-         </li>
-         <li>
-          Overly short translations are penalized
-         </li>
-         <li>
-          Limited use in assessing fluency and grammar
-         </li>
+         <li>Used for machine translation</li>
+         <li>Compares machine translation to human translation</li>
+         <li>Measure PRECISION of N-grams</li>
+         <li>As opposed to ROUGE, which is recall</li>
+         <li>Precision compares to everything, recall just to “relevant” results (overlapping results in the case of ROUGE)</li>
+         <li>Checks how many words / phrases appear in the reference translation</li>
+         <li>Works at the sentence level</li>
+         <li>Brevity penalty</li>
+         <li>Overly short translations are penalized</li>
+         <li>Limited use in assessing fluency and grammar</li>
         </ul>
        </div>
       </div>
@@ -636,76 +256,20 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          LLM’s rely on “embeddings” that store
-         </li>
+         <li>LLM’s rely on “embeddings” that store the meaning of a word as a vector</li>
+         <li>I am oversimplifying, but that’s the idea.</li>
+         <li>vectors to compare the semantic similarity between a model’s output and the ideal output</li>
+         <li>BERT is a language model that predated GPT</li>
+         <li>paraphrasing that don’t really change the meaning of what’s being generated</li>
         </ul>
-        <p>
-         the meaning of a word as a vector The starship
-        </p>
-        <p>
-         Enterprise
-        </p>
-        <ul>
-         <li>
-          I am oversimplifying, but that’s the idea.
-         </li>
-        </ul>
-        <p>
-         Spaceballs
-        </p>
-        <ul>
-         <li>
-          BERTscore uses these embedding
-         </li>
-        </ul>
-        <p>
-         vectors to compare the semantic The
-        </p>
-        <p>
-         similarity between a model’s output Orville
-        </p>
-        <p>
-         and the ideal output
-        </p>
-        <ul>
-         <li>
-          BERT is a language model that
-         </li>
-        </ul>
-        <p>
-         predated GPT
-        </p>
-        <ul>
-         <li>
-          Less sensitive to synonyms and
-         </li>
-        </ul>
-        <p>
-         paraphrasing that don’t really change
-        </p>
-        <p>
-         the meaning of what’s being
-        </p>
-        <p>
-         potato
-        </p>
-        <p>
-         generated
-        </p>
-        <p>
-         rhubarb
-        </p>
+        <p>On the diagram: The starship Enterprise, Spaceballs, The Orville, potato, rhubarb</p>
        </div>
       </div>
       <div class="doc-section" id="slide-407">
        <h2 id="slide-407">
-        Testing and evaluation: choosing a
+        Testing and evaluation: choosing a strategy
        </h2>
        <div class="slide-content">
-        <p>
-         strategy
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-408">
@@ -714,44 +278,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Automatic model evaluations
-         </li>
-         <li>
-          Tons of built-in task types, datasets, and
-         </li>
+         <li>Automatic model evaluations</li>
+         <li>Tons of built-in task types, datasets, and metrics (seen here)</li>
         </ul>
-        <p>
-         metrics (seen here)
-        </p>
-        <ul>
-         <li>
-          Text generation, summarization, Q&amp;A,
-         </li>
-        </ul>
-        <p>
-         classification
-        </p>
-        <ul>
-         <li>
-          Human-based
-         </li>
-         <li>
-          Humans compare two models
-         </li>
-         <li>
-          Given your prompt dataset
-         </li>
-         <li>
-          Set up a work team in Cognito,
-         </li>
-        </ul>
-        <p>
-         SageMaker Ground Truth, or Amazon
-        </p>
-        <p>
-         Augmented AI
-        </p>
+        <p>On the diagram: classification, SageMaker Ground Truth, or Amazon Augmented AI</p>
        </div>
       </div>
       <div class="doc-section" id="slide-409">
@@ -765,31 +295,8 @@
          </li>
         </ul>
         <p>
-         Prompt
-        </p>
-        <ul>
-         <li>
-          Evaluator model and generator model
-         </li>
-        </ul>
-        <p>
-         Dataset
-        </p>
-        <ul>
-         <li>
-          You provide a prompt dataset
-         </li>
-         <li>
-          Many metrics available – we talked
-         </li>
-        </ul>
-        <p>
-         about this before
-        </p>
-        <p>
-         Prompts defining Reference
-        </p>
-        <ul>
+         Prompt Dataset about this before Prompts defining Reference
+        </p><ul>
          <li>
           RAG evaluation jobs Prompts evaluation Responses &amp;
          </li>
@@ -798,50 +305,15 @@
          </li>
         </ul>
         <p>
-         from your RAG source
-        </p>
-        <ul>
-         <li>
-          Relevance and coverage
-         </li>
-        </ul>
-        <p>
-         Evaluator
-        </p>
-        <ul>
-         <li>
-          Retrieve and generate – Measures
-         </li>
-        </ul>
-        <p>
-         RAG System ”judge”
-        </p>
-        <p>
-         the response as well
-        </p>
-        <p>
-         Model
-        </p>
-        <ul>
+         from your RAG source Evaluator RAG System ”judge” the response as well Model
+        </p><ul>
          <li>
           Correctness, completeness,
          </li>
         </ul>
         <p>
-         helpfulness, logical coherence, etc.
-        </p>
-        <ul>
-         <li>
-          Provide a prompt dataset in S3 in
-         </li>
-        </ul>
-        <p>
-         JSON line format Contexts,
-        </p>
-        <p>
-         Scores
-        </p>
-        <ul>
+         helpfulness, logical coherence, etc. JSON line format Contexts, Scores
+        </p><ul>
          <li>
           You can add your own metrics (based Responses
          </li>
@@ -856,72 +328,22 @@
         Considerations for Deployment
        </h2>
        <div class="slide-content">
-        <p>
-         Validation
-        </p>
         <ul>
-         <li>
-          Synthetic user workflows
-         </li>
-         <li>
-          Unit testing often doesn’t cut it, because GenAI is non-
-         </li>
-        </ul>
-        <p>
-         deterministic
-        </p>
-        <ul>
-         <li>
-          Simulate end to end usage of your application
-         </li>
-         <li>
-          Before and after deployments
-         </li>
-         <li>
-          Some useful tools
-         </li>
-         <li>
-          Cloudwatch synthetic monitoring (canaries,) Step
-         </li>
-        </ul>
-        <p>
-         Functions, EventBridge, Lambda
-        </p>
-        <ul>
-         <li>
-          Store results in S3 / Athena, analyze in QuickSight
-         </li>
-         <li>
-          AI-Specific output validation
-         </li>
-         <li>
-          Measure hallucination rate, semantic drift, faithfulness,
-         </li>
-        </ul>
-        <p>
-         compliance, etc.
-        </p>
-        <ul>
-         <li>
-          Bedrock Model Evaluations does this
-         </li>
-         <li>
-          You could roll your own with Lambda + Step Functions
-         </li>
-         <li>
-          Checking response consistency
-         </li>
-         <li>
-          Best you can do is make sure style is consistent, answers
-         </li>
-        </ul>
-        <p>
-         are similar for a test prompt dataset
-        </p>
-        <ul>
-         <li>
-          Test that variability is within an accepted range
-         </li>
+         <li>Validation</li>
+         <li>Synthetic user workflows</li>
+         <li>Unit testing often doesn’t cut it, because GenAI is non-deterministic</li>
+         <li>Simulate end to end usage of your application</li>
+         <li>Before and after deployments</li>
+         <li>Some useful tools</li>
+         <li>Cloudwatch synthetic monitoring (canaries,) Step Functions, EventBridge, Lambda</li>
+         <li>Store results in S3 / Athena, analyze in QuickSight</li>
+         <li>AI-Specific output validation</li>
+         <li>Measure hallucination rate, semantic drift, faithfulness, compliance, etc.</li>
+         <li>Bedrock Model Evaluations does this</li>
+         <li>You could roll your own with Lambda + Step Functions</li>
+         <li>Checking response consistency</li>
+         <li>Best you can do is make sure style is consistent, answers are similar for a test prompt dataset</li>
+         <li>Test that variability is within an accepted range</li>
         </ul>
        </div>
       </div>
@@ -964,54 +386,22 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Amazon Bedrock
-         </li>
-         <li>
-          Model evaluation tools
-         </li>
-         <li>
-          SageMaker Clarify
-         </li>
-         <li>
-          Bias detection
-         </li>
-         <li>
-          Model evaluation
-         </li>
-         <li>
-          Explainability
-         </li>
-         <li>
-          SageMaker Model Monitor
-         </li>
-         <li>
-          Get alerts for inaccurate responses
-         </li>
-         <li>
-          Amazon Augmented AI
-         </li>
-         <li>
-          Insert humans in the loop to help correct results
-         </li>
-         <li>
-          SageMaker ML Governance
-         </li>
-         <li>
-          SageMaker Role Manager
-         </li>
+         <li>Amazon Bedrock</li>
+         <li>Model evaluation tools</li>
+         <li>SageMaker Clarify</li>
+         <li>Bias detection</li>
+         <li>Model evaluation</li>
+         <li>Explainability</li>
+         <li>SageMaker Model Monitor</li>
+         <li>Get alerts for inaccurate responses</li>
+         <li>Amazon Augmented AI</li>
+         <li>Insert humans in the loop to help correct results</li>
+         <li>SageMaker ML Governance</li>
+         <li>SageMaker Role Manager</li>
+         <li>Model</li>
+         <li>Model Dashboard</li>
         </ul>
-        <p>
-         Portion of model card creation UI
-        </p>
-        <ul>
-         <li>
-          Model
-         </li>
-         <li>
-          Model Dashboard
-         </li>
-        </ul>
+        <p>On the diagram: Portion of model card creation UI</p>
        </div>
       </div>
       <div class="doc-section" id="slide-413">
@@ -1062,35 +452,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          SDK, CloudWatch Logs Agent, CloudWatch Unified
-         </li>
-        </ul>
-        <p>
-         Agent
-        </p>
-        <ul>
-         <li>
-          Elastic Beanstalk: collection of logs from application
-         </li>
-         <li>
-          ECS: collection from containers
-         </li>
-         <li>
-          AWS Lambda: collection from function logs
-         </li>
-         <li>
-          VPC Flow Logs: VPC specific logs
-         </li>
-         <li>
-          API Gateway
-         </li>
-         <li>
-          CloudTrail based on filter
-         </li>
-         <li>
-          Route53: Log DNS queries
-         </li>
+         <li>SDK, CloudWatch Logs Agent, CloudWatch Unified Agent</li>
+         <li>Elastic Beanstalk: collection of logs from application</li>
+         <li>ECS: collection from containers</li>
+         <li>AWS Lambda: collection from function logs</li>
+         <li>VPC Flow Logs: VPC specific logs</li>
+         <li>API Gateway</li>
+         <li>CloudTrail based on filter</li>
+         <li>Route53: Log DNS queries</li>
         </ul>
        </div>
       </div>
@@ -1110,45 +479,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Search and analyze log data stored in CloudWatch Logs
-         </li>
-         <li>
-          Example: find a specific IP inside a log, count occurrences
-         </li>
-        </ul>
-        <p>
-         of “ERROR” in your logs…
-        </p>
-        <ul>
-         <li>
-          Provides a purpose-built query language
-         </li>
-         <li>
-          Automatically discovers fields from AWS services and JSON log
-         </li>
-        </ul>
-        <p>
-         events
-        </p>
-        <ul>
-         <li>
-          Fetch desired event fields, filter based on conditions, calculate
-         </li>
-        </ul>
-        <p>
-         aggregate statistics, sort events, limit number of events…
-        </p>
-        <ul>
-         <li>
-          Can save queries and add them to CloudWatch Dashboards
-         </li>
-         <li>
-          Can query multiple Log Groups in different AWS accounts
-         </li>
-         <li>
-          It’s a query engine, not a real-time engine
-         </li>
+         <li>Search and analyze log data stored in CloudWatch Logs</li>
+         <li>Example: find a specific IP inside a log, count occurrences of “ERROR” in your logs…</li>
+         <li>Provides a purpose-built query language</li>
+         <li>Automatically discovers fields from AWS services and JSON log events</li>
+         <li>Fetch desired event fields, filter based on conditions, calculate aggregate statistics, sort events, limit number of events…</li>
+         <li>Can save queries and add them to CloudWatch Dashboards</li>
+         <li>Can query multiple Log Groups in different AWS accounts</li>
+         <li>It’s a query engine, not a real-time engine</li>
         </ul>
        </div>
       </div>
@@ -1158,32 +496,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Log data can take up to 12
-         </li>
+         <li>Log data can take up to 12 hours to become available for export</li>
+         <li>The API call is CreateExportTask</li>
+         <li>Not near-real time or real-time… use Logs Subscriptions instead</li>
         </ul>
-        <p>
-         hours to become available for
-        </p>
-        <p>
-         export
-        </p>
-        <ul>
-         <li>
-          The API call is CreateExportTask
-         </li>
-        </ul>
-        <p>
-         CloudWatch Logs Amazon S3
-        </p>
-        <ul>
-         <li>
-          Not near-real time or real-time…
-         </li>
-        </ul>
-        <p>
-         use Logs Subscriptions instead
-        </p>
+        <p>On the diagram: CloudWatch Logs, Amazon S3</p>
        </div>
       </div>
       <div class="doc-section" id="slide-418">
@@ -1192,57 +509,9 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Get a real-time log events from CloudWatch Logs for processing and
-         </li>
+         <li>Get a real-time log events from CloudWatch Logs for processing and analysis</li>
         </ul>
-        <p>
-         analysis
-        </p>
-        <ul>
-         <li>
-          Send to Kinesis Data Streams, Kinesis Data Firehose, or Lambda
-         </li>
-         <li>
-          Subscription Filter – filter which logs are events delivered to your
-         </li>
-        </ul>
-        <p>
-         destination
-        </p>
-        <p>
-         real-time OpenSearch
-        </p>
-        <p>
-         Service
-        </p>
-        <p>
-         Lambda
-        </p>
-        <p>
-         near
-        </p>
-        <p>
-         logs real-time
-        </p>
-        <p>
-         S3
-        </p>
-        <p>
-         CloudWatch Logs Kinesis Data Firehose
-        </p>
-        <p>
-         Subscription Filter
-        </p>
-        <p>
-         …
-        </p>
-        <p>
-         KDF KDA EC2 Lambda
-        </p>
-        <p>
-         Kinesis Data Streams
-        </p>
+        <p>On the diagram: destination, real-time, OpenSearch Service, Lambda, near, logs, real-time, S3, CloudWatch Logs, Kinesis Data Firehose, Subscription Filter, …, KDF, KDA, EC2, Lambda, Kinesis Data Streams</p>
        </div>
       </div>
       <div class="doc-section" id="slide-419">
@@ -1287,22 +556,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Stop, Terminate, Reboot, or Recover an EC2 Instance
-         </li>
-         <li>
-          Trigger Auto Scaling Action
-         </li>
-         <li>
-          Send notification to SNS (from which you can do pretty much
-         </li>
+         <li>Stop, Terminate, Reboot, or Recover an EC2 Instance</li>
+         <li>Trigger Auto Scaling Action</li>
+         <li>Send notification to SNS (from which you can do pretty much anything)</li>
         </ul>
-        <p>
-         anything)
-        </p>
-        <p>
-         Amazon EC2 EC2 Auto Scaling Amazon SNS
-        </p>
+        <p>On the diagram: Amazon EC2, EC2 Auto Scaling, Amazon SNS</p>
        </div>
       </div>
       <div class="doc-section" id="slide-421">
@@ -1311,40 +569,12 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          CloudWatch Alarms are on a single metric
-         </li>
-         <li>
-          Composite Alarms are monitoring the states of multiple other alarms
-         </li>
-         <li>
-          AND and OR conditions
-         </li>
-         <li>
-          Helpful to reduce “alarm noise” by creating complex composite alarms
-         </li>
+         <li>CloudWatch Alarms are on a single metric</li>
+         <li>Composite Alarms are monitoring the states of multiple other alarms</li>
+         <li>AND and OR conditions</li>
+         <li>Helpful to reduce “alarm noise” by creating complex composite alarms</li>
         </ul>
-        <p>
-         Composite Alarm
-        </p>
-        <p>
-         monitor CPU ALARM
-        </p>
-        <p>
-         CW Alarm - A trigger
-        </p>
-        <p>
-         EC2 Instance
-        </p>
-        <p>
-         monitor IOPS ALARM
-        </p>
-        <p>
-         Amazon SNS
-        </p>
-        <p>
-         CW Alarm - B
-        </p>
+        <p>On the diagram: Composite Alarm, monitor CPU, ALARM, CW Alarm - A, trigger, EC2 Instance, monitor IOPS, ALARM, Amazon SNS, CW Alarm - B</p>
        </div>
       </div>
       <div class="doc-section" id="slide-422">
@@ -1353,39 +583,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Status Check:
-         </li>
-         <li>
-          Instance status = check the EC2 VM
-         </li>
-         <li>
-          System status = check the underlying hardware
-         </li>
-         <li>
-          Attached EBS status = check attached EBS volumes
-         </li>
+         <li>Status Check:</li>
+         <li>Instance status = check the EC2 VM</li>
+         <li>System status = check the underlying hardware</li>
+         <li>Attached EBS status = check attached EBS volumes</li>
+         <li>Recovery: Same Private, Public, Elastic IP, metadata, placement group</li>
         </ul>
-        <p>
-         monitor alert
-        </p>
-        <p>
-         EC2 Instance CloudWatch Alarm SNS Topic
-        </p>
-        <p>
-         StatusCheckFailed_System
-        </p>
-        <p>
-         EC2 Instance Recovery
-        </p>
-        <ul>
-         <li>
-          Recovery: Same Private, Public, Elastic IP, metadata, placement
-         </li>
-        </ul>
-        <p>
-         group
-        </p>
+        <p>On the diagram: monitor, alert, EC2 Instance, CloudWatch Alarm, SNS Topic, StatusCheckFailed_System, EC2 Instance Recovery</p>
        </div>
       </div>
       <div class="doc-section" id="slide-423">
@@ -1394,42 +598,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Alarms can be created based on CloudWatch Logs Metrics Filters
-         </li>
+         <li>Alarms can be created based on CloudWatch Logs Metrics Filters</li>
+         <li>To test alarms and notifications, set the alarm state to Alarm using</li>
         </ul>
-        <p>
-         CloudWatch
-        </p>
-        <p>
-         Metric Filter
-        </p>
-        <p>
-         Alert
-        </p>
-        <p>
-         CW Logs
-        </p>
-        <p>
-         CW Alarm
-        </p>
-        <p>
-         Amazon SNS
-        </p>
-        <ul>
-         <li>
-          To test alarms and notifications, set the alarm state to Alarm using
-         </li>
-        </ul>
-        <p>
-         CLI
-        </p>
-        <p>
-         aws cloudwatch set-alarm-state --alarm-name "myalarm" --state-
-        </p>
-        <p>
-         value ALARM --state-reason "testing purposes"
-        </p>
+        <p>On the diagram: CloudWatch, Metric Filter, Alert, CW Logs, CW Alarm, Amazon SNS</p>
+        <pre><code>aws cloudwatch set-alarm-state --alarm-name "myalarm" --state-value ALARM --state-reason "testing purposes"</code></pre>
        </div>
       </div>
       <div class="doc-section" id="slide-424">
@@ -1438,33 +611,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Testing prompt regression
-        </p>
-        <p>
-         Prompt inputs and model responses
-        </p>
-        <p>
-         CloudWatch logs
-        </p>
-        <p>
-         Foundational to monitoring and
-        </p>
-        <p>
-         troubleshooting
-        </p>
-        <p>
-         Prompt effectiveness / response quality
-        </p>
-        <p>
-         Monitor KPI’s
-        </p>
-        <p>
-         Latency
-        </p>
-        <p>
-         Error rates
-        </p>
-       </div>
+         Testing prompt regression Prompt inputs and model responses CloudWatch logs Foundational to monitoring and troubleshooting Prompt effectiveness / response quality Monitor KPI’s Latency Error rates
+        </p></div>
       </div>
       <div class="doc-section" id="slide-425">
        <h2 id="slide-425">
@@ -1472,38 +620,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Foundation model interaction
-         </li>
-        </ul>
-        <p>
-         tracing
-        </p>
-        <ul>
-         <li>
-          Business impact metrics
-         </li>
-         <li>
-          Prompt effectiveness
-         </li>
-         <li>
-          Hallucination rates
-         </li>
-         <li>
-          Anomaly detection
-         </li>
-         <li>
-          Token burst patterns
-         </li>
-         <li>
-          Response drift
-         </li>
-         <li>
-          Bedrock model invocation logs
-         </li>
-         <li>
-          Cost anomaly detection
-         </li>
+         <li>Foundation model interaction tracing</li>
+         <li>Business impact metrics</li>
+         <li>Prompt effectiveness</li>
+         <li>Hallucination rates</li>
+         <li>Anomaly detection</li>
+         <li>Token burst patterns</li>
+         <li>Response drift</li>
+         <li>Bedrock model invocation logs</li>
+         <li>Cost anomaly detection</li>
         </ul>
        </div>
       </div>
@@ -1513,45 +638,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Monitoring (RUM)
-        </p>
-        <ul>
-         <li>
-          Mostly for testing mobile apps (iOS
-         </li>
-        </ul>
-        <p>
-         or Android)
-        </p>
-        <ul>
-         <li>
-          Measures page load times,
-         </li>
-        </ul>
-        <p>
-         errors, app launch times, etc.
-        </p>
-        <ul>
-         <li>
-          From a real user session
-         </li>
-         <li>
-          Integrates with Application Signals
-         </li>
-         <li>
-          View results in X-Ray traces
-         </li>
-         <li>
-          Relevant for measuring end to end
-         </li>
-        </ul>
-        <p>
-         performance of your mobile GenAI
-        </p>
-        <p>
-         apps
-        </p>
-       </div>
+         Monitoring (RUM) or Android) errors, app launch times, etc. performance of your mobile GenAI apps
+        </p></div>
       </div>
       <div class="doc-section" id="slide-427">
        <h2 id="slide-427">
@@ -1559,46 +647,16 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Provides governance, compliance and audit for your AWS
-         </li>
-        </ul>
-        <p>
-         Account
-        </p>
-        <ul>
-         <li>
-          CloudTrail is enabled by default!
-         </li>
-         <li>
-          Get an history of events / API calls made within your AWS
-         </li>
-        </ul>
-        <p>
-         Account by:
-        </p>
-        <ul>
-         <li>
-          Console
-         </li>
-         <li>
-          SDK
-         </li>
-         <li>
-          CLI
-         </li>
-         <li>
-          AWS Services
-         </li>
-         <li>
-          Can put logs from CloudTrail into CloudWatch Logs or S3
-         </li>
-         <li>
-          A trail can be applied to All Regions (default) or a single Region.
-         </li>
-         <li>
-          If a resource is deleted in AWS, investigate CloudTrail first!
-         </li>
+         <li>Provides governance, compliance and audit for your AWS Account</li>
+         <li>CloudTrail is enabled by default!</li>
+         <li>Get an history of events / API calls made within your AWS Account by:</li>
+         <li>Console</li>
+         <li>SDK</li>
+         <li>CLI</li>
+         <li>AWS Services</li>
+         <li>Can put logs from CloudTrail into CloudWatch Logs or S3</li>
+         <li>A trail can be applied to All Regions (default) or a single Region.</li>
+         <li>If a resource is deleted in AWS, investigate CloudTrail first!</li>
         </ul>
        </div>
       </div>
@@ -1608,33 +666,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         SDK
-        </p>
-        <p>
-         CloudWatch Logs
-        </p>
-        <p>
-         CloudTrail Console
-        </p>
-        <p>
-         CLI
-        </p>
-        <p>
-         Console
-        </p>
-        <p>
-         Inspect &amp; Audit
-        </p>
-        <p>
-         S3 Bucket
-        </p>
-        <p>
-         IAM Users &amp;
-        </p>
-        <p>
-         IAM Roles
-        </p>
-       </div>
+         SDK CloudWatch Logs CloudTrail Console CLI Console Inspect &amp; Audit S3 Bucket IAM Users &amp; IAM Roles
+        </p></div>
       </div>
       <div class="doc-section" id="slide-429">
        <h2 id="slide-429">
@@ -1642,53 +675,20 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Management Events:
-         </li>
-         <li>
-          Operations that are performed on resources in your AWS account
-         </li>
-         <li>
-          Examples:
-         </li>
-         <li>
-          Configuring security (IAM AttachRolePolicy)
-         </li>
-         <li>
-          Configuring rules for routing data (Amazon EC2 CreateSubnet)
-         </li>
-         <li>
-          Setting up logging (AWS CloudTrail CreateTrail)
-         </li>
-         <li>
-          By default, trails are configured to log management events.
-         </li>
-         <li>
-          Can separate Read Events (that don’t modify resources) from Write Events (that may modify
-         </li>
-        </ul>
-        <p>
-         resources)
-        </p>
-        <ul>
-         <li>
-          Data Events:
-         </li>
-         <li>
-          By default, data events are not logged (because high volume operations)
-         </li>
-         <li>
-          Amazon S3 object-level activity (ex: GetObject, DeleteObject, PutObject): can separate Read and Write Events
-         </li>
-         <li>
-          AWS Lambda function execution activity (the Invoke API)
-         </li>
-         <li>
-          CloudTrail Insights Events:
-         </li>
-         <li>
-          See next slide ☺
-         </li>
+         <li>Management Events:</li>
+         <li>Operations that are performed on resources in your AWS account</li>
+         <li>Examples:</li>
+         <li>Configuring security (IAM AttachRolePolicy)</li>
+         <li>Configuring rules for routing data (Amazon EC2 CreateSubnet)</li>
+         <li>Setting up logging (AWS CloudTrail CreateTrail)</li>
+         <li>By default, trails are configured to log management events.</li>
+         <li>Can separate Read Events (that don’t modify resources) from Write Events (that may modify resources)</li>
+         <li>Data Events:</li>
+         <li>By default, data events are not logged (because high volume operations)</li>
+         <li>Amazon S3 object-level activity (ex: GetObject, DeleteObject, PutObject): can separate Read and Write Events</li>
+         <li>AWS Lambda function execution activity (the Invoke API)</li>
+         <li>CloudTrail Insights Events:</li>
+         <li>See next slide ☺</li>
         </ul>
        </div>
       </div>
@@ -1698,58 +698,18 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Enable CloudTrail Insights to detect unusual activity in your account:
-         </li>
-         <li>
-          inaccurate resource provisioning
-         </li>
-         <li>
-          hitting service limits
-         </li>
-         <li>
-          Bursts of AWS IAM actions
-         </li>
-         <li>
-          Gaps in periodic maintenance activity
-         </li>
-         <li>
-          CloudTrail Insights analyzes normal management events to create a baseline
-         </li>
-         <li>
-          And then continuously analyzes write events to detect unusual patterns
-         </li>
-         <li>
-          Anomalies appear in the CloudTrail console
-         </li>
-         <li>
-          Event is sent to Amazon S3
-         </li>
-         <li>
-          An EventBridge event is generated (for automation needs)
-         </li>
+         <li>Enable CloudTrail Insights to detect unusual activity in your account:</li>
+         <li>inaccurate resource provisioning</li>
+         <li>hitting service limits</li>
+         <li>Bursts of AWS IAM actions</li>
+         <li>Gaps in periodic maintenance activity</li>
+         <li>CloudTrail Insights analyzes normal management events to create a baseline</li>
+         <li>And then continuously analyzes write events to detect unusual patterns</li>
+         <li>Anomalies appear in the CloudTrail console</li>
+         <li>Event is sent to Amazon S3</li>
+         <li>An EventBridge event is generated (for automation needs)</li>
         </ul>
-        <p>
-         CloudTrail Console
-        </p>
-        <p>
-         Continous analysis generate
-        </p>
-        <p>
-         Management Events
-        </p>
-        <p>
-         Insights Events
-        </p>
-        <p>
-         S3 Bucket
-        </p>
-        <p>
-         CloudTrail Insights
-        </p>
-        <p>
-         EventBridge event
-        </p>
+        <p>On the diagram: CloudTrail Console, Continous analysis, generate, Management Events, Insights Events, S3 Bucket, CloudTrail Insights, EventBridge event</p>
        </div>
       </div>
       <div class="doc-section" id="slide-431">
@@ -1758,43 +718,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Events are stored for 90 days in CloudTrail
-         </li>
-         <li>
-          To keep events beyond this period, log them to S3 and use Athena
-         </li>
+         <li>Events are stored for 90 days in CloudTrail</li>
+         <li>To keep events beyond this period, log them to S3 and use Athena</li>
         </ul>
-        <p>
-         CloudTrail
-        </p>
-        <p>
-         Management Events
-        </p>
-        <p>
-         Athena
-        </p>
-        <p>
-         log analyze
-        </p>
-        <p>
-         Data Events
-        </p>
-        <p>
-         S3 Bucket
-        </p>
-        <p>
-         90 days
-        </p>
-        <p>
-         Insights Events
-        </p>
-        <p>
-         Long-term retention
-        </p>
-        <p>
-         retention
-        </p>
+        <p>On the diagram: CloudTrail, Management Events, Athena, log, analyze, Data Events, S3 Bucket, 90 days, Insights Events, Long-term retention, retention</p>
        </div>
       </div>
       <div class="doc-section" id="slide-432">
@@ -1803,26 +730,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          CloudTrail can track all API calls to Amazon
-         </li>
-        </ul>
-        <p>
-         Bedrock
-        </p>
-        <ul>
-         <li>
-          Audit trails of which prompt resources were used
-         </li>
-         <li>
-          When and by who
-         </li>
-         <li>
-          This is often a compliance requirement
-         </li>
-         <li>
-          Yes, this stuff gets logged
-         </li>
+         <li>CloudTrail can track all API calls to Amazon Bedrock</li>
+         <li>Audit trails of which prompt resources were used</li>
+         <li>When and by who</li>
+         <li>This is often a compliance requirement</li>
+         <li>Yes, this stuff gets logged</li>
         </ul>
        </div>
       </div>
@@ -1832,35 +744,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Debugging in Production, the good old way:
-         </li>
-         <li>
-          Test locally
-         </li>
-         <li>
-          Add log statements everywhere
-         </li>
-         <li>
-          Re-deploy in production
-         </li>
-         <li>
-          Log formats differ across applications using CloudWatch and
-         </li>
-        </ul>
-        <p>
-         analytics is hard.
-        </p>
-        <ul>
-         <li>
-          Debugging: monolith “easy”, distributed services “hard”
-         </li>
-         <li>
-          No common views of your entire architecture!
-         </li>
-         <li>
-          Enter… AWS X-Ray!
-         </li>
+         <li>Debugging in Production, the good old way:</li>
+         <li>Test locally</li>
+         <li>Add log statements everywhere</li>
+         <li>Re-deploy in production</li>
+         <li>Log formats differ across applications using CloudWatch and analytics is hard.</li>
+         <li>Debugging: monolith “easy”, distributed services “hard”</li>
+         <li>No common views of your entire architecture!</li>
+         <li>Enter… AWS X-Ray!</li>
         </ul>
        </div>
       </div>
@@ -1978,80 +869,22 @@
         AWS X-Ray
        </h2>
        <div class="slide-content">
-        <p>
-         EC2 Instance
-        </p>
-        <p>
-         How to enable it?
-        </p>
-        <p>
-         I) Your code (Java, Python, Go, Node.js, .NET) must import the Application Code
-        </p>
-        <p>
-         AWS X-Ray SDK
-        </p>
-        <p>
-         + AWS X-Ray SDK
-        </p>
         <ul>
-         <li>
-          Very little code modification needed
-         </li>
-         <li>
-          The application SDK will then capture:
-         </li>
-         <li>
-          Calls to AWS services Send traces
-         </li>
-         <li>
-          HTTP / HTTPS requests
-         </li>
-         <li>
-          Database Calls (MySQL, PostgreSQL, DynamoDB)
-         </li>
-         <li>
-          Queue calls (SQS) X-Ray Daemon
-         </li>
+         <li>How to enable it?</li>
+         <li>I) Your code (Java, Python, Go, Node.js, .NET) must import the AWS X-Ray SDK</li>
+         <li>Very little code modification needed</li>
+         <li>The application SDK will then capture:</li>
+         <li>Calls to AWS services</li>
+         <li>HTTP / HTTPS requests</li>
+         <li>Database Calls (MySQL, PostgreSQL, DynamoDB)</li>
+         <li>Queue calls (SQS)</li>
+         <li>2) Install the X-Ray daemon or enable X-Ray AWS Integration</li>
+         <li>X-Ray daemon works as a low level UDP packet interceptor (Linux / Windows / Mac…)</li>
+         <li>Send batch every 1 second</li>
+         <li>AWS Lambda / other AWS services already run the X-Ray daemon for you</li>
+         <li>Each application must have the IAM rights to write data to X-Ray</li>
         </ul>
-        <p>
-         Running on
-        </p>
-        <p>
-         2) Install the X-Ray daemon or enable X-Ray AWS Integration
-        </p>
-        <p>
-         machine
-        </p>
-        <ul>
-         <li>
-          X-Ray daemon works as a low level UDP packet interceptor
-         </li>
-        </ul>
-        <p>
-         (Linux / Windows / Mac…)
-        </p>
-        <p>
-         Send batch
-        </p>
-        <ul>
-         <li>
-          AWS Lambda / other AWS services already run the X-Ray
-         </li>
-        </ul>
-        <p>
-         every 1 second
-        </p>
-        <p>
-         daemon for you
-        </p>
-        <p>
-         to AWS X-Ray
-        </p>
-        <ul>
-         <li>
-          Each application must have the IAM rights to write data to X-Ray
-         </li>
-        </ul>
+        <p>On the diagram: EC2 Instance, Application Code, AWS X-Ray SDK, Send traces, X-Ray Daemon, Running on machine, to AWS X-Ray</p>
        </div>
       </div>
       <div class="doc-section" id="slide-439">
@@ -2060,19 +893,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          X-Ray service collects data from all the different services
-         </li>
-         <li>
-          Service map is computed from all the segments and traces
-         </li>
-         <li>
-          X-Ray is graphical, so even non technical people can help
-         </li>
+         <li>X-Ray service collects data from all the different services</li>
+         <li>Service map is computed from all the segments and traces</li>
+         <li>X-Ray is graphical, so even non technical people can help troubleshoot</li>
         </ul>
-        <p>
-         troubleshoot
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-440">
@@ -2081,32 +905,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          If X-Ray is not working on EC2
-         </li>
-         <li>
-          Ensure the EC2 IAM Role has the proper permissions
-         </li>
-         <li>
-          Ensure the EC2 instance is running the X-Ray Daemon
-         </li>
-         <li>
-          To enable on AWS Lambda:
-         </li>
-         <li>
-          Ensure it has an IAM execution role with proper policy
-         </li>
-        </ul>
-        <p>
-         (AWSX-RayWriteOnlyAccess)
-        </p>
-        <ul>
-         <li>
-          Ensure that X-Ray is imported in the code
-         </li>
-         <li>
-          Enable Lambda X-Ray Active Tracing
-         </li>
+         <li>If X-Ray is not working on EC2</li>
+         <li>Ensure the EC2 IAM Role has the proper permissions</li>
+         <li>Ensure the EC2 instance is running the X-Ray Daemon</li>
+         <li>To enable on AWS Lambda:</li>
+         <li>Ensure it has an IAM execution role with proper policy (AWSX-RayWriteOnlyAccess)</li>
+         <li>Ensure that X-Ray is imported in the code</li>
+         <li>Enable Lambda X-Ray Active Tracing</li>
         </ul>
        </div>
       </div>
@@ -2116,40 +921,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          “Makes it easy to set up a secure data lake
-         </li>
-        </ul>
-        <p>
-         in days”
-        </p>
-        <ul>
-         <li>
-          Loading data &amp; monitoring data flows
-         </li>
-         <li>
-          Setting up partitions
-         </li>
-         <li>
-          Encryption &amp; managing keys
-         </li>
-         <li>
-          Defining transformation jobs &amp; monitoring
-         </li>
-        </ul>
-        <p>
-         them
-        </p>
-        <ul>
-         <li>
-          Access control
-         </li>
-         <li>
-          Auditing
-         </li>
-         <li>
-          Built on top of Glue
-         </li>
+         <li>“Makes it easy to set up a secure data lake in days”</li>
+         <li>Loading data &amp; monitoring data flows</li>
+         <li>Setting up partitions</li>
+         <li>Encryption &amp; managing keys</li>
+         <li>Defining transformation jobs &amp; monitoring them</li>
+         <li>Access control</li>
+         <li>Auditing</li>
+         <li>Built on top of Glue</li>
         </ul>
        </div>
       </div>
@@ -2159,30 +938,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         S3 RDBMS NoSQL On-premises or AWS
-        </p>
-        <p>
-         Lake Formation
-        </p>
-        <p>
-         Crawlers, ETL, data catalog,
-        </p>
-        <p>
-         security, ACL, cleaning,
-        </p>
-        <p>
-         transformations (including Parquet S3 Data Lake
-        </p>
-        <p>
-         &amp; ORC) – basically anything Glue
-        </p>
-        <p>
-         can do
-        </p>
-        <p>
-         Athena Redshift EMR
-        </p>
-       </div>
+         S3 RDBMS NoSQL On-premises or AWS Lake Formation Crawlers, ETL, data catalog, security, ACL, cleaning, transformations (including Parquet S3 Data Lake &amp; ORC) – basically anything Glue can do Athena Redshift EMR
+        </p></div>
       </div>
       <div class="doc-section" id="slide-443">
        <h2 id="slide-443">
@@ -2190,32 +947,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          No cost for Lake Formation itself
-         </li>
-         <li>
-          But underlying services incur
-         </li>
-        </ul>
-        <p>
-         charges
-        </p>
-        <ul>
-         <li>
-          Glue
-         </li>
-         <li>
-          S3
-         </li>
-         <li>
-          EMR
-         </li>
-         <li>
-          Athena
-         </li>
-         <li>
-          Redshift
-         </li>
+         <li>No cost for Lake Formation itself</li>
+         <li>But underlying services incur charges</li>
+         <li>Glue</li>
+         <li>S3</li>
+         <li>EMR</li>
+         <li>Athena</li>
+         <li>Redshift</li>
         </ul>
        </div>
       </div>
@@ -2225,66 +963,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Create an IAM user for Create S3 bucket for the
-        </p>
-        <p>
-         connection to your data
-        </p>
-        <p>
-         Data Analyst lake
-        </p>
-        <p>
-         source(s)
-        </p>
-        <p>
-         AWS Lake
-        </p>
-        <p>
-         Formation:
-        </p>
-        <p>
-         Create database in Lake
-        </p>
-        <p>
-         Register the S3 path in Use a blueprint for a
-        </p>
-        <p>
-         Formation for data
-        </p>
-        <p>
-         Lake Formation, grant workflow (ie, Database
-        </p>
-        <p>
-         catalog, grant
-        </p>
-        <p>
-         Building a
-        </p>
-        <p>
-         permissions snapshot)
-        </p>
-        <p>
-         permissions
-        </p>
-        <p>
-         Data Lake
-        </p>
-        <p>
-         Grant SELECT
-        </p>
-        <p>
-         permissions to whoever
-        </p>
-        <p>
-         Run the workflow
-        </p>
-        <p>
-         needs to read it (Athena,
-        </p>
-        <p>
-         Redshift Spectrum, etc)
-        </p>
-       </div>
+         Create an IAM user for Create S3 bucket for the connection to your data Data Analyst lake source(s) AWS Lake Formation: Create database in Lake Register the S3 path in Use a blueprint for a Formation for data Lake Formation, grant workflow (ie, Database catalog, grant Building a permissions snapshot) permissions Data Lake Grant SELECT permissions to whoever Run the workflow needs to read it (Athena, Redshift Spectrum, etc)
+        </p></div>
       </div>
       <div class="doc-section" id="slide-445">
        <h2 id="slide-445">
@@ -2300,45 +980,22 @@
          </li>
         </ul>
         <p>
-         AWS Lake • Can use AWS Resource Access Manager
-        </p>
-        <p>
-         for accounts external to your organization
-        </p>
-        <ul>
+         AWS Lake • Can use AWS Resource Access Manager for accounts external to your organization
+        </p><ul>
          <li>
           IAM permissions for cross-account access
          </li>
         </ul>
         <p>
-         Formation:
-        </p>
-        <ul>
-         <li>
-          Lake Formation does not support manifests in
-         </li>
-        </ul>
-        <p>
-         Athena or Redshift queries
-        </p>
-        <p>
-         The Finer
-        </p>
-        <ul>
+         Formation: Athena or Redshift queries The Finer
+        </p><ul>
          <li>
           IAM permissions on the KMS encryption key
          </li>
         </ul>
         <p>
-         are needed for encrypted data catalogs in
-        </p>
-        <p>
-         Points
-        </p>
-        <p>
-         Lake Formation
-        </p>
-        <ul>
+         are needed for encrypted data catalogs in Points Lake Formation
+        </p><ul>
          <li>
           IAM permissions needed to create blueprints
          </li>
@@ -2359,45 +1016,15 @@
          </li>
         </ul>
         <p>
-         AWS Lake
-        </p>
-        <ul>
-         <li>
-          New type of S3 table
-         </li>
-         <li>
-          Can’t change choice of governed afterwards
-         </li>
-        </ul>
-        <p>
-         Formation: • Works with streaming data too (Kinesis)
-        </p>
-        <ul>
-         <li>
-          Can query with Athena
-         </li>
-         <li>
-          Storage Optimization with Automatic
-         </li>
-        </ul>
-        <p>
-         Governed
-        </p>
-        <p>
-         Compaction
-        </p>
-        <ul>
+         AWS Lake Formation: • Works with streaming data too (Kinesis) Governed Compaction
+        </p><ul>
          <li>
           Granular Access Control with Row and Cell-
          </li>
         </ul>
         <p>
-         Tables and
-        </p>
-        <p>
-         Level Security
-        </p>
-        <ul>
+         Tables and Level Security
+        </p><ul>
          <li>
           Both for governed and S3 tables
          </li>
@@ -2420,33 +1047,12 @@
         Data Permissions
        </h2>
        <div class="slide-content">
-        <p>
-         in Lake Formation
-        </p>
         <ul>
-         <li>
-          Can tie to IAM users/roles,
-         </li>
+         <li>in Lake Formation</li>
+         <li>Can tie to IAM users/roles, SAML, or external AWS accounts</li>
+         <li>Can use policy tags on databases, tables, or columns</li>
+         <li>Can select specific permissions for tables or columns</li>
         </ul>
-        <p>
-         SAML, or external AWS accounts
-        </p>
-        <ul>
-         <li>
-          Can use policy tags on
-         </li>
-        </ul>
-        <p>
-         databases, tables, or columns
-        </p>
-        <ul>
-         <li>
-          Can select specific permissions
-         </li>
-        </ul>
-        <p>
-         for tables or columns
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-448">
@@ -2463,53 +1069,14 @@
          </li>
         </ul>
         <p>
-         permission on tables
-        </p>
-        <ul>
-         <li>
-          “All columns” + row filter = row-
-         </li>
-        </ul>
-        <p>
-         level security
-        </p>
-        <ul>
-         <li>
-          “All rows” + specific columns =
-         </li>
-        </ul>
-        <p>
-         column-level security
-        </p>
-        <ul>
-         <li>
-          Specific columns + specific rows =
-         </li>
-        </ul>
-        <p>
-         cell-level security
-        </p>
-        <ul>
-         <li>
-          Create filters via the console (seen
-         </li>
-        </ul>
-        <p>
-         here) or via
-        </p>
-        <p>
-         CreateDataCellsFilter API.
-        </p>
-       </div>
+         permission on tables level security column-level security cell-level security here) or via CreateDataCellsFilter API.
+        </p></div>
       </div>
       <div class="doc-section" id="slide-449">
        <h2 id="slide-449">
-        Security, Identity, and
+        Security, Identity, and Compliance
        </h2>
        <div class="slide-content">
-        <p>
-         Compliance
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-450">
@@ -2517,114 +1084,31 @@
         Principle of Least Privilege
        </h2>
        <div class="slide-content">
-        <p>
-         {
-        </p>
         <ul>
-         <li>
-          Grant only the permissions
-         </li>
+         <li>Give only the permissions required to perform a task.</li>
+         <li>Start broad while you are developing, then lock the policy down once you know the exact services and operations the workload needs.</li>
+         <li>IAM Access Analyzer can generate least-privilege policies from access activity.</li>
         </ul>
-        <p>
-         "Version": "2012-10-17",
-        </p>
-        <p>
-         "Statement": [
-        </p>
-        <p>
-         required to perform a task
-        </p>
-        <p>
-         {
-        </p>
-        <p>
-         "Sid": "AllowListBucket",
-        </p>
-        <ul>
-         <li>
-          Start with broad permissions while "Effect": "Allow",
-         </li>
-        </ul>
-        <p>
-         "Action": "s3:ListBucket",
-        </p>
-        <p>
-         developing
-        </p>
-        <p>
-         "Resource": "arn:aws:s3:::my-specific-bucket",
-        </p>
-        <p>
-         "Condition": {
-        </p>
-        <ul>
-         <li>
-          But lock it down once you have a "StringLike": {
-         </li>
-        </ul>
-        <p>
-         "s3:prefix": "data/reports/*"
-        </p>
-        <p>
-         better idea of the exact services
-        </p>
-        <p>
-         }
-        </p>
-        <p>
-         }
-        </p>
-        <p>
-         and operations a workload
-        </p>
-        <p>
-         },
-        </p>
-        <p>
-         {
-        </p>
-        <p>
-         requires
-        </p>
-        <p>
-         "Sid": "AllowReadCSVFiles",
-        </p>
-        <p>
-         "Effect": "Allow",
-        </p>
-        <ul>
-         <li>
-          Can use IAM Access Analyzer to
-         </li>
-        </ul>
-        <p>
-         "Action": [
-        </p>
-        <p>
-         "s3:GetObject",
-        </p>
-        <p>
-         generate least-privilege policies
-        </p>
-        <p>
-         "s3:GetObjectVersion"
-        </p>
-        <p>
-         based on access activity ],
-        </p>
-        <p>
-         "Resource": "arn:aws:s3:::my-specific-bucket/data/reports/*.csv"
-        </p>
-        <p>
-         }
-        </p>
-        <p>
-         ]
-        </p>
-        <p>
-         }
-        </p>
-       </div>
+        <pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowListBucket",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::my-specific-bucket",
+      "Condition": {
+        "StringLike": { "s3:prefix": "data/reports/*" }
+      }
+    },
+    {
+      "Sid": "AllowReadCSVFiles",
+      "Effect": "Allow",
+      "Action": [ "s3:GetObject", "s3:GetObjectVersion" ],
+      "Resource": "arn:aws:s3:::my-specific-bucket/data/reports/*.csv"
+    }
+  ]
+}</code></pre></div>
       </div>
      </div>
      <div class="section-nav">
@@ -2650,7 +1134,7 @@
       </li>
       <li>
        <a href="#slide-399">
-        Foundation model
+        Foundation model evaluation criteria
        </a>
       </li>
       <li>
@@ -2690,7 +1174,7 @@
       </li>
       <li>
        <a href="#slide-407">
-        Testing and evaluation: choosing a
+        Testing and evaluation: choosing a strategy
        </a>
       </li>
       <li>
@@ -2900,7 +1384,7 @@
       </li>
       <li>
        <a href="#slide-449">
-        Security, Identity, and
+        Security, Identity, and Compliance
        </a>
       </li>
       <li>
@@ -2913,6 +1397,19 @@
    </div>
   </div>
   <script>
+   
+   function toggleTheme() {
+     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+     document.documentElement.setAttribute("data-theme", next);
+     localStorage.setItem("aip-theme", next);
+     document.querySelectorAll(".theme-toggle").forEach(function (button) {
+       button.textContent = next === "dark" ? "Light" : "Dark";
+     });
+   }
+   document.querySelectorAll(".theme-toggle").forEach(function (button) {
+     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+   });
+
    function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }

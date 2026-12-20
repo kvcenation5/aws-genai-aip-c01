@@ -7,6 +7,13 @@
    Managing Models with SageMaker AI – AWS GenAI Developer Pro (AIP-C01)
   </title>
   <link href="style.css" rel="stylesheet"/>
+ <script>
+(function () {
+  var saved = localStorage.getItem("aip-theme");
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
  </head>
  <body>
   <div class="mobile-header">
@@ -16,6 +23,8 @@
    <span class="logo">
     ☁️ AIP-C01
    </span>
+   <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
+     
   </div>
   <div class="app-container">
    <nav class="sidebar" id="sidebar">
@@ -23,94 +32,32 @@
      <span class="logo">
       ☁️ AIP-C01
      </span>
+     <button class="theme-toggle" type="button" onclick="toggleTheme()">Dark</button>
      <button class="close-btn" onclick="toggleSidebar()">
       ✕
      </button>
     </div>
     <ul class="nav-list">
-     <li>
-      <a href="index.html">
-       🏠 Home
-      </a>
-     </li>
-     <li class="divider">
-      Course Sections
-     </li>
-     <li class="">
-      <a href="generative-ai-fundamentals-and-bedrock.html">
-       Generative AI Fundamentals and Bedrock
-      </a>
-     </li>
-     <li class="">
-      <a href="managing-data-for-generative-ai.html">
-       Managing Data for Generative AI
-      </a>
-     </li>
-     <li class="">
-      <a href="agentic-ai.html">
-       Agentic AI
-      </a>
-     </li>
-     <li class="">
-      <a href="operations-efficiency-and-optimization.html">
-       Operations Efficiency and Optimization
-      </a>
-     </li>
-     <li class="active">
-      <a href="managing-models-with-sagemaker-ai.html">
-       Managing Models with SageMaker AI
-      </a>
-     </li>
-     <li class="">
-      <a href="more-tools-for-building-ai-applications.html">
-       More Tools for Building AI Applications
-      </a>
-     </li>
-     <li class="">
-      <a href="governance-and-qa.html">
-       Governance and QA
-      </a>
-     </li>
-     <li class="">
-      <a href="security-identity-and-compliance.html">
-       Security, Identity, and Compliance
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-analytics.html">
-       Other Services - Analytics
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-compute-containers.html">
-       Other Services - Compute &amp; Containers
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-database.html">
-       Other Services - Database
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-developer-tools.html">
-       Other Services - Developer Tools
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-machine-learning.html">
-       Other Services - Machine Learning
-      </a>
-     </li>
-     <li class="">
-      <a href="other-services-storage-networking.html">
-       Other Services - Storage &amp; Networking
-      </a>
-     </li>
-     <li class="">
-      <a href="exam-preparation.html">
-       Exam Preparation
-      </a>
-     </li>
+     <li><a href="index.html">Home</a></li>
+     <li class="divider">Foundations</li>
+     <li><a href="generative-ai-fundamentals-and-bedrock.html">Fundamentals and Bedrock</a></li>
+     <li><a href="managing-data-for-generative-ai.html">Managing data</a></li>
+     <li><a href="agentic-ai.html">Agentic AI</a></li>
+     <li><a href="more-tools-for-building-ai-applications.html">More building tools</a></li>
+     <li class="divider">Run it</li>
+     <li class="active"><a href="managing-models-with-sagemaker-ai.html">SageMaker AI</a></li>
+     <li><a href="operations-efficiency-and-optimization.html">Operations and cost</a></li>
+     <li><a href="governance-and-qa.html">Governance and QA</a></li>
+     <li><a href="security-identity-and-compliance.html">Security and compliance</a></li>
+     <li class="divider">Other AWS services</li>
+     <li><a href="other-services-analytics.html">Analytics</a></li>
+     <li><a href="other-services-compute-containers.html">Compute and containers</a></li>
+     <li><a href="other-services-database.html">Database</a></li>
+     <li><a href="other-services-developer-tools.html">Developer tools</a></li>
+     <li><a href="other-services-machine-learning.html">Machine learning</a></li>
+     <li><a href="other-services-storage-networking.html">Storage and networking</a></li>
+     <li class="divider">Exam</li>
+     <li><a href="exam-preparation.html">Exam preparation</a></li>
     </ul>
    </nav>
    <div class="main-wrapper">
@@ -130,49 +77,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          How to retry failed API calls in a
-         </li>
+         <li>How to retry failed API calls in a controlled manner</li>
+         <li>Don’t flood the poor broken service</li>
+         <li>Custom retry policies in AWS SDK clients</li>
+         <li>Start at 100ms</li>
+         <li>Backoff factor 2</li>
+         <li>Max retry count of 3-5 attempts</li>
+         <li>Jitter +- 100ms to prevent synchronized retries across clients</li>
+         <li>Oddly specific guidance in SkillBuilder…</li>
         </ul>
-        <p>
-         controlled manner
-        </p>
-        <ul>
-         <li>
-          Don’t flood the poor broken service
-         </li>
-         <li>
-          Custom retry policies in AWS SDK
-         </li>
-        </ul>
-        <p>
-         clients
-        </p>
-        <ul>
-         <li>
-          Start at 100ms
-         </li>
-         <li>
-          Backoff factor 2
-         </li>
-         <li>
-          Max retry count of 3-5 attempts
-         </li>
-         <li>
-          Jitter +- 100ms to prevent
-         </li>
-        </ul>
-        <p>
-         synchronized retries across clients
-        </p>
-        <ul>
-         <li>
-          Oddly specific guidance in
-         </li>
-        </ul>
-        <p>
-         SkillBuilder…
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-282">
@@ -181,44 +94,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          For HTTP clients
-         </li>
-         <li>
-          Instead of establishing a new
-         </li>
+         <li>For HTTP clients</li>
+         <li>Instead of establishing a new connection for every request, maintain a pool of open connections that are used all the time.</li>
+         <li>10-20 connections per instance</li>
+         <li>Connection TTL 60-300 seconds</li>
+         <li>Balances resource utilization with connection re-use efficiency</li>
+         <li>More oddly specific guidance in SkillBuilder…</li>
         </ul>
-        <p>
-         connection for every request, maintain
-        </p>
-        <p>
-         a pool of open connections that are
-        </p>
-        <p>
-         used all the time.
-        </p>
-        <ul>
-         <li>
-          10-20 connections per instance
-         </li>
-         <li>
-          Connection TTL 60-300 seconds
-         </li>
-         <li>
-          Balances resource utilization with
-         </li>
-        </ul>
-        <p>
-         connection re-use efficiency
-        </p>
-        <ul>
-         <li>
-          More oddly specific guidance in
-         </li>
-        </ul>
-        <p>
-         SkillBuilder…
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-283">
@@ -227,66 +109,12 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          This comes up a lot… many features require
-         </li>
-        </ul>
-        <p>
-         it, many recommend it strongly
-        </p>
-        <ul>
-         <li>
-          Distributes workloads across AWS regions
-         </li>
-        </ul>
-        <p>
-         during service interruptions
-        </p>
-        <ul>
-         <li>
-          …or restrictions from quotas or peak usage in
-         </li>
-        </ul>
-        <p>
-         specific regions
-        </p>
-        <ul>
-         <li>
-          Things like Amazon Organizations SCP’s
-         </li>
-        </ul>
-        <p>
-         (service control policies) can block regions on
-        </p>
-        <p>
-         you and prevent it from working :/
-        </p>
-        <ul>
-         <li>
-          Make sure SCP allows all regions you are
-         </li>
-        </ul>
-        <p>
-         enabling, or leave the region unspecified
-        </p>
-        <ul>
-         <li>
-          Inference profiles
-         </li>
-         <li>
-          Specific geography: selects optimal region within
-         </li>
-        </ul>
-        <p>
-         your geography
-        </p>
-        <ul>
-         <li>
-          Global: selects optimal commercial AWS region
-         </li>
-         <li>
-          Doesn’t work with provisioned throughput
-         </li>
+         <li>This comes up a lot… many features require it, many recommend it strongly during service interruptions specific regions (service control policies) can block regions on you and prevent it from working :/</li>
+         <li>Make sure SCP allows all regions you are enabling, or leave the region unspecified</li>
+         <li>Inference profiles</li>
+         <li>Specific geography: selects optimal region within your geography</li>
+         <li>Global: selects optimal commercial AWS region</li>
+         <li>Doesn’t work with provisioned throughput</li>
         </ul>
        </div>
       </div>
@@ -296,94 +124,33 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Geographic cross-region inference
-         </li>
-         <li>
-          Useful if you have data residency
-         </li>
+         <li>Geographic cross-region inference</li>
+         <li>Useful if you have data residency requirements</li>
+         <li>Standard pricing</li>
+         <li>Global cross-region inference</li>
+         <li>Maximized throughput</li>
+         <li>10% cost savings</li>
+         <li>Pricing based on where you called it from</li>
+         <li>You don’t have to enable these regions in your account</li>
+         <li>Data is encrypted in transit, and logged in CloudTrail</li>
         </ul>
-        <p>
-         requirements
-        </p>
-        <ul>
-         <li>
-          Standard pricing
-         </li>
-         <li>
-          Global cross-region inference
-         </li>
-         <li>
-          Maximized throughput
-         </li>
-         <li>
-          10% cost savings
-         </li>
-         <li>
-          Pricing based on where you called it
-         </li>
-        </ul>
-        <p>
-         from
-        </p>
-        <ul>
-         <li>
-          You don’t have to enable these
-         </li>
-        </ul>
-        <p>
-         regions in your account
-        </p>
-        <ul>
-         <li>
-          Data is encrypted in transit, and
-         </li>
-        </ul>
-        <p>
-         logged in CloudTrail
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-285">
        <h2 id="slide-285">
-        Managing Models with
+        Managing Models with SageMaker AI
        </h2>
        <div class="slide-content">
-        <p>
-         SageMaker AI
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-286">
        <h2 id="slide-286">
-        SageMaker is built to handle the
+        SageMaker is built to handle the entire machine learning workflow.
        </h2>
        <div class="slide-content">
         <p>
-         entire machine learning workflow.
-        </p>
-        <p>
-         Deploy model,
-        </p>
-        <p>
-         Fetch, clean, and
-        </p>
-        <p>
-         evaluate results
-        </p>
-        <p>
-         prepare data
-        </p>
-        <p>
-         in production
-        </p>
-        <p>
-         Train and
-        </p>
-        <p>
-         evaluate a model
-        </p>
-       </div>
+         Deploy model, Fetch, clean, and evaluate results prepare data in production Train and evaluate a model
+        </p></div>
       </div>
       <div class="doc-section" id="slide-287">
        <h2 id="slide-287">
@@ -391,81 +158,23 @@
        </h2>
        <div class="slide-content">
         <p>
-         Client app
-        </p>
-        <p>
-         SageMaker ECR
-        </p>
-        <p>
-         Endpoint
-        </p>
-        <p>
-         Inference
-        </p>
-        <p>
-         S3 model
-        </p>
-        <p>
-         Model deployment / hosting code image
-        </p>
-        <p>
-         artifacts
-        </p>
-        <p>
-         Training
-        </p>
-        <p>
-         S3 training
-        </p>
-        <p>
-         Model training code image
-        </p>
-        <p>
-         data
-        </p>
-       </div>
+         Client app SageMaker ECR Endpoint Inference S3 model Model deployment / hosting code image artifacts Training S3 training Model training code image data
+        </p></div>
       </div>
       <div class="doc-section" id="slide-288">
        <h2 id="slide-288">
         SageMaker Notebooks can direct
        </h2>
        <div class="slide-content">
-        <p>
-         the process
-        </p>
         <ul>
-         <li>
-          Notebook Instances on EC2
-         </li>
+         <li>the process</li>
+         <li>Notebook Instances on EC2 are spun up from the console</li>
+         <li>S3 data access</li>
+         <li>Scikit_learn, Spark, Tensorflow</li>
+         <li>Wide variety of built-in models</li>
+         <li>Ability to spin up training instances</li>
+         <li>Abilty to deploy trained models for making predictions at scale</li>
         </ul>
-        <p>
-         are spun up from the console
-        </p>
-        <ul>
-         <li>
-          S3 data access
-         </li>
-         <li>
-          Scikit_learn, Spark, Tensorflow
-         </li>
-         <li>
-          Wide variety of built-in models
-         </li>
-         <li>
-          Ability to spin up training
-         </li>
-        </ul>
-        <p>
-         instances
-        </p>
-        <ul>
-         <li>
-          Abilty to deploy trained models
-         </li>
-        </ul>
-        <p>
-         for making predictions at scale
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-289">
@@ -481,43 +190,12 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Data usually comes from S3
-         </li>
-         <li>
-          Ideal format varies with algorithm –
-         </li>
+         <li>Data usually comes from S3</li>
+         <li>Ideal format varies with algorithm – often it is RecordIO / Protobuf</li>
+         <li>Apache Spark integrates with SageMaker</li>
+         <li>Scikit_learn, numpy, pandas all at your disposal within a notebook</li>
         </ul>
-        <p>
-         often it is RecordIO / Protobuf
-        </p>
-        <ul>
-         <li>
-          Can also ingest from Athena, EMR,
-         </li>
-        </ul>
-        <p>
-         Redshift, and Amazon Keyspaces
-        </p>
-        <p>
-         DB
-        </p>
-        <ul>
-         <li>
-          Apache Spark integrates with
-         </li>
-        </ul>
-        <p>
-         SageMaker
-        </p>
-        <ul>
-         <li>
-          Scikit_learn, numpy, pandas all at
-         </li>
-        </ul>
-        <p>
-         your disposal within a notebook
-        </p>
+        <p>On the diagram: Redshift, and Amazon Keyspaces DB</p>
        </div>
       </div>
       <div class="doc-section" id="slide-291">
@@ -526,35 +204,12 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Processing jobs
-         </li>
-         <li>
-          Copy data from S3
-         </li>
-         <li>
-          Spin up a processing
-         </li>
+         <li>Processing jobs</li>
+         <li>Copy data from S3</li>
+         <li>Spin up a processing container</li>
+         <li>SageMaker built-in or user provided</li>
+         <li>Output processed data to S3</li>
         </ul>
-        <p>
-         container
-        </p>
-        <ul>
-         <li>
-          SageMaker built-in or user
-         </li>
-        </ul>
-        <p>
-         provided
-        </p>
-        <ul>
-         <li>
-          Output processed data to
-         </li>
-        </ul>
-        <p>
-         S3
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-292">
@@ -563,60 +218,17 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Save your trained model to S3
-         </li>
-         <li>
-          Can deploy two ways:
-         </li>
-         <li>
-          Persistent endpoint for making individual
-         </li>
+         <li>Save your trained model to S3</li>
+         <li>Can deploy two ways:</li>
+         <li>Persistent endpoint for making individual predictions on demand</li>
+         <li>SageMaker Batch Transform to get predictions for an entire dataset</li>
+         <li>Lots of cool options</li>
+         <li>Inference Pipelines for more complex processing</li>
+         <li>SageMaker Neo for deploying to edge devices</li>
+         <li>Elastic Inference for accelerating deep learning models</li>
+         <li>Automatic scaling (increase # of endpoints as needed)</li>
+         <li>Shadow Testing evaluates new models against currently deployed model to catch errors</li>
         </ul>
-        <p>
-         predictions on demand
-        </p>
-        <ul>
-         <li>
-          SageMaker Batch Transform to get predictions for
-         </li>
-        </ul>
-        <p>
-         an entire dataset
-        </p>
-        <ul>
-         <li>
-          Lots of cool options
-         </li>
-         <li>
-          Inference Pipelines for more complex processing
-         </li>
-         <li>
-          SageMaker Neo for deploying to edge devices
-         </li>
-         <li>
-          Elastic Inference for accelerating deep learning
-         </li>
-        </ul>
-        <p>
-         models
-        </p>
-        <ul>
-         <li>
-          Automatic scaling (increase # of endpoints as
-         </li>
-        </ul>
-        <p>
-         needed)
-        </p>
-        <ul>
-         <li>
-          Shadow Testing evaluates new models against
-         </li>
-        </ul>
-        <p>
-         currently deployed model to catch errors
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-293">
@@ -625,63 +237,18 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Deployment Guardrails
-         </li>
-         <li>
-          For asynchronous or real-time inference
-         </li>
+         <li>Deployment Guardrails</li>
+         <li>For asynchronous or real-time inference endpoints</li>
+         <li>Controls shifting traffic to new models</li>
+         <li>“Blue/Green Deployments”</li>
+         <li>All at once: shift everything, monitor, terminate blue fleet</li>
+         <li>Canary: shift a small portion of traffic and monitor</li>
+         <li>Linear: Shift traffic in linearly spaced steps</li>
+         <li>Auto-rollbacks</li>
+         <li>Shadow Tests</li>
+         <li>Compare performance of shadow variant to production</li>
+         <li>You monitor in SageMaker console and decide when to promote it</li>
         </ul>
-        <p>
-         endpoints
-        </p>
-        <ul>
-         <li>
-          Controls shifting traffic to new models
-         </li>
-         <li>
-          “Blue/Green Deployments”
-         </li>
-         <li>
-          All at once: shift everything, monitor, terminate
-         </li>
-        </ul>
-        <p>
-         blue fleet
-        </p>
-        <ul>
-         <li>
-          Canary: shift a small portion of traffic and
-         </li>
-        </ul>
-        <p>
-         monitor
-        </p>
-        <ul>
-         <li>
-          Linear: Shift traffic in linearly spaced steps
-         </li>
-         <li>
-          Auto-rollbacks
-         </li>
-         <li>
-          Shadow Tests
-         </li>
-         <li>
-          Compare performance of shadow variant to
-         </li>
-        </ul>
-        <p>
-         production
-        </p>
-        <ul>
-         <li>
-          You monitor in SageMaker console and
-         </li>
-        </ul>
-        <p>
-         decide when to promote it
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-294">
@@ -690,30 +257,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         SageMaker Studio
-        </p>
-        <p>
-         SageMaker Autopilot SageMaker Model Monitor
-        </p>
-        <p>
-         SageMaker SageMaker
-        </p>
-        <p>
-         Notebooks Experiments
-        </p>
-        <p>
-         SageMaker
-        </p>
-        <p>
-         Debugger
-        </p>
-        <p>
-         Automatic Model
-        </p>
-        <p>
-         Tuning
-        </p>
-       </div>
+         SageMaker Studio SageMaker Autopilot SageMaker Model Monitor SageMaker SageMaker Notebooks Experiments SageMaker Debugger Automatic Model Tuning
+        </p></div>
       </div>
       <div class="doc-section" id="slide-295">
        <h2 id="slide-295">
@@ -772,54 +317,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          SageMaker AI offers single and multi-model
-         </li>
+         <li>SageMaker AI offers single and multi-model endpoints</li>
+         <li>You use Bedrock Custom Model Import for this</li>
+         <li>Now your inference is serverless ☺ SageMaker multi-model endpoint</li>
+         <li>SageMaker AI Inference Components</li>
+         <li>Each model gets its own scaling policy</li>
         </ul>
-        <p>
-         endpoints
-        </p>
-        <ul>
-         <li>
-          More generally, multi-container endpoints
-         </li>
-        </ul>
-        <p>
-         Model A Model B
-        </p>
-        <ul>
-         <li>
-          Each endpoint supports deployment guardrails,
-         </li>
-        </ul>
-        <p>
-         VPC, network isolation
-        </p>
-        <ul>
-         <li>
-          You can train/tune a model in SageMaker AI,
-         </li>
-        </ul>
-        <p>
-         Model C
-        </p>
-        <p>
-         and deploy through Bedrock
-        </p>
-        <ul>
-         <li>
-          You use Bedrock Custom Model Import for this
-         </li>
-         <li>
-          Now your inference is serverless ☺ SageMaker multi-model endpoint
-         </li>
-         <li>
-          SageMaker AI Inference Components
-         </li>
-         <li>
-          Each model gets its own scaling policy
-         </li>
-        </ul>
+        <p>On the diagram: Model A, Model B, VPC, network isolation, Model C, and deploy through Bedrock</p>
        </div>
       </div>
       <div class="doc-section" id="slide-297">
@@ -867,54 +371,17 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Use asynchronous inference if latency isn’t
-         </li>
-        </ul>
-        <p>
-         important
-        </p>
-        <ul>
-         <li>
-          SageMaker AI async endpoints
-         </li>
-         <li>
-          Your own queue with SNS / SQS
-         </li>
-         <li>
-          Model compression
-         </li>
-         <li>
-          Quantization (of model weights)
-         </li>
-         <li>
-          Pruning
-         </li>
-         <li>
-          Knowledge distillation
-         </li>
-         <li>
-          A smaller model is trained from a
-         </li>
-        </ul>
-        <p>
-         larger model
-        </p>
-        <ul>
-         <li>
-          Avoid premature optimization
-         </li>
-         <li>
-          Measure your performance, costs,
-         </li>
-        </ul>
-        <p>
-         resource utilization
-        </p>
-        <ul>
-         <li>
-          Don’t solve problems that don’t exist!
-         </li>
+         <li>Use asynchronous inference if latency isn’t important</li>
+         <li>SageMaker AI async endpoints</li>
+         <li>Your own queue with SNS / SQS</li>
+         <li>Model compression</li>
+         <li>Quantization (of model weights)</li>
+         <li>Pruning</li>
+         <li>Knowledge distillation</li>
+         <li>A smaller model is trained from a larger model</li>
+         <li>Avoid premature optimization</li>
+         <li>Measure your performance, costs, resource utilization</li>
+         <li>Don’t solve problems that don’t exist!</li>
         </ul>
        </div>
       </div>
@@ -931,44 +398,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Sometimes you don’t have training
-         </li>
+         <li>Sometimes you don’t have training data at all, and it needs to be generated by humans first.</li>
+         <li>Example: training an image classification model. Somebody needs to tag a bunch of images with what they are images of before training a neural network</li>
+         <li>Ground Truth manages humans who will label your data for training purposes</li>
         </ul>
-        <p>
-         data at all, and it needs to be
-        </p>
-        <p>
-         generated by humans first.
-        </p>
-        <ul>
-         <li>
-          Example: training an image
-         </li>
-        </ul>
-        <p>
-         classification model. Somebody needs
-        </p>
-        <p>
-         to tag a bunch of images with what
-        </p>
-        <p>
-         they are images of before training a
-        </p>
-        <p>
-         neural network
-        </p>
-        <ul>
-         <li>
-          Ground Truth manages humans who
-         </li>
-        </ul>
-        <p>
-         will label your data for training
-        </p>
-        <p>
-         purposes
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-301">
@@ -982,31 +415,8 @@
          </li>
         </ul>
         <p>
-         people
-        </p>
-        <ul>
-         <li>
-          As this model learns, only images the model isn’t sure about are
-         </li>
-        </ul>
-        <p>
-         sent to human labelers
-        </p>
-        <ul>
-         <li>
-          This can reduce the cost of labeling jobs by 70%
-         </li>
-        </ul>
-        <p>
-         Ambiguous
-        </p>
-        <p>
-         Raw Learning data Human
-        </p>
-        <p>
-         data model labelers
-        </p>
-       </div>
+         people sent to human labelers Ambiguous Raw Learning data Human data model labelers
+        </p></div>
       </div>
       <div class="doc-section" id="slide-302">
        <h2 id="slide-302">
@@ -1014,19 +424,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Mechanical Turk
-         </li>
-         <li>
-          Your own internal team
-         </li>
-         <li>
-          Professional labeling
-         </li>
+         <li>Mechanical Turk</li>
+         <li>Your own internal team</li>
+         <li>Professional labeling companies</li>
         </ul>
-        <p>
-         companies
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-303">
@@ -1035,46 +436,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Turnkey solution
-         </li>
-         <li>
-          “Our team of AWS Experts”
-         </li>
+         <li>Turnkey solution</li>
+         <li>“Our team of AWS Experts” manages the workflow and team of labelers</li>
+         <li>You fill out an intake form</li>
+         <li>They contact you and discuss pricing</li>
+         <li>You track progress via the Ground Truth Plus Project Portal</li>
+         <li>Get labeled data from S3 when done</li>
         </ul>
-        <p>
-         manages the workflow and team
-        </p>
-        <p>
-         of labelers
-        </p>
-        <ul>
-         <li>
-          You fill out an intake form
-         </li>
-         <li>
-          They contact you and discuss
-         </li>
-        </ul>
-        <p>
-         pricing
-        </p>
-        <ul>
-         <li>
-          You track progress via the
-         </li>
-        </ul>
-        <p>
-         Ground Truth Plus Project Portal
-        </p>
-        <ul>
-         <li>
-          Get labeled data from S3 when
-         </li>
-        </ul>
-        <p>
-         done
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-304">
@@ -1083,31 +451,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Rekognition
-         </li>
-         <li>
-          AWS service for image recognition
-         </li>
-         <li>
-          Automatically classify images
-         </li>
-         <li>
-          Comprehend
-         </li>
-         <li>
-          AWS service for text analysis and topic modeling
-         </li>
-         <li>
-          Automatically classify text by topics, sentiment
-         </li>
-         <li>
-          Any pre-trained model or unsupervised technique that may be
-         </li>
+         <li>Rekognition</li>
+         <li>AWS service for image recognition</li>
+         <li>Automatically classify images</li>
+         <li>Comprehend</li>
+         <li>AWS service for text analysis and topic modeling</li>
+         <li>Automatically classify text by topics, sentiment</li>
+         <li>Any pre-trained model or unsupervised technique that may be helpful</li>
         </ul>
-        <p>
-         helpful
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-305">
@@ -1116,43 +467,12 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Get alerts on quality
-         </li>
-        </ul>
-        <p>
-         deviations on your deployed
-        </p>
-        <p>
-         models (via CloudWatch)
-        </p>
-        <ul>
-         <li>
-          Visualize data drift
-         </li>
-         <li>
-          Example: loan model starts
-         </li>
-        </ul>
-        <p>
-         giving people more credit due
-        </p>
-        <p>
-         to drifting or missing input
-        </p>
-        <p>
-         features
-        </p>
-        <ul>
-         <li>
-          Detect anomalies &amp; outliers
-         </li>
-         <li>
-          Detect new features
-         </li>
-         <li>
-          No code needed
-         </li>
+         <li>Get alerts on quality deviations on your deployed models (via CloudWatch)</li>
+         <li>Visualize data drift</li>
+         <li>Example: loan model starts giving people more credit due to drifting or missing input features</li>
+         <li>Detect anomalies &amp; outliers</li>
+         <li>Detect new features</li>
+         <li>No code needed</li>
         </ul>
        </div>
       </div>
@@ -1162,46 +482,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Integrates with SageMaker Clarify
-         </li>
-         <li>
-          SageMaker Clarify detects potential bias
-         </li>
-         <li>
-          i.e., imbalances across different groups /
-         </li>
+         <li>Integrates with SageMaker Clarify</li>
+         <li>SageMaker Clarify detects potential bias</li>
+         <li>i.e., imbalances across different groups / ages / income brackets</li>
+         <li>bias and be alerted to new potential bias via CloudWatch</li>
+         <li>SageMaker Clarify also helps explain model behavior</li>
+         <li>Understand which features contribute the most to your predictions</li>
         </ul>
-        <p>
-         ages / income brackets
-        </p>
-        <ul>
-         <li>
-          With ModelMonitor, you can monitor for
-         </li>
-        </ul>
-        <p>
-         bias and be alerted to new potential bias
-        </p>
-        <p>
-         via CloudWatch
-        </p>
-        <ul>
-         <li>
-          SageMaker Clarify also helps explain
-         </li>
-        </ul>
-        <p>
-         model behavior
-        </p>
-        <ul>
-         <li>
-          Understand which features contribute the
-         </li>
-        </ul>
-        <p>
-         most to your predictions
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-307">
@@ -1210,53 +497,20 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Class Imbalance (CI)
-         </li>
-         <li>
-          One facet (demographic group) has fewer training values than another
-         </li>
-         <li>
-          Difference in Proportions of Labels (DPL)
-         </li>
-         <li>
-          Imbalance of positive outcomes between facet values
-         </li>
-         <li>
-          Kullback-Leibler Divergence (KL), Jensen-Shannon
-         </li>
-        </ul>
-        <p>
-         Divergence(JS)
-        </p>
-        <ul>
-         <li>
-          How much outcome distributions of facets diverge
-         </li>
-         <li>
-          Lp-norm (LP)
-         </li>
-         <li>
-          P-norm difference between distributions of outcomes from facets
-         </li>
-         <li>
-          Total Variation Distance (TVD)
-         </li>
-         <li>
-          L1-norm difference between distributions of outcomes from facets
-         </li>
-         <li>
-          Kolmogorov-Smirnov (KS)
-         </li>
-         <li>
-          Maximum divergence between outcomes in distributions from facets
-         </li>
-         <li>
-          Conditional Demographic Disparity (CDD)
-         </li>
-         <li>
-          Disparity of outcomes between facets as a whole, and by subgroups
-         </li>
+         <li>Class Imbalance (CI)</li>
+         <li>One facet (demographic group) has fewer training values than another</li>
+         <li>Difference in Proportions of Labels (DPL)</li>
+         <li>Imbalance of positive outcomes between facet values</li>
+         <li>Kullback-Leibler Divergence (KL), Jensen-Shannon Divergence(JS)</li>
+         <li>How much outcome distributions of facets diverge</li>
+         <li>Lp-norm (LP)</li>
+         <li>P-norm difference between distributions of outcomes from facets</li>
+         <li>Total Variation Distance (TVD)</li>
+         <li>L1-norm difference between distributions of outcomes from facets</li>
+         <li>Kolmogorov-Smirnov (KS)</li>
+         <li>Maximum divergence between outcomes in distributions from facets</li>
+         <li>Conditional Demographic Disparity (CDD)</li>
+         <li>Disparity of outcomes between facets as a whole, and by subgroups</li>
         </ul>
        </div>
       </div>
@@ -1266,47 +520,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Data is stored in S3 and secured
-         </li>
-         <li>
-          Monitoring jobs are scheduled via a
-         </li>
-        </ul>
-        <p>
-         Monitoring Schedule
-        </p>
-        <ul>
-         <li>
-          Metrics are emitted to CloudWatch
-         </li>
-         <li>
-          CloudWatch notifications can be used to trigger
-         </li>
-        </ul>
-        <p>
-         alarms
-        </p>
-        <ul>
-         <li>
-          You’d then take corrective action (retrain the
-         </li>
-        </ul>
-        <p>
-         model, audit the data)
-        </p>
-        <ul>
-         <li>
-          Integrates with Tensorboard, QuickSight,
-         </li>
-        </ul>
-        <p>
-         Tableau
-        </p>
-        <ul>
-         <li>
-          Or just visualize within SageMaker Studio
-         </li>
+         <li>Data is stored in S3 and secured</li>
+         <li>Monitoring jobs are scheduled via a Monitoring Schedule</li>
+         <li>Metrics are emitted to CloudWatch</li>
+         <li>CloudWatch notifications can be used to trigger alarms</li>
+         <li>You’d then take corrective action (retrain the model, audit the data)</li>
+         <li>Integrates with Tensorboard, QuickSight, Tableau</li>
+         <li>Or just visualize within SageMaker Studio</li>
         </ul>
        </div>
       </div>
@@ -1358,80 +578,23 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Catalog your models, manage model
-         </li>
+         <li>Catalog your models, manage model versions</li>
+         <li>Deploy models to production</li>
+         <li>Automate deployment with CI/CD</li>
+         <li>Register model versions from each run in model group</li>
+         <li>Share models</li>
         </ul>
-        <p>
-         versions Create Model Group
-        </p>
-        <ul>
-         <li>
-          Associate metadata with models
-         </li>
-         <li>
-          Manage approval status of a model
-         </li>
-        </ul>
-        <p>
-         Create SageMaker
-        </p>
-        <p>
-         Pipeline
-        </p>
-        <ul>
-         <li>
-          Deploy models to production
-         </li>
-         <li>
-          Automate deployment with CI/CD
-         </li>
-        </ul>
-        <p>
-         Register model
-        </p>
-        <p>
-         versions from each
-        </p>
-        <ul>
-         <li>
-          Share models
-         </li>
-        </ul>
-        <p>
-         run in model group
-        </p>
-        <ul>
-         <li>
-          Integrate with SageMaker Model
-         </li>
-        </ul>
-        <p>
-         Add model group to
-        </p>
-        <p>
-         Model Registry
-        </p>
-        <p>
-         Collections
-        </p>
+        <p>On the diagram: Create Model Group, Create SageMaker Pipeline, Add model group to Model Registry Collections</p>
        </div>
       </div>
       <div class="doc-section" id="slide-311">
        <h2 id="slide-311">
-        Example workflow for approving and
+        Example workflow for approving and promoting models with Model Registry
        </h2>
        <div class="slide-content">
         <p>
-         promoting models with Model Registry
-        </p>
-        <p>
-         https://aws.amazon.com/blogs/machine-learning/build-an-amazon-sagemaker-model-registry-approval-and-promotion-workflow-with-
-        </p>
-        <p>
-         human-intervention/
-        </p>
-       </div>
+         https://aws.amazon.com/blogs/machine-learning/build-an-amazon-sagemaker-model-registry-approval-and-promotion-workflow-withhuman-intervention/
+        </p></div>
       </div>
       <div class="doc-section" id="slide-312">
        <h2 id="slide-312">
@@ -1439,59 +602,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Creates &amp; stores your ML
-         </li>
+         <li>Creates &amp; stores your ML workflow (MLOps)</li>
+         <li>Sample SageMaker-created lineage graph: AWS</li>
         </ul>
-        <p>
-         workflow (MLOps)
-        </p>
-        <ul>
-         <li>
-          Keep a running history of your
-         </li>
-        </ul>
-        <p>
-         models
-        </p>
-        <ul>
-         <li>
-          Tracking for auditing and
-         </li>
-        </ul>
-        <p>
-         compliance
-        </p>
-        <ul>
-         <li>
-          Automatically or manually-created
-         </li>
-        </ul>
-        <p>
-         tracking entities
-        </p>
-        <ul>
-         <li>
-          Integrates with AWS Resource
-         </li>
-        </ul>
-        <p>
-         Access Manager for cross-
-        </p>
-        <p>
-         account lineage
-        </p>
-        <ul>
-         <li>
-          Sample SageMaker-created
-         </li>
-        </ul>
-        <p>
-         lineage graph:
-        </p>
-        <p>
-         AWS
-        </p>
+        <p>On the diagram: models, compliance, tracking entities, Access Manager for crossaccount lineage</p>
        </div>
       </div>
       <div class="doc-section" id="slide-313">
@@ -1545,26 +659,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Use the LineageQuery API from Python
-         </li>
-         <li>
-          Part of the Amazon SageMaker SDK for Python
-         </li>
-         <li>
-          Do things like find all models / endpoints / etc. that use a given
-         </li>
-        </ul>
-        <p>
-         artifact
-        </p>
-        <ul>
-         <li>
-          Produce a visualization
-         </li>
-         <li>
-          Requires external Visualizer helper class
-         </li>
+         <li>Use the LineageQuery API from Python</li>
+         <li>Part of the Amazon SageMaker SDK for Python</li>
+         <li>Do things like find all models / endpoints / etc. that use a given artifact</li>
+         <li>Produce a visualization</li>
+         <li>Requires external Visualizer helper class</li>
         </ul>
        </div>
       </div>
@@ -1574,29 +673,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Can trace across
-         </li>
+         <li>Can trace across organizational boundaries</li>
+         <li>Use SageMaker AddAssociation API</li>
+         <li>Plus required IAM roles &amp; permissions</li>
         </ul>
-        <p>
-         organizational boundaries
-        </p>
-        <ul>
-         <li>
-          Use SageMaker
-         </li>
-        </ul>
-        <p>
-         AddAssociation API
-        </p>
-        <ul>
-         <li>
-          Plus required IAM roles &amp;
-         </li>
-        </ul>
-        <p>
-         permissions
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-316">
@@ -1605,41 +685,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Train once, run anywhere
-         </li>
-         <li>
-          Edge devices
-         </li>
-         <li>
-          ARM, Intel, Nvidia processors
-         </li>
-         <li>
-          Embedded in whatever – your car?
-         </li>
-         <li>
-          Optimizes code for specific
-         </li>
+         <li>Train once, run anywhere</li>
+         <li>Edge devices</li>
+         <li>ARM, Intel, Nvidia processors</li>
+         <li>Embedded in whatever – your car?</li>
+         <li>Optimizes code for specific devices</li>
+         <li>Tensorflow, MXNet, PyTorch, ONNX, XGBoost, DarkNet, Keras</li>
+         <li>Consists of a compiler and a runtime</li>
         </ul>
-        <p>
-         devices
-        </p>
-        <ul>
-         <li>
-          Tensorflow, MXNet, PyTorch,
-         </li>
-        </ul>
-        <p>
-         ONNX, XGBoost, DarkNet, Keras
-        </p>
-        <ul>
-         <li>
-          Consists of a compiler and a
-         </li>
-        </ul>
-        <p>
-         runtime
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-317">
@@ -1648,47 +701,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Neo-compiled models can be deployed
-         </li>
-        </ul>
-        <p>
-         to an HTTPS endpoint
-        </p>
-        <ul>
-         <li>
-          Hosted on C5, M5, M4, P3, or P2 instances
-         </li>
-         <li>
-          Must be same instance type used for
-         </li>
-        </ul>
-        <p>
-         compilation
-        </p>
-        <ul>
-         <li>
-          OR! You can deploy to IoT Greengrass
-         </li>
-         <li>
-          This is how you get the model to an actual
-         </li>
-        </ul>
-        <p>
-         edge device
-        </p>
-        <ul>
-         <li>
-          Inference at the edge with local data, using
-         </li>
-        </ul>
-        <p>
-         model trained in the cloud
-        </p>
-        <ul>
-         <li>
-          Uses Lambda inference applications
-         </li>
+         <li>Neo-compiled models can be deployed to an HTTPS endpoint</li>
+         <li>Hosted on C5, M5, M4, P3, or P2 instances</li>
+         <li>Must be same instance type used for compilation</li>
+         <li>OR! You can deploy to IoT Greengrass</li>
+         <li>This is how you get the model to an actual edge device</li>
+         <li>Inference at the edge with local data, using model trained in the cloud</li>
+         <li>Uses Lambda inference applications</li>
         </ul>
        </div>
       </div>
@@ -1738,36 +757,14 @@
        </h2>
        <div class="slide-content">
         <p>
-         Pipelines
-        </p>
-        <p>
-         Directed Acyclic Graph (DAG) for ML
-        </p>
-        <p>
-         Workflows
-        </p>
-        <p>
-         Can define visually in pipeline designer,
-        </p>
-        <p>
-         or via JSON
-        </p>
-        <p>
-         Integrated with SageMaker Unified Studio
-        </p>
-        <p>
-         and SageMaker AI
-        </p>
-       </div>
+         Pipelines Directed Acyclic Graph (DAG) for ML Workflows Can define visually in pipeline designer, or via JSON Integrated with SageMaker Unified Studio and SageMaker AI
+        </p></div>
       </div>
       <div class="doc-section" id="slide-321">
        <h2 id="slide-321">
-        More Tools for Building AI
+        More Tools for Building AI Applications
        </h2>
        <div class="slide-content">
-        <p>
-         Applications
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-322">
@@ -1786,27 +783,11 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          A way to run code snippets “in the
-         </li>
+         <li>A way to run code snippets “in the cloud”</li>
+         <li>Serverless</li>
+         <li>Continuous scaling</li>
+         <li>Often used to process data as it’s moved around</li>
         </ul>
-        <p>
-         cloud”
-        </p>
-        <ul>
-         <li>
-          Serverless
-         </li>
-         <li>
-          Continuous scaling
-         </li>
-         <li>
-          Often used to process data as it’s
-         </li>
-        </ul>
-        <p>
-         moved around
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-324">
@@ -1818,41 +799,21 @@
       </div>
       <div class="doc-section" id="slide-325">
        <h2 id="slide-325">
-        Example:
+        Example: Order history app
        </h2>
        <div class="slide-content">
         <p>
-         Order history app
-        </p>
-        <p>
-         Logs
-        </p>
-        <p>
-         Amazon Kinesis AWS Lambda Amazon DynamoDB Mobile client
-        </p>
-        <p>
-         Data Streams
-        </p>
-       </div>
+         Logs Amazon Kinesis AWS Lambda Amazon DynamoDB Mobile client Data Streams
+        </p></div>
       </div>
       <div class="doc-section" id="slide-326">
        <h2 id="slide-326">
-        Example:
+        Example: Transaction rate alarm
        </h2>
        <div class="slide-content">
         <p>
-         Transaction rate alarm
-        </p>
-        <p>
-         Logs
-        </p>
-        <p>
-         Amazon Kinesis Amazon Kinesis Amazon Kinesis AWS Lambda Amazon Simple Notification
-        </p>
-        <p>
-         Data Streams Data Analytics Data Streams Service (Amazon SNS)
-        </p>
-       </div>
+         Logs Amazon Kinesis Amazon Kinesis Amazon Kinesis AWS Lambda Amazon Simple Notification Data Streams Data Analytics Data Streams Service (Amazon SNS)
+        </p></div>
       </div>
       <div class="doc-section" id="slide-327">
        <h2 id="slide-327">
@@ -1860,23 +821,10 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Server management (patches, monitoring, hardware failures,
-         </li>
-        </ul>
-        <p>
-         etc.)
-        </p>
-        <ul>
-         <li>
-          Servers can be cheap, but scaling gets expensive really fast
-         </li>
-         <li>
-          You don’t pay for processing time you don’t use
-         </li>
-         <li>
-          Easier to split up development between front-end and back-end
-         </li>
+         <li>Server management (patches, monitoring, hardware failures, etc.)</li>
+         <li>Servers can be cheap, but scaling gets expensive really fast</li>
+         <li>You don’t pay for processing time you don’t use</li>
+         <li>Easier to split up development between front-end and back-end</li>
         </ul>
        </div>
       </div>
@@ -1963,33 +911,24 @@
         Lambda and Redshift
        </h2>
        <div class="slide-content">
-        <p>
-         Best practice for loading data into Redshift is
-        </p>
-        <p>
-         the COPY command
-        </p>
-        <p>
-         But, you can use Lambda if you need to
-        </p>
-        <p>
-         respond to new data that shows up at any
-        </p>
-        <p>
-         time
-        </p>
-        <p>
-         Can use DynamoDB to keep track of what’s
-        </p>
-        <p>
-         been loaded
-        </p>
-        <p>
-         Lambda can batch up new data and load them
-        </p>
-        <p>
-         with COPY
-        </p>
+        <ul>
+         <li>3 hours! (170 minutes technically)</li>
+         <li>But you’ll probably only need a little over 2.</li>
+         <li>75 questions (85 during beta, with 205 minutes)</li>
+         <li>TAKE THE TIME TO FULLY UNDERSTAND THEM</li>
+         <li>Use the flag capability</li>
+         <li>You’ll have time to go back and double check things.</li>
+         <li>You can’t bring anything into the room</li>
+         <li>You’ll be given note paper or dry-erase board, earplugs, and that’s it.</li>
+         <li>If testing at home, your room needs to be pretty much empty</li>
+         <li>Schedule smartly</li>
+         <li>As soon as possible after you’ve mastered the practice exams</li>
+         <li>Choose a time of day that matches your highest energy level – you need stamina</li>
+         <li>Remember different testing providers may have different availability</li>
+         <li>Testing at a testing center can actually be better</li>
+         <li>Don’t have to worry about having your environment validated</li>
+         <li>Don’t have to worry about technical glitches</li>
+        </ul>
        </div>
       </div>
       <div class="doc-section" id="slide-334">
@@ -1998,60 +937,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Your Lambda code receives an event with a
-         </li>
-        </ul>
-        <p>
-         batch of stream records
-        </p>
-        <ul>
-         <li>
-          You specify a batch size when setting up the trigger
-         </li>
-        </ul>
-        <p>
-         (up to 10,000 records)
-        </p>
-        <ul>
-         <li>
-          Too large a batch size can cause timeouts!
-         </li>
-         <li>
-          Batches may also be split beyond Lambda’s
-         </li>
-        </ul>
-        <p>
-         payload limit (6 MB)
-        </p>
-        <ul>
-         <li>
-          Lambda will retry the batch until it succeeds or
-         </li>
-        </ul>
-        <p>
-         the data expires
-        </p>
-        <ul>
-         <li>
-          This can stall the shard if you don’t handle errors
-         </li>
-        </ul>
-        <p>
-         properly
-        </p>
-        <ul>
-         <li>
-          Use more shards to ensure processing isn’t totally
-         </li>
-        </ul>
-        <p>
-         held up by errors
-        </p>
-        <ul>
-         <li>
-          Lambda processes shard data synchronously
-         </li>
+         <li>Your Lambda code receives an event with a batch of stream records</li>
+         <li>You specify a batch size when setting up the trigger (up to 10,000 records)</li>
+         <li>Too large a batch size can cause timeouts!</li>
+         <li>Batches may also be split beyond Lambda’s payload limit (6 MB)</li>
+         <li>Lambda will retry the batch until it succeeds or the data expires</li>
+         <li>This can stall the shard if you don’t handle errors properly</li>
+         <li>Use more shards to ensure processing isn’t totally held up by errors</li>
+         <li>Lambda processes shard data synchronously</li>
         </ul>
        </div>
       </div>
@@ -2061,44 +954,16 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Connecting agents with tools
-         </li>
-         <li>
-          Parameter validation, error handling
-         </li>
+         <li>Connecting agents with tools</li>
+         <li>Parameter validation, error handling</li>
+         <li>On-demand FM invocation</li>
+         <li>Without provisioning capacity</li>
+         <li>Receiving webhooks for integrations</li>
+         <li>Handle JSON events from API Gateway</li>
+         <li>Custom aggregation logic</li>
+         <li>From multiple models (weighted averaging?), or models that vote</li>
         </ul>
-        <p>
-         Amazon Bedrock
-        </p>
-        <ul>
-         <li>
-          On-demand FM invocation
-         </li>
-         <li>
-          Without provisioning capacity
-         </li>
-         <li>
-          Receiving webhooks for integrations
-         </li>
-        </ul>
-        <p>
-         AWS Lambda
-        </p>
-        <ul>
-         <li>
-          Handle JSON events from API Gateway
-         </li>
-         <li>
-          Custom aggregation logic
-         </li>
-         <li>
-          From multiple models (weighted averaging?),
-         </li>
-        </ul>
-        <p>
-         or models that vote
-        </p>
+        <p>On the diagram: Amazon Bedrock, AWS Lambda</p>
        </div>
       </div>
       <div class="doc-section" id="slide-336">
@@ -2107,12 +972,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         REST API PROXY REQUESTS CRUD
-        </p>
-        <p>
-         Client API Gateway Lambda DynamoDB
-        </p>
-       </div>
+         REST API PROXY REQUESTS CRUD Client API Gateway Lambda DynamoDB
+        </p></div>
       </div>
       <div class="doc-section" id="slide-337">
        <h2 id="slide-337">
@@ -2201,24 +1062,8 @@
        </h2>
        <div class="slide-content">
         <p>
-         Kinesis Data Streams example
-        </p>
-        <p>
-         store .json
-        </p>
-        <p>
-         requests send records files
-        </p>
-        <p>
-         API Gateway Kinesis Data Kinesis Data Amazon S3
-        </p>
-        <p>
-         Client
-        </p>
-        <p>
-         Streams Firehose
-        </p>
-       </div>
+         Kinesis Data Streams example store .json requests send records files API Gateway Kinesis Data Kinesis Data Amazon S3 Client Streams Firehose
+        </p></div>
       </div>
       <div class="doc-section" id="slide-340">
        <h2 id="slide-340">
@@ -2226,38 +1071,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Edge-Optimized (default): For global clients
-         </li>
-         <li>
-          Requests are routed through the CloudFront Edge locations (improves latency)
-         </li>
-         <li>
-          The API Gateway still lives in only one region
-         </li>
-         <li>
-          Regional:
-         </li>
-         <li>
-          For clients within the same region
-         </li>
-         <li>
-          Could manually combine with CloudFront (more control over the caching
-         </li>
-        </ul>
-        <p>
-         strategies and the distribution)
-        </p>
-        <ul>
-         <li>
-          Private:
-         </li>
-         <li>
-          Can only be accessed from your VPC using an interface VPC endpoint (ENI)
-         </li>
-         <li>
-          Use a resource policy to define access
-         </li>
+         <li>Edge-Optimized (default): For global clients</li>
+         <li>Requests are routed through the CloudFront Edge locations (improves latency)</li>
+         <li>The API Gateway still lives in only one region</li>
+         <li>Regional:</li>
+         <li>For clients within the same region</li>
+         <li>Could manually combine with CloudFront (more control over the caching strategies and the distribution)</li>
+         <li>Private:</li>
+         <li>Can only be accessed from your VPC using an interface VPC endpoint (ENI)</li>
+         <li>Use a resource policy to define access</li>
         </ul>
        </div>
       </div>
@@ -2267,45 +1089,14 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          User Authentication through
-         </li>
-         <li>
-          IAM Roles (useful for internal applications)
-         </li>
-         <li>
-          Cognito (identity for external users – example mobile users)
-         </li>
-         <li>
-          Custom Authorizer (your own logic)
-         </li>
-         <li>
-          Custom Domain Name HTTPS security through integration
-         </li>
-        </ul>
-        <p>
-         with AWS Certificate Manager (ACM)
-        </p>
-        <ul>
-         <li>
-          If using Edge-Optimized endpoint, then the certificate must be in us-
-         </li>
-        </ul>
-        <p>
-         east-1
-        </p>
-        <ul>
-         <li>
-          If using Regional endpoint, the certificate must be in the API Gateway
-         </li>
-        </ul>
-        <p>
-         region
-        </p>
-        <ul>
-         <li>
-          Must setup CNAME or A-alias record in Route 53
-         </li>
+         <li>User Authentication through</li>
+         <li>IAM Roles (useful for internal applications)</li>
+         <li>Cognito (identity for external users – example mobile users)</li>
+         <li>Custom Authorizer (your own logic)</li>
+         <li>Custom Domain Name HTTPS security through integration with AWS Certificate Manager (ACM)</li>
+         <li>If using Edge-Optimized endpoint, then the certificate must be in us-east-1</li>
+         <li>If using Regional endpoint, the certificate must be in the API Gateway region</li>
+         <li>Must setup CNAME or A-alias record in Route 53</li>
         </ul>
        </div>
       </div>
@@ -2315,52 +1106,17 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Use as a front for feedback collection
-         </li>
-         <li>
-          Use as a front for your models
-         </li>
-         <li>
-          API Gateway usage plans
-         </li>
-         <li>
-          Base on your model capacity and client requirements
-         </li>
-         <li>
-          Throttling (~10-50 requests per second)
-         </li>
-        </ul>
-        <p>
-         +
-        </p>
-        <ul>
-         <li>
-          Burst capacity (~2-3X)
-         </li>
-         <li>
-          Response filtering
-         </li>
-         <li>
-          Retry strategies when models time out
-         </li>
-         <li>
-          Use for token limit management
-         </li>
-         <li>
-          Request validator + JSON schema definition can enforce
-         </li>
-        </ul>
-        <p>
-         constraints
-        </p>
-        <ul>
-         <li>
-          Implement routing logic with request transformations
-         </li>
-         <li>
-          Validate required fields
-         </li>
+         <li>Use as a front for feedback collection</li>
+         <li>Use as a front for your models</li>
+         <li>API Gateway usage plans</li>
+         <li>Base on your model capacity and client requirements</li>
+         <li>Throttling (~10-50 requests per second) + Burst capacity (~2-3X)</li>
+         <li>Response filtering</li>
+         <li>Retry strategies when models time out</li>
+         <li>Use for token limit management</li>
+         <li>Request validator + JSON schema definition can enforce constraints</li>
+         <li>Implement routing logic with request transformations</li>
+         <li>Validate required fields</li>
         </ul>
        </div>
       </div>
@@ -2375,23 +1131,8 @@
          </li>
         </ul>
         <p>
-         AppConfig
-        </p>
-        <ul>
-         <li>
-          Deploy dynamic configuration changes to your
-         </li>
-        </ul>
-        <p>
-         Config. Sources
-        </p>
-        <p>
-         applications independently of any code deployments
-        </p>
-        <p>
-         …
-        </p>
-        <ul>
+         AppConfig Config. Sources applications independently of any code deployments …
+        </p><ul>
          <li>
           You don’t need to restart the application
          </li>
@@ -2400,65 +1141,22 @@
          </li>
         </ul>
         <p>
-         S3 Bucket
-        </p>
-        <p>
-         Store Documents
-        </p>
-        <ul>
+         S3 Bucket Store Documents
+        </p><ul>
          <li>
           Use with apps on EC2 instances, Lambda, ECS, EKS…
          </li>
         </ul>
         <p>
-         Validation
-        </p>
-        <ul>
-         <li>
-          Gradually deploy the configuration changes and rollback
-         </li>
-        </ul>
-        <p>
-         if issues occur
-        </p>
-        <p>
-         OR
-        </p>
-        <ul>
+         Validation if issues occur OR
+        </p><ul>
          <li>
           Validate configuration changes before deployment using:
          </li>
         </ul>
         <p>
-         JSON Schema Lambda function
-        </p>
-        <ul>
-         <li>
-          JSON Schema (syntactic check) or
-         </li>
-         <li>
-          Lambda Function – run code to perform validation
-         </li>
-        </ul>
-        <p>
-         (semantic check)
-        </p>
-        <p>
-         rollback poll for
-        </p>
-        <p>
-         config. changes
-        </p>
-        <p>
-         trigger
-        </p>
-        <p>
-         CloudWatch EC2 Instances
-        </p>
-        <p>
-         Alarm
-        </p>
-       </div>
+         JSON Schema Lambda function (semantic check) rollback poll for config. changes trigger CloudWatch EC2 Instances Alarm
+        </p></div>
       </div>
       <div class="doc-section" id="slide-344">
        <h2 id="slide-344">
@@ -2466,49 +1164,15 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          This is a possible solution for dynamic FM
-         </li>
+         <li>This is a possible solution for dynamic FM selection</li>
+         <li>No code changes required to switch models</li>
+         <li>Use feature flags and configuration profiles +</li>
+         <li>Configuration may be stored in S3</li>
+         <li>AppConfig is integrated with S3</li>
+         <li>Can be used as a tool for rolling out new models, A/B testing, rollbacks</li>
+         <li>Of course SageMaker does all this too.</li>
+         <li>Bedrock Evaluations and CloudWatch Evidently can also manage A/B tests</li>
         </ul>
-        <p>
-         selection
-        </p>
-        <ul>
-         <li>
-          No code changes required to switch
-         </li>
-        </ul>
-        <p>
-         models
-        </p>
-        <ul>
-         <li>
-          Use feature flags and configuration profiles +
-         </li>
-         <li>
-          Configuration may be stored in S3
-         </li>
-         <li>
-          AppConfig is integrated with S3
-         </li>
-         <li>
-          Can be used as a tool for rolling out new
-         </li>
-        </ul>
-        <p>
-         models, A/B testing, rollbacks
-        </p>
-        <ul>
-         <li>
-          Of course SageMaker does all this too.
-         </li>
-         <li>
-          Bedrock Evaluations and CloudWatch Evidently
-         </li>
-        </ul>
-        <p>
-         can also manage A/B tests
-        </p>
        </div>
       </div>
       <div class="doc-section" id="slide-345">
@@ -2517,38 +1181,13 @@
        </h2>
        <div class="slide-content">
         <ul>
-         <li>
-          Use to design workflows
-         </li>
-         <li>
-          Easy visualizations
-         </li>
-         <li>
-          Advanced Error Handling and Retry
-         </li>
+         <li>Use to design workflows</li>
+         <li>Easy visualizations</li>
+         <li>Advanced Error Handling and Retry mechanism outside the code</li>
+         <li>Audit of the history of workflows</li>
+         <li>Ability to “Wait” for an arbitrary amount of time</li>
+         <li>Max execution time of a State Machine is 1 year</li>
         </ul>
-        <p>
-         mechanism outside the code
-        </p>
-        <ul>
-         <li>
-          Audit of the history of workflows
-         </li>
-         <li>
-          Ability to “Wait” for an arbitrary amount of
-         </li>
-        </ul>
-        <p>
-         time
-        </p>
-        <ul>
-         <li>
-          Max execution time of a State Machine is 1
-         </li>
-        </ul>
-        <p>
-         year
-        </p>
        </div>
       </div>
      </div>
@@ -2585,12 +1224,12 @@
       </li>
       <li>
        <a href="#slide-285">
-        Managing Models with
+        Managing Models with SageMaker AI
        </a>
       </li>
       <li>
        <a href="#slide-286">
-        SageMaker is built to handle the
+        SageMaker is built to handle the entire machine learning workflow.
        </a>
       </li>
       <li>
@@ -2715,7 +1354,7 @@
       </li>
       <li>
        <a href="#slide-311">
-        Example workflow for approving and
+        Example workflow for approving and promoting models with Model Registry
        </a>
       </li>
       <li>
@@ -2765,7 +1404,7 @@
       </li>
       <li>
        <a href="#slide-321">
-        More Tools for Building AI
+        More Tools for Building AI Applications
        </a>
       </li>
       <li>
@@ -2785,12 +1424,12 @@
       </li>
       <li>
        <a href="#slide-325">
-        Example:
+        Example: Order history app
        </a>
       </li>
       <li>
        <a href="#slide-326">
-        Example:
+        Example: Transaction rate alarm
        </a>
       </li>
       <li>
@@ -2893,6 +1532,19 @@
    </div>
   </div>
   <script>
+   
+   function toggleTheme() {
+     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+     document.documentElement.setAttribute("data-theme", next);
+     localStorage.setItem("aip-theme", next);
+     document.querySelectorAll(".theme-toggle").forEach(function (button) {
+       button.textContent = next === "dark" ? "Light" : "Dark";
+     });
+   }
+   document.querySelectorAll(".theme-toggle").forEach(function (button) {
+     button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+   });
+
    function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('open');
         }

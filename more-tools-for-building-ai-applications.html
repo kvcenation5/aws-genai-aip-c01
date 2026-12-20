@@ -186,32 +186,14 @@
         </p>
         <ul>
          <li>
-          Wait: Delays state machine for a specified
+          Wait: Delays state machine for a specified map time
          </li>
-        </ul>
-        <p>
-         map
-        </p>
-        <p>
-         time
-        </p>
-        <ul>
          <li>
-          Parallel: Add separate branches of
+          Parallel: Add separate branches of execution
          </li>
-        </ul>
-        <p>
-         execution
-        </p>
-        <ul>
          <li>
-          Map: Run a set of steps for each item in a
+          Map: Run a set of steps for each item in a dataset, in parallel
          </li>
-        </ul>
-        <p>
-         dataset, in parallel
-        </p>
-        <ul>
          <li>
           This is most relevant to data engineering!
          </li>
@@ -224,6 +206,7 @@
           Also Pass, Succeed, Fail
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-350">
@@ -236,13 +219,8 @@
           Circuit Breaker is a pattern
          </li>
          <li>
-          Prevents calling a service that is
+          Prevents calling a service that is timing out and failing
          </li>
-        </ul>
-        <p>
-         timing out and failing
-        </p>
-        <ul>
          <li>
           Detects when it’s functional again
          </li>
@@ -263,17 +241,13 @@
         </p>
         <ul>
          <li>
-          Route requests to fallback models if
+          Route requests to fallback models if your model is down
          </li>
-        </ul>
-        <p>
-         your model is down
-        </p>
-        <ul>
          <li>
           Or enter a degraded service mode
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-351">
@@ -484,13 +458,8 @@
           You can create events for cancelled stages
          </li>
          <li>
-          If CodePipeline fails a stage, your pipeline stops, and you can get
+          If CodePipeline fails a stage, your pipeline stops, and you can get information in the console
          </li>
-        </ul>
-        <p>
-         information in the console
-        </p>
-        <ul>
          <li>
           If pipeline can’t perform an action, make sure the “IAM Service Role”
          </li>
@@ -503,6 +472,7 @@
           AWS CloudTrail can be used to audit AWS API calls
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-357">
@@ -557,13 +527,8 @@
           Source – CodeCommit, S3, Bitbucket, GitHub
          </li>
          <li>
-          Build instructions: Code file buildspec.yml or insert manually in
+          Build instructions: Code file buildspec.yml or insert manually in Console
          </li>
-        </ul>
-        <p>
-         Console
-        </p>
-        <ul>
          <li>
           Output logs can be stored in Amazon S3 &amp; CloudWatch Logs
          </li>
@@ -580,6 +545,7 @@
           Build Projects can be defined within CodePipeline or CodeBuild
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-359">
@@ -704,12 +670,10 @@
           artifacts – what to upload to S3 (encrypted with KMS)
          </li>
          <li>
-          cache – files to cache (usually dependencies) to S3 for
+          cache – files to cache (usually dependencies) to S3 for future build speedup
          </li>
         </ul>
-        <p>
-         future build speedup
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-362">
@@ -719,13 +683,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Deployment service that automates
+          Deployment service that automates application deployment
          </li>
-        </ul>
-        <p>
-         application deployment
-        </p>
-        <ul>
          <li>
           Deploy new applications versions to v1 v2
          </li>
@@ -741,12 +700,9 @@
         </p>
         <ul>
          <li>
-          Automated Rollback capability in case
+          Automated Rollback capability in case of failed deployments, or trigger
          </li>
         </ul>
-        <p>
-         of failed deployments, or trigger
-        </p>
         <p>
          CloudWatch Alarm v1 v2
         </p>
@@ -755,12 +711,10 @@
           Gradual deployment control
          </li>
          <li>
-          A file named appspec.yml defines v1 v2
+          A file named appspec.yml defines v1 v2 how the deployment happens
          </li>
         </ul>
-        <p>
-         how the deployment happens
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-363">
@@ -913,12 +867,9 @@
         </p>
         <ul>
          <li>
-          The CodeDeploy Agent must be
+          The CodeDeploy Agent must be download application
          </li>
         </ul>
-        <p>
-         download application
-        </p>
         <p>
          running on the EC2 instances as a
         </p>
@@ -930,29 +881,24 @@
         </p>
         <ul>
          <li>
-          It can be installed and updated IAM Permissions
+          It can be installed and updated IAM Permissions automatically if you’re using
          </li>
         </ul>
-        <p>
-         automatically if you’re using
-        </p>
         <p>
          Systems Manager
         </p>
         <ul>
          <li>
-          The EC2 Instances must have
+          The EC2 Instances must have sufficient permissions to access
          </li>
         </ul>
-        <p>
-         sufficient permissions to access
-        </p>
         <p>
          Amazon S3 to get deployment
         </p>
         <p>
          bundles
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-367">
@@ -1001,12 +947,9 @@
           LambdaLinear10PercentEvery3Minutes
          </li>
          <li>
-          LambdaLinear10PercentEvery10Minute
+          LambdaLinear10PercentEvery10Minute s
          </li>
         </ul>
-        <p>
-         s
-        </p>
         <p>
          X%
         </p>
@@ -1032,6 +975,7 @@
           AllAtOnce: immediate
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-368">
@@ -1044,12 +988,9 @@
         </p>
         <ul>
          <li>
-          CodeDeploy can help you
+          CodeDeploy can help you automate the deployment of a
          </li>
         </ul>
-        <p>
-         automate the deployment of a
-        </p>
         <p>
          new ECS Task Definition
         </p>
@@ -1077,24 +1018,14 @@
           ECSLinear10PercentEvery3Minutes
          </li>
          <li>
-          ECSLinear10PercentEvery10Minute 100% - X% ECS Cluster X%
+          ECSLinear10PercentEvery10Minute 100% - X% ECS Cluster X% s
          </li>
-        </ul>
-        <p>
-         s
-        </p>
-        <ul>
          <li>
           Canary: try X percent then 100% Target Group (Blue) Target Group (Green)
          </li>
          <li>
-          ECSCanary10Percent5Minutes
+          ECSCanary10Percent5Minutes v1 v1 v1 v1 v2 v2 v2 v2
          </li>
-        </ul>
-        <p>
-         v1 v1 v1 v1 v2 v2 v2 v2
-        </p>
-        <ul>
          <li>
           ECSCanary10Percent30Minutes
          </li>
@@ -1105,6 +1036,7 @@
         <p>
          Blue-Green Deployment
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-369">
@@ -1114,13 +1046,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Open-source platform for ML / GenAI
+          Open-source platform for ML / GenAI workflows
          </li>
-        </ul>
-        <p>
-         workflows
-        </p>
-        <ul>
          <li>
           Offers observability, evaluations, tracking,
          </li>
@@ -1144,13 +1071,8 @@
           Managed service
          </li>
          <li>
-          Integrates with model development,
+          Integrates with model development, management, deployment, and tracking
          </li>
-        </ul>
-        <p>
-         management, deployment, and tracking
-        </p>
-        <ul>
          <li>
           Integration points:
          </li>
@@ -1173,6 +1095,7 @@
           EventBridge
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-370">
@@ -1191,13 +1114,8 @@
           GraphQL is what it sounds like – Graph query language
          </li>
          <li>
-          Can retrieve data from different sources and return it as
+          Can retrieve data from different sources and return it as a graph
          </li>
-        </ul>
-        <p>
-         a graph
-        </p>
-        <ul>
          <li>
           Developed by Facebook AWS AppSync
          </li>
@@ -1230,15 +1148,13 @@
         </p>
         <ul>
          <li>
-          VTL is just what AppSync uses under the hood to
+          VTL is just what AppSync uses under the hood to AWS documentation
          </li>
         </ul>
         <p>
-         AWS documentation
-        </p>
-        <p>
          translate GraphQL requests to your data source
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-371">
@@ -1248,16 +1164,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Hybrid Cloud: businesses that keep an on-
+          Hybrid Cloud: businesses that keep an on- premises infrastructure alongside a cloud infrastructure
          </li>
-        </ul>
-        <p>
-         premises infrastructure alongside a cloud
-        </p>
-        <p>
-         infrastructure
-        </p>
-        <ul>
          <li>
           Therefore, two ways of dealing with IT systems:
          </li>
@@ -1278,12 +1186,9 @@
         </p>
         <ul>
          <li>
-          AWS Outposts are “server racks” that offers
+          AWS Outposts are “server racks” that offers servers
          </li>
         </ul>
-        <p>
-         servers
-        </p>
         <p>
          the same AWS infrastructure, services, APIs &amp;
         </p>
@@ -1315,12 +1220,10 @@
         </p>
         <ul>
          <li>
-          You are responsible for the Outposts Rack
+          You are responsible for the Outposts Rack physical security
          </li>
         </ul>
-        <p>
-         physical security
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-372">
@@ -1363,13 +1266,8 @@
        <div class="slide-content">
         <ul>
          <li>
-          Relevant for data compliance across
+          Relevant for data compliance across jurisdictions
          </li>
-        </ul>
-        <p>
-         jurisdictions
-        </p>
-        <ul>
          <li>
           Different countries have different
          </li>
@@ -1393,20 +1291,13 @@
         </p>
         <ul>
          <li>
-          Based on your on-prem data
+          Based on your on-prem data volume and requirements
          </li>
-        </ul>
-        <p>
-         volume and requirements
-        </p>
-        <ul>
          <li>
-          Local caching can minimize data
+          Local caching can minimize data movement
          </li>
         </ul>
-        <p>
-         movement
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-374">
@@ -1416,12 +1307,9 @@
        <div class="slide-content">
         <ul>
          <li>
-          WaveLength Zones are infrastructure deployments
+          WaveLength Zones are infrastructure deployments embedded within the telecommunications providers’
          </li>
         </ul>
-        <p>
-         embedded within the telecommunications providers’
-        </p>
         <p>
          Region
         </p>
@@ -1487,6 +1375,7 @@
         <p>
          5G network
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-375">
@@ -1499,13 +1388,8 @@
           Edge deployments
          </li>
          <li>
-          Secure routing between cloud
+          Secure routing between cloud and on-prem
          </li>
-        </ul>
-        <p>
-         and on-prem
-        </p>
-        <ul>
          <li>
           Mobile foundation model apps
          </li>
@@ -1521,17 +1405,13 @@
         </p>
         <ul>
          <li>
-          Low-latency, lighter work at the
+          Low-latency, lighter work at the edge
          </li>
-        </ul>
-        <p>
-         edge
-        </p>
-        <ul>
          <li>
           Heavier in the Region
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-376">
@@ -1666,13 +1546,8 @@
           Poll SQS for messages (receive up to 10 messages at a time)
          </li>
          <li>
-          Process the messages (example: insert the message into an RDS
+          Process the messages (example: insert the message into an RDS database)
          </li>
-        </ul>
-        <p>
-         database)
-        </p>
-        <ul>
          <li>
           Delete the messages using the DeleteMessage API
          </li>
@@ -1689,6 +1564,7 @@
         <p>
          DeleteMessage
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-380">
@@ -1701,13 +1577,8 @@
         </p>
         <ul>
          <li>
-          Consumers receive and
+          Consumers receive and process messages in parallel
          </li>
-        </ul>
-        <p>
-         process messages in parallel
-        </p>
-        <ul>
          <li>
           At least once delivery
          </li>
@@ -1720,26 +1591,13 @@
         </p>
         <ul>
          <li>
-          Consumers delete messages
+          Consumers delete messages after processing them
          </li>
-        </ul>
-        <p>
-         after processing them
-        </p>
-        <ul>
          <li>
-          We can scale consumers
+          We can scale consumers horizontally to improve throughput of processing poll
          </li>
         </ul>
-        <p>
-         horizontally to improve
-        </p>
-        <p>
-         throughput of processing
-        </p>
-        <p>
-         poll
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-381">
@@ -1823,13 +1681,8 @@
           At-rest encryption using KMS keys
          </li>
          <li>
-          Client-side encryption if the client wants to perform encryption/decryption
+          Client-side encryption if the client wants to perform encryption/decryption itself
          </li>
-        </ul>
-        <p>
-         itself
-        </p>
-        <ul>
          <li>
           Access Controls: IAM policies to regulate access to the SQS API
          </li>
@@ -1843,6 +1696,7 @@
           Useful for allowing other services (SNS, S3…) to write to an SQS queue
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-384">
@@ -1855,13 +1709,8 @@
         </p>
         <ul>
          <li>
-          A set of tools and services that helps you develop and deploy scalable full stack web and
+          A set of tools and services that helps you develop and deploy scalable full stack web and mobile applications
          </li>
-        </ul>
-        <p>
-         mobile applications
-        </p>
-        <ul>
          <li>
           Authentication, Storage, API (REST, GraphQL), CI/CD, PubSub, Analytics, AI/ML
          </li>
@@ -1871,18 +1720,9 @@
         </p>
         <ul>
          <li>
-          Connect your source code from GitHub, AWS CodeCommit, Bitbucket, GitLab, or upload
+          Connect your source code from GitHub, AWS CodeCommit, Bitbucket, GitLab, or upload directly connect frontend to backend configure backend using using
          </li>
         </ul>
-        <p>
-         directly
-        </p>
-        <p>
-         connect frontend to backend configure backend
-        </p>
-        <p>
-         using using
-        </p>
         <p>
          Amplify Frontend Libraries Amplify CLI
         </p>
@@ -1913,6 +1753,7 @@
         <p>
          Console CloudFront
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-385">
@@ -2149,31 +1990,16 @@
        <div class="slide-content">
         <ul>
          <li>
-          EventBridge can analyze the events
+          EventBridge can analyze the events in your bus and infer the schema
          </li>
-        </ul>
-        <p>
-         in your bus and infer the schema
-        </p>
-        <ul>
          <li>
-          The Schema Registry allows you to
+          The Schema Registry allows you to generate code for your application, that will know in advance how data is structured in the event bus
          </li>
-        </ul>
-        <p>
-         generate code for your application,
-        </p>
-        <p>
-         that will know in advance how data is
-        </p>
-        <p>
-         structured in the event bus
-        </p>
-        <ul>
          <li>
           Schema can be versioned
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-389">
@@ -2297,21 +2123,11 @@
           The “event producer” only sends message to one SNS topic
          </li>
          <li>
-          As many “event receivers” (subscriptions) as we want to listen to the SNS topic
+          As many “event receivers” (subscriptions) as we want to listen to the SNS topic notifications
          </li>
-        </ul>
-        <p>
-         notifications
-        </p>
-        <ul>
          <li>
-          Each subscriber to the topic will get all the messages (note: new feature to filter
+          Each subscriber to the topic will get all the messages (note: new feature to filter messages)
          </li>
-        </ul>
-        <p>
-         messages)
-        </p>
-        <ul>
          <li>
           Up to 12,500,000 subscriptions per topic
          </li>
@@ -2337,6 +2153,7 @@
         <p>
          Mobile Notifications Endpoints
         </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-392">
@@ -2433,13 +2250,8 @@
           At-rest encryption using KMS keys
          </li>
          <li>
-          Client-side encryption if the client wants to perform encryption/decryption
+          Client-side encryption if the client wants to perform encryption/decryption itself
          </li>
-        </ul>
-        <p>
-         itself
-        </p>
-        <ul>
          <li>
           Access Controls: IAM policies to regulate access to the SNS API
          </li>
@@ -2453,6 +2265,7 @@
           Useful for allowing other services ( S3…) to write to an SNS topic
          </li>
         </ul>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-395">
@@ -2493,12 +2306,10 @@
           Encrypted over the public internet or privately over AWS PrivateLink
          </li>
          <li>
-          Don’t spend time writing the integrations and leverage APIs
+          Don’t spend time writing the integrations and leverage APIs immediately
          </li>
         </ul>
-        <p>
-         immediately
-        </p>
+       
        </div>
       </div>
       <div class="doc-section" id="slide-396">
